@@ -1,6 +1,6 @@
 // Asistente de blog de DataSys Latam Group (todo con la API de Gemini de Google).
-// 1) Elige el siguiente tema del calendario (topics.json) que aún no tenga artículo, del área que toca ese día:
-//    martes, tecnología o analítica; viernes, gestión.
+// 1) Elige el siguiente tema del calendario (topics.json) que aún no tenga artículo, del área del autor al que le toca
+//    el mes (política de publicación mensual en schedule.mjs).
 // 2) Investiga con Gemini + Búsqueda de Google y redacta el artículo con salida JSON estructurada.
 // 3) Otra llamada abre cada fuente y comprueba cifras y ediciones de normas; si algo no coincide, se corrige y se
 //    vuelve a comprobar. Lo que siga sin confirmarse queda señalado en el PR.
@@ -13,6 +13,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { z } from "zod";
 import { parse as parseYaml, stringify as toYaml } from "yaml";
 import { checkFiguresLocally } from "./figures.mjs";
+import { nextPublication } from "./schedule.mjs";
 
 const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const TEXT_MODEL = process.env.BLOG_TEXT_MODEL || "gemini-3.8-flash";
@@ -85,16 +86,8 @@ export const areaFor = (text) => {
   return "gestion";
 };
 
-// Autores por día de publicación: los martes, Fabián Florián (tecnología) o Agustín Robledo (analítica); los viernes,
-// Armando José López González (gestión). Una ejecución manual otro día prepara el artículo del siguiente día de
-// publicación: de miércoles a viernes, el del viernes; de sábado a martes, el del martes.
-export const AREAS_BY_DAY = { Tue: ["tecnologia", "analitica"], Fri: ["gestion"] };
-
-/** Áreas de tema que corresponden al artículo que se prepara en la fecha dada (hora de Colombia). */
-export const areasForDay = (date = new Date()) => {
-  const weekday = new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", weekday: "short" }).format(date);
-  return ["Wed", "Thu", "Fri"].includes(weekday) ? AREAS_BY_DAY.Fri : AREAS_BY_DAY.Tue;
-};
+/** Área de tema del próximo artículo según la política mensual (ver schedule.mjs). */
+export const areasForDay = (date = new Date()) => [nextPublication(date).area];
 
 export const pickTopic = async (existing, date = new Date()) => {
   // Un tema escrito a mano en Run workflow se respeta tal cual, con el autor de su área.
@@ -106,7 +99,7 @@ export const pickTopic = async (existing, date = new Date()) => {
   const next = topics.find((t) => !used.has(t.id) && areas.includes(t.area ?? "gestion"));
   if (!next) {
     throw new Error(
-      `Ya hay artículo para todos los temas de ${areas.join(" y ")} de scripts/blog-agent/topics.json. Agregue temas nuevos de esa área al calendario.`,
+      `Ya hay artículo para todos los temas de ${areas.join(" y ")} (${areas.map((a) => AUTHORS[a]).join(" y ")}) de scripts/blog-agent/topics.json. Agregue temas nuevos de esa área al calendario.`,
     );
   }
   return next;
