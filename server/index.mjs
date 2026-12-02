@@ -1,7 +1,7 @@
 // Servidor de producción (Railway): entrega el sitio prerenderizado de dist/ igual que antes lo hacía `serve`
 // (mismo motor serve-handler, mismas cabeceras de public/serve.json y 404.html con estado 404) y atiende
 // el asistente del sitio en /api/chat (y su diagnóstico de latencia en /api/diagnostico). También lanza el artículo
-// del blog de martes y viernes si el cron de GitHub no lo hizo (server/blog-schedule.mjs).
+// mensual del blog (el día 2) si el cron de GitHub no lo hizo (server/blog-schedule.mjs).
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";

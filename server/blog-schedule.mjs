@@ -1,14 +1,15 @@
-// Respaldo del horario del blog: martes y viernes lanza el flujo .github/workflows/blog-agent.yml desde este servidor.
+// Respaldo del horario del blog: el día de publicación (el 2 de cada mes, ver scripts/blog-agent/schedule.mjs) lanza el
+// flujo .github/workflows/blog-agent.yml desde este servidor.
 // El cron de GitHub Actions no es confiable: hasta el 30 de octubre de 2026 no había disparado ni una ejecución
 // programada en este repositorio (todas fueron manuales). Desde las 7:00 a. m. (Colombia), si GitHub aún no corrió
 // el flujo ese día, el servidor lo lanza con `programado: true`, que aplica la misma comprobación de "ya hay artículo
 // de hoy" que las ejecuciones programadas. Nunca publica nada: el flujo solo abre un PR para revisión.
 // Requiere BLOG_DISPATCH_TOKEN: token de GitHub de grano fino, solo para este repositorio, con permiso Actions: lectura y escritura.
+import { isPublicationDay } from "../scripts/blog-agent/schedule.mjs";
 
 const REPO = process.env.BLOG_REPO?.trim() || "Datasyslatam/datasyslatam-landing";
 const WORKFLOW = "blog-agent.yml";
 const API = `https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}`;
-const DAYS = new Set(["Tue", "Fri"]);
 // Después de los dos horarios del cron (5:17 y 6:47 a. m.), para no duplicar si GitHub sí cumple.
 const START_HOUR = 7;
 const CHECK_EVERY_MS = 10 * 60_000;
@@ -48,8 +49,8 @@ const github = (token, path, init = {}) =>
   });
 
 const check = async (token) => {
-  const { day, weekday, hour } = bogotaNow();
-  if (!DAYS.has(weekday) || hour < START_HOUR || doneDays.has(day)) return;
+  const { day, hour } = bogotaNow();
+  if (!isPublicationDay() || hour < START_HOUR || doneDays.has(day)) return;
 
   // Colombia no tiene horario de verano: la medianoche local es siempre las 05:00 UTC.
   const res = await github(token, `/runs?per_page=20&created=${encodeURIComponent(`>=${day}T05:00:00Z`)}`);
