@@ -55,7 +55,8 @@ const Footer = () => (
         </nav>
 
         {/* Contacto: visible en todos los tamaños y coherente con los datos estructurados (SEO local) */}
-        <address className="flex flex-col items-center gap-1 not-italic md:items-end">
+        {/* data-copiable: el correo y el teléfono se pueden copiar aunque el resto del contenido esté protegido */}
+        <address data-copiable="" className="flex flex-col items-center gap-1 not-italic md:items-end">
           <a
             href="mailto:contacto@datasyslatam.com"
             className="text-xs text-steel-400 hover:text-white transition-colors duration-200 tracking-wide"

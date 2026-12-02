@@ -163,6 +163,8 @@ const AssistantPanel = ({ onClose }: Props) => {
       role="dialog"
       aria-modal="false"
       aria-labelledby="assistant-title"
+      // Las respuestas del asistente se pueden seleccionar y copiar (ver src/lib/contentProtection.ts).
+      data-copiable=""
       // En pantallas grandes, el panel queda entre el menú del sitio (72 px) y el botón flotante.
       className="nova-panel-bg fixed inset-0 z-[110] flex flex-col overflow-hidden font-body text-navy-900 shadow-2xl outline-none sm:inset-auto sm:bottom-24 sm:right-6 sm:h-[min(640px,calc(100dvh-11rem))] sm:w-[390px] sm:rounded-3xl sm:border sm:border-[#7c3aed]/15"
     >

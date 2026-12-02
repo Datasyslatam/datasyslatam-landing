@@ -4,9 +4,11 @@ import App from "./App.tsx";
 import { loadNotFound, loadPage } from "./loadPage.tsx";
 import { resolveRoute } from "./routes.ts";
 import { withChunkReload } from "./lib/chunkReload.ts";
+import { protectContent } from "./lib/contentProtection.ts";
 import "./index.css";
 
 const boot = async () => {
+  protectContent();
   const container = document.getElementById("root")!;
   const route = resolveRoute(window.location.pathname);
   const post = route.type === "blog-post" ? await loadPost(route.slug) : null;

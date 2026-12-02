@@ -95,6 +95,28 @@
   }
 
   /*
+   * Protección de contenido (disuasiva, ver src/lib/contentProtection.ts): el texto no se selecciona y las imágenes no
+   * se arrastran ni se guardan con una pulsación larga en iOS. Los campos de formulario, el asistente y el contacto
+   * (data-copiable) siguen siendo seleccionables. Los lectores de pantalla no se ven afectados.
+   */
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  :where(input, textarea, select, [contenteditable]:not([contenteditable="false"]), [data-copiable], [data-copiable] *) {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  img,
+  picture,
+  svg {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+
+  /*
    * Foco visible al navegar con teclado: anillo azul oscuro con un borde blanco, que se distingue tanto en las
    * secciones claras como en las azul marino. Los campos de formulario conservan su propio estilo de foco.
    */
