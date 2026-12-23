@@ -1,0 +1,591 @@
+{
+  "metaTitle": "ISO Consulting for SMEs in Colombia | DataSys Latam",
+  "metaDescription": "ISO 9001, 14001, 45001, 27001, 22301 and 21001 consulting and implementation for SMEs in Barranquilla, Colombia and Latin America. Request an assessment.",
+  "metaKeywords": [
+    "ISO consulting for small businesses",
+    "management system consulting",
+    "ISO 9001 implementation",
+    "ISO 14001 consulting",
+    "ISO 45001 implementation",
+    "ISO 27001 consulting",
+    "ISO 22301 implementation",
+    "ISO 21001 consulting",
+    "integrated management systems",
+    "business process standardization",
+    "quality consulting for companies",
+    "ISO certification advice",
+    "ISO implementation in Colombia",
+    "ISO implementation in Barranquilla",
+    "ISO implementation in Latin America",
+    "ISO consulting in Colombia",
+    "ISO consulting in Barranquilla"
+  ],
+  "shareImage": {
+    "alt": "DataSys Latam Group: ISO standards consulting for small and medium-sized businesses in Barranquilla, Colombia and Latin America"
+  },
+  "eyebrow": "ISO standards consulting for small and medium-sized businesses",
+  "h1": "Standardize your processes. Strengthen your company",
+  "lead": "We implement and strengthen ISO management systems to help you organize your processes, manage risks, improve quality and build a company that is more efficient, more reliable and ready to grow.",
+  "heroImageAlt": "Armando José López González, consultant at DataSys Latam Group, leading a training session on ISO management systems",
+  "heroHighlights": [
+    "We standardize your processes",
+    "We manage controls and responsibilities",
+    "We improve your performance",
+    "We digitize your system"
+  ],
+  "primaryCta": "Request an ISO assessment",
+  "secondaryCta": {
+    "label": "Explore the ISO standards"
+  },
+  "whatsappText": "Hello, I'm interested in ISO standards consulting for my company.",
+  "leadNeedsLabel": "ISO standard of interest",
+  "leadNeeds": [
+    "ISO 9001 – Quality",
+    "ISO 14001 – Environmental management",
+    "ISO 45001 – Occupational health and safety",
+    "ISO/IEC 27001 – Information security",
+    "ISO 22301 – Business continuity",
+    "ISO 21001 – Educational organizations",
+    "Integrated management system",
+    "I'm not sure, I need advice"
+  ],
+  "leadFields": [
+    {
+      "label": "Industry",
+      "placeholder": "E.g. manufacturing, healthcare, education, services"
+    },
+    {
+      "label": "Current status of the management system",
+      "options": [
+        "We have no management system in place",
+        "We have documented processes, but no structured system",
+        "We are implementing an ISO standard",
+        "We are already certified and need to improve",
+        "We need to prepare for an audit",
+        "We want to integrate several standards"
+      ]
+    }
+  ],
+  "leadSubmitLabel": "Request an ISO assessment",
+  "leadTitle": "Request your ISO assessment",
+  "leadText": "Tell us where your company stands. We will contact you to learn about your operation and then present a proposal with the scope, stages and timelines, with no obligation.",
+  "breadcrumb": "ISO consulting",
+  "schema": {
+    "name": "ISO management system consulting",
+    "serviceType": "Consulting and implementation of ISO standards",
+    "offers": [
+      {
+        "name": "ISO 9001 consulting",
+        "description": "Implementation and improvement of quality management systems."
+      },
+      {
+        "name": "ISO 14001 consulting",
+        "description": "Implementation and improvement of environmental management systems."
+      },
+      {
+        "name": "ISO 45001 consulting",
+        "description": "Implementation and improvement of occupational health and safety management systems."
+      },
+      {
+        "name": "ISO/IEC 27001 consulting",
+        "description": "Implementation and improvement of information security management systems."
+      },
+      {
+        "name": "ISO 22301 consulting",
+        "description": "Implementation and improvement of business continuity management systems."
+      },
+      {
+        "name": "ISO 21001 consulting",
+        "description": "Implementation and improvement of management systems for educational organizations."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "eyebrow": "Does this sound familiar?",
+      "title": "Does your company need to organize and standardize its processes?",
+      "questions": [
+        "Do your employees carry out the same activities in different ways?",
+        "Do processes depend too much on what certain people know?",
+        "Do you have trouble controlling documents and records?",
+        "Do you lack indicators to evaluate how your processes perform?",
+        "Do errors or rework occur that could be prevented?",
+        "Do you find it hard to identify and manage the risks in your operation?",
+        "Do you need to improve customer satisfaction?",
+        "Does your company need to strengthen its environmental practices?",
+        "Do you need to organize occupational health and safety management?",
+        "Do you have to prepare for an ISO audit or certification?"
+      ],
+      "closing": "An organized company doesn't depend on improvisation. It works with defined processes, clear responsibilities and control mechanisms."
+    },
+    {
+      "eyebrow": "The first step",
+      "title": "It all starts with an ISO assessment",
+      "text": "We review how your company operates today against the requirements of the standard you are interested in. If you don't yet know which one you need, we help you identify it.",
+      "points": [
+        "Current status of your processes against the standard",
+        "Gaps and priorities identified",
+        "Proposal with scope, stages and timelines",
+        "No commercial commitment"
+      ],
+      "primary": "Request an ISO assessment",
+      "secondary": "Talk to a consultant"
+    },
+    {
+      "eyebrow": "What we offer",
+      "title": "We standardize your processes to strengthen your company's management and growth",
+      "intro": "We support small and medium-sized businesses in implementing, maintaining and improving management systems based on ISO standards, with solutions adapted to each organization's reality.",
+      "items": [
+        {
+          "title": "Management",
+          "text": "Organization, standardization and control of processes."
+        },
+        {
+          "title": "Compliance",
+          "text": "Identification and management of the requirements that apply to your organization."
+        },
+        {
+          "title": "Improvement",
+          "text": "Performance tracking, analysis of results and continual improvement."
+        }
+      ],
+      "note": "We don't sell manuals, procedures or templates: we work with you to build a management system that can be applied and maintained in daily operations."
+    },
+    {
+      "eyebrow": "ISO standards we implement",
+      "title": "Six specialized consulting areas",
+      "intro": "Choose the standard you are interested in. If you need more than one, we integrate them into a single management system.",
+      "pointsLabel": "It helps you",
+      "benefitsLabel": "Examples of use",
+      "quickNav": {
+        "iso-9001": "ISO 9001 · Quality",
+        "iso-14001": "ISO 14001 · Environment",
+        "iso-45001": "ISO 45001 · Health and safety",
+        "iso-27001": "ISO/IEC 27001 · Information",
+        "iso-22301": "ISO 22301 · Continuity",
+        "iso-21001": "ISO 21001 · Education"
+      },
+      "items": [
+        {
+          "badge": "ISO 9001:2026",
+          "title": "ISO 9001: Quality Management System",
+          "kicker": "Quality in your processes, confidence for your customers",
+          "text": "It aims for your organization to consistently deliver products and services that meet your customers' expectations. It applies to organizations of different sizes and sectors.",
+          "points": [
+            "Standardize your processes",
+            "Define responsibilities and controls",
+            "Improve product and service management",
+            "Identify risks and opportunities",
+            "Manage customer needs and expectations",
+            "Measure performance through indicators",
+            "Manage nonconformities and corrective actions",
+            "Promote continual improvement"
+          ],
+          "benefits": [
+            "Service companies standardizing how they serve customers",
+            "Manufacturers that control the quality of their products",
+            "Suppliers whose customers ask for a quality system"
+          ]
+        },
+        {
+          "badge": "ISO 14001:2026",
+          "title": "ISO 14001: Environmental Management System",
+          "kicker": "Manage your environmental impact responsibly",
+          "text": "It aims for your organization to understand and manage how its activities affect the environment.",
+          "points": [
+            "Identify environmental aspects and impacts",
+            "Manage environmental risks and opportunities",
+            "Establish operational controls",
+            "Improve the use of resources",
+            "Manage waste and environmental practices",
+            "Evaluate compliance with environmental obligations",
+            "Set environmental performance objectives"
+          ],
+          "benefits": [
+            "Plants with discharges, emissions or waste",
+            "Logistics and construction companies",
+            "Suppliers with environmental requirements from their customers"
+          ]
+        },
+        {
+          "badge": "ISO 45001:2018",
+          "title": "ISO 45001: Occupational Health and Safety",
+          "kicker": "Strengthen health and safety in your workplace",
+          "text": "It aims to prevent work-related injury and ill health.",
+          "points": [
+            "Identify hazards and assess occupational risks",
+            "Establish preventive controls",
+            "Promote worker participation",
+            "Strengthen the culture of prevention",
+            "Manage incidents and opportunities for improvement",
+            "Set health and safety objectives",
+            "Evaluate the performance of the system"
+          ],
+          "benefits": [
+            "Companies with plant, construction or field work",
+            "Companies that want to go beyond the SG-SST",
+            "Suppliers to sectors with demanding requirements"
+          ],
+          "note": "In Colombia, the occupational health and safety management system (SG-SST) under Decree 1072 of 2015 and the minimum standards of Resolution 0312 of 2019 are legal obligations. ISO 45001 is voluntary and does not replace them: implementing it does not exempt you from complying with them."
+        },
+        {
+          "badge": "ISO/IEC 27001:2022",
+          "title": "ISO/IEC 27001: Information Security",
+          "kicker": "Protect the information that keeps your company running",
+          "text": "It aims to protect the confidentiality, integrity and availability of information.",
+          "points": [
+            "Identify information security risks",
+            "Establish security policies and controls",
+            "Manage access and responsibilities",
+            "Strengthen incident management",
+            "Improve the protection of business information",
+            "Manage supplier and technology service risks",
+            "Promote a culture of security"
+          ],
+          "benefits": [
+            "Technology and digital service companies",
+            "Organizations that handle their customers' data",
+            "Suppliers required to have security controls"
+          ],
+          "note": "Implementing a management system does not eliminate every risk or guarantee immunity from security incidents."
+        },
+        {
+          "badge": "ISO 22301:2019",
+          "title": "ISO 22301: Business Continuity",
+          "kicker": "Prepare your company to keep operating when the unexpected happens",
+          "text": "It aims for your company to be prepared to respond to events that could interrupt its operations.",
+          "points": [
+            "Identify critical activities and processes",
+            "Analyze the impact of disruptions",
+            "Assess risks to continuity",
+            "Define continuity strategies",
+            "Establish business continuity plans",
+            "Prepare response and recovery procedures",
+            "Carry out exercises and tests"
+          ],
+          "benefits": [
+            "Companies that cannot stop their service",
+            "Operations that depend on systems or on a single supplier",
+            "Organizations exposed to natural events or failures"
+          ]
+        },
+        {
+          "badge": "ISO 21001:2025",
+          "title": "ISO 21001: Educational Organizations",
+          "kicker": "Strengthen the management and quality of educational services",
+          "text": "It aims for educational organizations to respond better to the needs of their students and other interested parties.",
+          "points": [
+            "Organize institutional processes",
+            "Identify the needs of students and interested parties",
+            "Improve the delivery of educational services",
+            "Establish evaluation mechanisms",
+            "Manage resources and competencies",
+            "Monitor educational results",
+            "Promote continual improvement"
+          ],
+          "benefits": [
+            "Schools",
+            "Training institutions",
+            "Professional training centers"
+          ]
+        }
+      ],
+      "note": "Editions in force as of November 2026. ISO 45001, ISO/IEC 27001 and ISO 22301 are applied together with their 2024 climate change amendment."
+    },
+    {
+      "eyebrow": "New editions",
+      "title": "ISO 9001:2026, ISO 14001:2026 and ISO 21001:2025: implementation and transition",
+      "paragraphs": [
+        "ISO published ISO 9001:2026 in September 2026, ISO 14001:2026 in April 2026 and ISO 21001:2025 in 2025. If your company is starting now, we implement the current edition directly so you don't have to do it twice.",
+        "If you are already certified to a previous edition, we help you plan the transition within the period set by your certification body, focusing on the changes that add the most value to your operation."
+      ],
+      "link": {
+        "label": "Read: ISO 9001 for small businesses, where to start"
+      }
+    },
+    {
+      "eyebrow": "Benefits",
+      "title": "What does your company gain by implementing an ISO management system?",
+      "items": [
+        "Defined, standardized processes",
+        "Clearly established responsibilities",
+        "Greater control over operations",
+        "Organized documentation",
+        "Better risk management",
+        "Indicators to evaluate results",
+        "Identification of opportunities for improvement",
+        "Greater traceability of activities",
+        "More confidence among customers and interested parties",
+        "Better preparation for audits",
+        "A culture of continual improvement"
+      ],
+      "note": "The benefits depend on management commitment, employee participation and the actual application of the management system."
+    },
+    {
+      "eyebrow": "How we work",
+      "title": "Our consulting methodology",
+      "intro": "From Barranquilla, we support companies in Colombia and Latin America through six stages:",
+      "items": [
+        {
+          "title": "Organizational assessment",
+          "text": "We analyze the state of your company, its processes, its needs and its level of compliance with the standard."
+        },
+        {
+          "title": "System planning",
+          "text": "We define the scope, objectives, activities, responsibilities and implementation plan."
+        },
+        {
+          "title": "Design and standardization",
+          "text": "We identify processes, responsibilities, interactions, controls and the documentation needed."
+        },
+        {
+          "title": "Implementation and adoption",
+          "text": "We support your teams in applying the procedures, controls and tools."
+        },
+        {
+          "title": "Evaluation and internal audit",
+          "text": "We support the evaluation of requirements, the identification of findings and the improvement actions."
+        },
+        {
+          "title": "Preparation and continual improvement",
+          "text": "We help you prepare for the external audit and strengthen the system."
+        }
+      ],
+      "note": "The certification audit and the decision to grant the certificate rest with an independent, competent certification body."
+    },
+    {
+      "eyebrow": "An important difference",
+      "title": "Consulting and certification are separate services",
+      "paragraphs": [
+        "DataSys Latam Group provides consulting: we help you implement, maintain and improve your management system, and prepare for the audit. We do not issue certificates or guarantee the outcome of a certification.",
+        "Certification is an independent evaluation carried out by a competent certification body. In Colombia, we recommend checking that the body is accredited by ONAC, the national accreditation body, and we support you in making that choice."
+      ]
+    },
+    {
+      "eyebrow": "ISO consulting adapted to smaller companies",
+      "title": "Implementing an ISO standard doesn't have to become a burden for your company",
+      "intro": "A small or medium-sized business can move step by step toward an organized, sustainable management system. We adapt the scope and working method to:",
+      "items": [
+        "The size of your organization",
+        "Your line of business",
+        "The number of processes",
+        "The complexity of your operations",
+        "The resources available",
+        "Your risks and needs",
+        "Your business goals"
+      ],
+      "note": "Documentation should be proportionate to the nature and complexity of your processes. We don't propose lengthy or bureaucratic document structures."
+    },
+    {
+      "eyebrow": "Integrated management systems",
+      "title": "Several ISO standards, one management system",
+      "intro": "Some organizations implement more than one standard through an Integrated Management System (IMS), which builds on what the standards have in common.",
+      "examplesTitle": "Examples of integration",
+      "examples": [
+        "ISO 9001 + ISO 14001",
+        "ISO 9001 + ISO 45001",
+        "ISO 9001 + ISO/IEC 27001",
+        "ISO 9001 + ISO 14001 + ISO 45001",
+        "Several standards, according to your organization's needs"
+      ],
+      "note": "The standards do not have exactly the same requirements: integration must take into account the particular requirements of each one.",
+      "benefitsTitle": "Benefits of integrating your management systems",
+      "benefits": [
+        "Common, better organized processes",
+        "Less duplicate documentation",
+        "Coordinated risk management",
+        "Integrated internal audits, where appropriate",
+        "Aligned indicators and objectives",
+        "Better use of resources"
+      ]
+    },
+    {
+      "eyebrow": "Digitization and technology",
+      "title": "We don't just help you structure your management system. We can also help you digitize your operation",
+      "intro": "We bring together quality management, technology and digital transformation. We choose the tools according to what your system needs.",
+      "examplesTitle": "What digital tools can make easier",
+      "examples": [
+        "Document management",
+        "Version control",
+        "Process tracking",
+        "Risk management",
+        "Nonconformity records",
+        "Corrective action tracking",
+        "KPI control",
+        "Audit management",
+        "Information lookup",
+        "Tracking of objectives and improvement plans"
+      ],
+      "benefitsTitle": "Governex, our platform for quality management systems, includes",
+      "benefits": [
+        "Process map and process descriptions",
+        "Risk and opportunity matrix",
+        "Master list of documents",
+        "Audit program and findings",
+        "Nonconformities and improvement actions",
+        "KPIs and management review"
+      ],
+      "imageAlt": "Executive summary of a quality management system in Governex with KPIs, compliance by process and a risk map",
+      "caption": "Governex is designed for quality management systems based on ISO 9001. For other standards, we evaluate the right tool for each project.",
+      "link": {
+        "label": "Discover Governex"
+      }
+    },
+    {
+      "eyebrow": "Services that grow with you",
+      "title": "From consulting to data-driven management",
+      "intro": "We don't just help you implement your management system: we can also help you digitize it and make the most of the information it generates.",
+      "items": [
+        {
+          "name": "Consulting",
+          "title": "Implementation of ISO standards",
+          "text": "Standardize and strengthen the management of your company."
+        },
+        {
+          "name": "Technology",
+          "title": "Governex",
+          "text": "Digitize and control your quality management system.",
+          "linkLabel": "View Governex"
+        },
+        {
+          "name": "Evolution",
+          "title": "Analytics and artificial intelligence",
+          "text": "Use your information to improve follow-up and decisions.",
+          "linkLabel": "View data analytics"
+        }
+      ]
+    },
+    {
+      "eyebrow": "Who leads the consulting practice",
+      "title": "Experience in management systems and training",
+      "name": "Armando José López González",
+      "paragraphs": [
+        "Industrial engineer with a master's degree in Business Management and a graduate specialization in Human Talent Management, with 26 years of experience in engineering, the implementation and administration of management systems, and professional training.",
+        "Since 2016 he has served as an education professional at ICONTEC, Colombia's national standards body, and he is a lecturer in the graduate program in Quality Management at Universidad del Norte (Uninorte)."
+      ],
+      "imageAlt": "Armando José López González during a training session on ISO certification"
+    },
+    {
+      "eyebrow": "Why DataSys",
+      "title": "Why choose DataSys Latam Group?",
+      "intro": "We understand both the requirements of the standards and the operational needs of companies.",
+      "items": [
+        {
+          "title": "The real needs of smaller companies",
+          "text": "Consulting tailored to your size, not a template."
+        },
+        {
+          "title": "Process approach",
+          "text": "We standardize processes and responsibilities so the system works day to day."
+        },
+        {
+          "title": "Quality, technology and digital transformation",
+          "text": "We combine management with the tools that make it easier."
+        },
+        {
+          "title": "Support during implementation",
+          "text": "We work with your team so the system runs without depending on the consultant."
+        },
+        {
+          "title": "Audit preparation",
+          "text": "We support the internal audit and preparation for the external audit."
+        },
+        {
+          "title": "Continual improvement and digitization",
+          "text": "Your system can keep improving and go digital when you need it to."
+        }
+      ]
+    },
+    {
+      "title": "It's time to strengthen the way your company is managed",
+      "text": "Let's identify which management system your organization needs and how we can help you standardize your processes, manage your risks and improve your performance. At DataSys, we support you on the path to more organized and efficient business management.",
+      "primary": "Request an ISO assessment",
+      "secondary": "Talk to a consultant"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is an ISO standard and what is it for?",
+      "a": "It is an international standard that sets out good practices for managing a subject, such as quality, the environment or information security. It helps you organize processes, define controls and improve in an orderly way."
+    },
+    {
+      "q": "Which ISO standard does my company need?",
+      "a": "It depends on your activity, your risks and what your customers require. ISO 9001 is usually the starting point, but it isn't always the priority. During the assessment, we help you identify the one that suits you best."
+    },
+    {
+      "q": "Can a small or medium-sized business implement an ISO standard?",
+      "a": "Yes. ISO management system standards apply to organizations of different sizes. We adapt the scope and documentation to your company so that the system is useful and sustainable."
+    },
+    {
+      "q": "What is the difference between implementing and certifying a management system?",
+      "a": "Implementing means putting the system into operation in your company. Certifying means that an independent body audits that system and decides whether it meets the standard. You can implement a standard without becoming certified."
+    },
+    {
+      "q": "How long can it take to implement an ISO standard?",
+      "a": "It depends on the size of your company, the scope, the complexity of your processes and your starting point. After the assessment, we present a plan with stages and timelines for your case."
+    },
+    {
+      "q": "Is it possible to implement several ISO standards at the same time?",
+      "a": "Yes, through an integrated management system that builds on common processes. We evaluate with you whether to do it all at once or in stages, and address the particular requirements of each standard."
+    },
+    {
+      "q": "What documents does a company need to implement ISO 9001?",
+      "a": "The standard calls for documented information such as the scope of the system, the quality policy and the quality objectives, as well as records that provide evidence of the operation. There is no fixed number: it depends on the nature and complexity of your processes."
+    },
+    {
+      "q": "Is it mandatory to hire a consultant to implement an ISO standard?",
+      "a": "No. A company can do it with its own team. Consulting brings experience and method that save rework, and we work to make sure the system runs without depending on the consultant."
+    },
+    {
+      "q": "What happens during a certification audit?",
+      "a": "A certification body reviews your system's documentation and readiness, and then evaluates how it works in practice. If it finds nonconformities, your company must address them. Based on that evidence, the body decides whether to grant the certificate."
+    },
+    {
+      "q": "Does DataSys issue the ISO certificate?",
+      "a": "No. The certificate is granted by an independent certification body; we recommend checking that it is accredited by ONAC, Colombia's national accreditation body. We help you arrive prepared for that audit, without guaranteeing the outcome."
+    },
+    {
+      "q": "How are management systems maintained and improved after certification?",
+      "a": "With internal audits, management review, KPI tracking and improvement actions. In addition, the certification body carries out periodic surveillance and recertification audits."
+    },
+    {
+      "q": "Is it possible to digitize the management system's documentation and processes?",
+      "a": "Yes. You can move processes, risks, audits, nonconformities and KPIs to digital tools. For quality systems we have Governex, our platform, and for other needs we evaluate the right tool."
+    },
+    {
+      "q": "Do you implement the current edition of each standard?",
+      "a": "Yes. If your company is starting now, we implement the current edition, such as ISO 9001:2026 or ISO 14001:2026. If you are already certified to a previous edition, we help you plan the transition with your certification body."
+    },
+    {
+      "q": "Is ISO 9001 certification mandatory in Colombia?",
+      "a": "No, certification is voluntary. It becomes essential when a private customer requires it as a condition for buying from you. In public procurement, Law 1150 of 2007 establishes that quality certifications cannot be required as a qualifying condition or used to award points."
+    },
+    {
+      "q": "How much does ISO consulting cost?",
+      "a": "@precio"
+    }
+  ],
+  "related": [
+    {
+      "label": "Take the free 10-minute ISO 9001 self-assessment"
+    },
+    {
+      "label": "Governex: software for quality management systems"
+    },
+    {
+      "label": "Process digitization for small and medium-sized businesses"
+    },
+    {
+      "label": "Data analytics for businesses"
+    },
+    {
+      "label": "Artificial intelligence for businesses"
+    },
+    {
+      "label": "ISO 9001 certified suppliers: why customers require them"
+    },
+    {
+      "label": "Documenting processes without drowning in paperwork"
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "ui": {
+    "label": "ISO 9001 self-assessment",
+    "close": "Close self-assessment",
+    "printTitle": "ISO 9001 Assessment | DataSys Latam",
+    "title": "What level is your Quality Management System at?",
+    "intro": "Assess the {n} key requirements of ISO 9001:2015, from clause 4 to clause 10. In about 10 minutes you will get your maturity level, your compliance by clause and a prioritized action plan you can download as a PDF.",
+    "chooseOption": "Choose one option for each requirement:",
+    "levelsTitle": "Maturity levels",
+    "start": "Start self-assessment",
+    "freeNote": "Free. For guidance only: it does not replace an audit.",
+    "before": "Before you start",
+    "dataTitle": "Your details for the report",
+    "dataIntro": "They appear on your report and allow us to review the result with you.",
+    "fields": {
+      "name": "Name",
+      "role": "Job title",
+      "company": "Company",
+      "email": "Email",
+      "sector": "Industry",
+      "size": "Company size",
+      "phone": "Phone or WhatsApp",
+      "select": "Select…"
+    },
+    "errors": {
+      "name": "Name is required.",
+      "company": "Company is required.",
+      "email": "Enter a valid email address.",
+      "sector": "Select an industry.",
+      "size": "Select a company size.",
+      "consent": "We need your authorization to continue."
+    },
+    "sectors": [
+      "Services",
+      "Retail and wholesale",
+      "Industry and manufacturing",
+      "Construction",
+      "Healthcare",
+      "Education",
+      "Transportation and logistics",
+      "Technology",
+      "Agribusiness",
+      "Public sector",
+      "Other"
+    ],
+    "sizes": ["Micro (1 to 10 people)", "Small (11 to 50)", "Medium (51 to 200)", "Large (more than 200)"],
+    "consent": "I authorize DataSys Latam Group to process my personal data in order to analyze this assessment and contact me about it, in accordance with Colombian Law 1581 of 2012.",
+    "courtesyNote": "Courtesy translation. This authorization is governed by Colombian law; in case of any discrepancy, the Spanish version prevails.",
+    "continue": "Continue",
+    "previous": "Back",
+    "progress": "Clause {chapter} · Step {step} of {total}",
+    "answered": "{n} of {total} answered",
+    "legend": "Complete: met, with evidence · Partial: partly met · None: not met · Not applicable: not counted.",
+    "clause": "Clause {clause}",
+    "seeResult": "See my result",
+    "nextChapter": "Next clause",
+    "answerAll": "Answer all {n} requirements to continue.",
+    "report": {
+      "eyebrow": "ISO 9001:2015 self-assessment report",
+      "notCalculable": "Compliance cannot be calculated",
+      "notCalculableText": "You marked every requirement as “Not applicable”. In a quality management system, almost all of these requirements apply to any company: repeat the self-assessment or talk to a consultant to review it.",
+      "level": "Maturity level",
+      "compliance": "{n}% compliance",
+      "scale": "Maturity level scale",
+      "distribution": "Breakdown of answers",
+      "byChapter": "Result by clause",
+      "notApplicable": "Not applicable",
+      "gaps": "Main strengths and gaps",
+      "strongest": "Strongest clauses",
+      "weakest": "Clauses that need attention",
+      "plan": "Suggested action plan",
+      "planIntro": "Requirements answered None (high priority) and Partial (medium priority), sorted by priority.",
+      "priority": { "alta": "High priority", "media": "Medium priority" },
+      "action": "Recommended action:",
+      "noneEvaluated": "No requirements were assessed, so there is no action plan to suggest.",
+      "allComplete": "All applicable requirements are complete. Keep your evidence up to date and continual improvement going.",
+      "disclaimer": "This self-assessment is a guidance tool for the PLAN stage of the PDCA cycle. It does not replace an audit, as it does not guarantee the principles of objectivity, impartiality and independence. Result based on ISO 9001:2015 (including Amendment 1:2024 on climate change).",
+      "copyright": "Management system consulting and digital solutions"
+    },
+    "sending": "Sending your result to DataSys Latam…",
+    "sentStrong": "We received your assessment.",
+    "sentText": "A DataSys Latam consultant will contact you to review the result and the action plan.",
+    "retry": "Try sending again",
+    "whatsappText": "Hello, I took the ISO 9001 self-assessment on datasyslatam.com: my management system is at the {level} level ({percent}% compliance). I'd like to review the action plan.",
+    "download": "Download report (PDF)",
+    "repeat": "Repeat self-assessment"
+  },
+  "answers": [
+    { "label": "Complete", "hint": "It is met and there is evidence." },
+    { "label": "Partial", "hint": "It is partly met or lacks sufficient evidence." },
+    { "label": "None", "hint": "It is not met." },
+    { "label": "Not applicable", "hint": "It does not apply to your company; not counted in the calculation." }
+  ],
+  "levels": [
+    {
+      "name": "Initial",
+      "description": "The management system is taking its first steps: most requirements are not met or depend on informal practices. A good place to start is the context, the process map and an implementation plan."
+    },
+    {
+      "name": "Developing",
+      "description": "Some elements of the system are defined, but there are significant gaps in documentation, monitoring and evidence. It is time to structure a phased implementation plan."
+    },
+    {
+      "name": "Implemented",
+      "description": "The system works in most processes, but gaps remain in evidence, monitoring or improvement. It is time to close them and prepare for an internal audit."
+    },
+    {
+      "name": "Established",
+      "description": "The system is in place and consistently generates evidence. The next step is to fine-tune indicators, audits and improvement for a smooth certification or renewal."
+    },
+    {
+      "name": "Optimized",
+      "description": "The system meets the requirements of the standard and improves continually. The challenge is to sustain it efficiently: digital evidence, real-time indicators and data-driven decisions."
+    }
+  ],
+  "chapters": [
+    {
+      "name": "Context of the organization",
+      "short": "Context",
+      "requirements": [
+        {
+          "text": "External and internal issues have been determined (e.g. SWOT/PESTEL, including climate change) and are monitored and reviewed.",
+          "action": "Prepare and update the context analysis (SWOT/PESTEL), including climate change, and define how often it is reviewed."
+        },
+        {
+          "text": "The relevant interested parties and their requirements have been identified and are monitored.",
+          "action": "Prepare the interested parties matrix with their needs, expectations and follow-up."
+        },
+        {
+          "text": "The scope of the QMS is defined and documented, with justification for any requirements that do not apply.",
+          "action": "Define and document the scope of the QMS (products, services and sites) and justify the requirements that do not apply."
+        },
+        {
+          "text": "The QMS processes are identified in a process map showing their sequence and interaction.",
+          "action": "Design the process map (strategic, core, support and evaluation processes) and their interaction."
+        },
+        {
+          "text": "Each process is characterized: inputs, outputs, owners, resources, control criteria and indicators.",
+          "action": "Prepare the profile of each process with inputs, outputs, owners, resources, controls and indicators."
+        }
+      ]
+    },
+    {
+      "name": "Leadership",
+      "short": "Leadership",
+      "requirements": [
+        {
+          "text": "Top management demonstrates leadership and commitment to the QMS: it takes accountability for its effectiveness, allocates resources and promotes the process approach and risk-based thinking.",
+          "action": "Formalize management commitment with assigned responsibilities, allocated resources and periodic monitoring of the QMS."
+        },
+        {
+          "text": "Customer, statutory and regulatory requirements are determined and met, and the focus on enhancing satisfaction is maintained.",
+          "action": "Establish mechanisms to identify customer and legal requirements and to verify compliance with them."
+        },
+        {
+          "text": "There is a quality policy appropriate to the purpose and context of the organization, with a commitment to meet requirements and to continual improvement.",
+          "action": "Establish the quality policy with the commitments required by the standard."
+        },
+        {
+          "text": "The policy is documented, communicated, understood and available to interested parties.",
+          "action": "Design a strategy to communicate the policy and verify that it is understood."
+        },
+        {
+          "text": "QMS roles, responsibilities and authorities are assigned, communicated and understood.",
+          "action": "Prepare the QMS roles and responsibilities matrix and communicate it."
+        }
+      ]
+    },
+    {
+      "name": "Planning",
+      "short": "Planning",
+      "requirements": [
+        {
+          "text": "The risks and opportunities of each process have been identified and assessed.",
+          "action": "Build the risk and opportunity matrix by process, with an assessment methodology."
+        },
+        {
+          "text": "Actions to address risks and opportunities are planned, integrated into the processes and evaluated for effectiveness.",
+          "action": "Define risk treatment plans with owners, dates and an evaluation of effectiveness."
+        },
+        {
+          "text": "Quality objectives are measurable, consistent with the policy, communicated and monitored.",
+          "action": "Define SMART objectives aligned with the policy and a dashboard to track them."
+        },
+        {
+          "text": "There is a plan to achieve the objectives: what will be done, resources, owner, deadline and how results will be evaluated.",
+          "action": "Prepare the objectives planning matrix (what, resources, who, when, how it is evaluated)."
+        },
+        {
+          "text": "Changes to the QMS are planned considering their purpose, consequences, resources and responsibilities.",
+          "action": "Establish a change management procedure with its corresponding record."
+        }
+      ]
+    },
+    {
+      "name": "Support",
+      "short": "Support",
+      "requirements": [
+        {
+          "text": "The people, infrastructure and environment needed to operate the processes are determined and provided.",
+          "action": "Identify resource needs and establish infrastructure maintenance plans."
+        },
+        {
+          "text": "Monitoring and measuring equipment is identified, calibrated or verified, and traceable.",
+          "action": "Take inventory of measuring equipment and schedule calibrations/verifications."
+        },
+        {
+          "text": "Organizational knowledge is determined, maintained and made available.",
+          "action": "Implement a knowledge management strategy (lessons learned, repository, mentoring)."
+        },
+        {
+          "text": "The competence required for each position is defined, staff are trained and the effectiveness of training is evaluated.",
+          "action": "Update job profiles, the training plan and the evaluation of training effectiveness."
+        },
+        {
+          "text": "Staff are aware of the policy, the objectives, their contribution and the implications of not conforming.",
+          "action": "Develop an awareness program and verify that it has taken hold."
+        },
+        {
+          "text": "Internal and external communication is planned: what, when, with whom, how and who communicates.",
+          "action": "Prepare the internal and external communications matrix."
+        },
+        {
+          "text": "Documented information is controlled: creation, updating, versions, access, retention and disposition.",
+          "action": "Implement the procedure and master list for the control of documented information (ideally digital)."
+        }
+      ]
+    },
+    {
+      "name": "Operation",
+      "short": "Operation",
+      "requirements": [
+        {
+          "text": "Operations are planned and controlled using defined criteria, including control of outsourced processes.",
+          "action": "Document operational planning with acceptance criteria and controls."
+        },
+        {
+          "text": "There is communication with customers about products, inquiries, contracts, complaints and customer property.",
+          "action": "Define customer communication channels and a system for handling requests, complaints and suggestions."
+        },
+        {
+          "text": "Requirements for products and services are determined and reviewed before making a commitment to the customer.",
+          "action": "Implement a review of requirements prior to quotations, contracts or orders."
+        },
+        {
+          "text": "Design and development is planned and controlled: inputs, reviews, verification, validation, outputs and changes.",
+          "action": "Establish a staged design and development procedure, or justify its exclusion."
+        },
+        {
+          "text": "Criteria are applied to select, evaluate, monitor and re-evaluate external providers.",
+          "action": "Implement the supplier selection, evaluation and re-evaluation procedure."
+        },
+        {
+          "text": "Suppliers are informed of the requirements for what is purchased, competence, controls and verifications.",
+          "action": "Standardize purchase orders/contracts with the requirements communicated to the supplier."
+        },
+        {
+          "text": "Production or service provision is carried out under controlled conditions (instructions, resources, competent staff, validation).",
+          "action": "Document work instructions and control points for service provision or production."
+        },
+        {
+          "text": "Identification, traceability, care of customer property and preservation of outputs are ensured.",
+          "action": "Define identification, traceability and preservation mechanisms, and a record of customer property."
+        },
+        {
+          "text": "Post-delivery activities are managed and changes in production or service are controlled.",
+          "action": "Establish the after-sales protocol and the control of operational changes."
+        },
+        {
+          "text": "Compliance with requirements is verified before products and services are released, with evidence and traceability to the person authorizing release.",
+          "action": "Design release checklists with acceptance criteria."
+        },
+        {
+          "text": "Nonconforming outputs are identified, controlled and documented, and their treatment is decided.",
+          "action": "Implement the nonconforming product/service procedure and its record."
+        }
+      ]
+    },
+    {
+      "name": "Performance evaluation",
+      "short": "Evaluation",
+      "requirements": [
+        {
+          "text": "What is measured, the methods, the frequency and the process performance indicators are defined.",
+          "action": "Build the indicator dashboard by process (definition sheet, target, frequency, owner)."
+        },
+        {
+          "text": "Customer perception of satisfaction is measured and analyzed.",
+          "action": "Run the satisfaction survey and analyze its results with action plans."
+        },
+        {
+          "text": "Data is analyzed and evaluated to make decisions (conformity, effectiveness, risks, suppliers, improvements).",
+          "action": "Establish periodic data analysis reports to support decision-making."
+        },
+        {
+          "text": "Planned internal audits are carried out by competent, impartial auditors, and action is taken on their findings.",
+          "action": "Establish the internal audit program with competent, impartial auditors and follow-up on findings."
+        },
+        {
+          "text": "Top management reviews the QMS at planned intervals with the inputs and outputs required by the standard.",
+          "action": "Schedule the management review with a report covering all the required inputs."
+        }
+      ]
+    },
+    {
+      "name": "Improvement",
+      "short": "Improvement",
+      "requirements": [
+        {
+          "text": "Improvement opportunities are determined and selected to meet requirements and enhance customer satisfaction.",
+          "action": "Implement a prioritized register of improvement opportunities."
+        },
+        {
+          "text": "Nonconformities are corrected, their root cause is analyzed, corrective action is taken and its effectiveness is verified.",
+          "action": "Implement the corrective action procedure with root cause analysis (5 Whys, Ishikawa)."
+        },
+        {
+          "text": "There is evidence of continual improvement of the suitability, adequacy and effectiveness of the QMS.",
+          "action": "Document improvement results and follow up on them in the management review."
+        }
+      ]
+    }
+  ]
+}

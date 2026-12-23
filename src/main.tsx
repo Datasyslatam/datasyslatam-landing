@@ -1,26 +1,23 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
-import { loadPost } from "virtual:blog-posts";
-import App from "./App.tsx";
-import { loadNotFound, loadPage } from "./loadPage.tsx";
-import { resolveRoute } from "./routes.ts";
+import { loadPage } from "./loadPage.tsx";
 import { withChunkReload } from "./lib/chunkReload.ts";
 import { protectContent } from "./lib/contentProtection.ts";
+import { restorePosition } from "./i18n/preference.ts";
 import "./index.css";
 
 const boot = async () => {
   protectContent();
   const container = document.getElementById("root")!;
-  const route = resolveRoute(window.location.pathname);
-  const post = route.type === "blog-post" ? await loadPost(route.slug) : null;
   // Si el JavaScript de la página ya no existe (HTML guardado de una versión anterior), se recarga una vez.
-  const page = await withChunkReload(() => loadPage(route, post))();
+  const { app, route, found } = await withChunkReload(() => loadPage(window.location.pathname))();
+  document.documentElement.lang = route.lang; // 404.html es el mismo para todos los idiomas
 
   // Cada página publicada trae su HTML ya renderizado (ver scripts/prerender.mjs): se hidrata.
-  // Las rutas inexistentes reciben el HTML del inicio, así que se descarta y se renderiza el 404.
-  if (page && container.hasChildNodes()) {
-    hydrateRoot(container, <App>{page}</App>);
+  // Las rutas inexistentes reciben 404.html, en español: se descarta y se renderiza el 404 en el idioma de la ruta.
+  if (found && container.hasChildNodes()) {
+    hydrateRoot(container, app);
+    restorePosition();
   } else {
-    const app = <App>{page ?? (await loadNotFound())}</App>;
     container.replaceChildren();
     createRoot(container).render(app);
   }

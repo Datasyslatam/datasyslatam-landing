@@ -1,15 +1,22 @@
 // Convierte los artículos de content/blog/*.md (frontmatter YAML + Markdown) en módulos
 // virtuales durante el build. El listado solo lleva metadatos; cada artículo es un chunk
 // aparte que se carga bajo demanda, así el JavaScript del sitio no crece con el blog.
+//
+// Traducciones: content/blog/<idioma>/<mismo nombre de archivo>.md, con slug, título, descripción, palabras clave, texto
+// de la imagen, preguntas y cuerpo propios. La fecha, el autor, el área, la portada y las fuentes salen del original.
+// Un artículo sin traducir se publica solo en español: no hace falta traducirlo para que el build pase.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { Marked } from "marked";
 import { parse as parseYaml } from "yaml";
 import type { Plugin } from "vite";
+import { DEFAULT_LANG, LANGS, type Lang } from "./src/i18n/config.ts";
 import type { BlogArea, BlogPost } from "./src/blog/types.ts";
 
 const INDEX_ID = "virtual:blog-posts";
+const LIST_PREFIX = "virtual:blog-list/";
 const POST_PREFIX = "virtual:blog-post/";
+const TRANSLATIONS_ID = "virtual:blog-translations";
 const RESOLVED_PREFIX = "\0";
 const WORDS_PER_MINUTE = 200;
 const SITE_HOST = "datasyslatam.com";
@@ -65,42 +72,53 @@ const readTopicAreas = (file: string) => {
 
 const toDate = (value: unknown) => (value instanceof Date ? value.toISOString().slice(0, 10) : String(value ?? ""));
 
-export const loadPosts = (dir: string, topicsFile = resolve("scripts/blog-agent/topics.json")): BlogPost[] => {
-  if (!existsSync(dir)) return [];
-  const topicAreas = readTopicAreas(topicsFile);
-  const posts = readdirSync(dir)
-    .filter((file) => file.endsWith(".md") && file.toLowerCase() !== "readme.md")
-    .map((file): BlogPost => {
-      const raw = readFileSync(join(dir, file), "utf8").replace(/\r\n/g, "\n");
-      const match = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(raw);
-      if (!match) throw new Error(`[blog] ${file}: falta el bloque de frontmatter (--- ... ---)`);
-      const data = (parseYaml(match[1]) ?? {}) as Record<string, unknown>;
-      const body = match[2];
-      if (FORBIDDEN.test(body)) throw new Error(`[blog] ${file}: el artículo contiene HTML no permitido`);
+/** Un artículo con el nombre de su archivo, que comparten el original y sus traducciones. */
+type SourcePost = BlogPost & { file: string };
 
-      const slug = required(data, "slug", file);
-      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error(`[blog] ${file}: slug inválido "${slug}"`);
-      const date = toDate(data.date);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`[blog] ${file}: fecha inválida "${date}"`);
+const markdownFiles = (dir: string) =>
+  existsSync(dir) ? readdirSync(dir).filter((file) => file.endsWith(".md") && file.toLowerCase() !== "readme.md") : [];
 
-      const words = body.split(/\s+/).filter(Boolean).length;
-      return {
-        slug,
-        title: required(data, "title", file),
-        description: required(data, "description", file),
-        date,
-        updated: data.updated ? toDate(data.updated) : undefined,
-        author: typeof data.author === "string" ? data.author : "DataSys Latam Group",
-        area: areaOf(data, topicAreas),
-        keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : [],
-        image: required(data, "image", file),
-        imageAlt: required(data, "imageAlt", file),
-        readingMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
-        html: markdown.parse(body, { async: false }) as string,
-        faq: Array.isArray(data.faq) ? (data.faq as BlogPost["faq"]).filter((f) => f?.q && f?.a) : [],
-        sources: Array.isArray(data.sources) ? (data.sources as BlogPost["sources"]).filter((s) => s?.url && s?.title) : [],
-      };
-    });
+/** Lee los artículos de una carpeta. En las traducciones, `originals` aporta los datos que no dependen del idioma. */
+const readPosts = (dir: string, topicAreas: Map<string, BlogArea>, originals?: Map<string, SourcePost>): SourcePost[] => {
+  const posts = markdownFiles(dir).map((name): SourcePost => {
+    const file = basename(dir) === "blog" ? name : `${basename(dir)}/${name}`;
+    const raw = readFileSync(join(dir, name), "utf8").replace(/\r\n/g, "\n");
+    const match = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(raw);
+    if (!match) throw new Error(`[blog] ${file}: falta el bloque de frontmatter (--- ... ---)`);
+    const own = (parseYaml(match[1]) ?? {}) as Record<string, unknown>;
+    const original = originals?.get(name);
+    if (originals && !original) throw new Error(`[blog] ${file}: no existe el artículo original content/blog/${name}`);
+    const data: Record<string, unknown> = original
+      ? { ...own, date: original.date, updated: original.updated, author: original.author, area: original.area, image: original.image, sources: own.sources ?? original.sources }
+      : own;
+    const body = match[2];
+    if (FORBIDDEN.test(body)) throw new Error(`[blog] ${file}: el artículo contiene HTML no permitido`);
+
+    const slug = required(data, "slug", file);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error(`[blog] ${file}: slug inválido "${slug}"`);
+    const date = toDate(data.date);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`[blog] ${file}: fecha inválida "${date}"`);
+
+    const words = body.split(/\s+/).filter(Boolean).length;
+    return {
+      file: name,
+      slug,
+      translations: {},
+      title: required(data, "title", file),
+      description: required(data, "description", file),
+      date,
+      updated: data.updated ? toDate(data.updated) : undefined,
+      author: typeof data.author === "string" ? data.author : "DataSys Latam Group",
+      area: areaOf(data, topicAreas),
+      keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : [],
+      image: required(data, "image", file),
+      imageAlt: required(data, "imageAlt", file),
+      readingMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
+      html: markdown.parse(body, { async: false }) as string,
+      faq: Array.isArray(data.faq) ? (data.faq as BlogPost["faq"]).filter((f) => f?.q && f?.a) : [],
+      sources: Array.isArray(data.sources) ? (data.sources as BlogPost["sources"]).filter((s) => s?.url && s?.title) : [],
+    };
+  });
 
   const slugs = new Set<string>();
   for (const post of posts) {
@@ -110,21 +128,36 @@ export const loadPosts = (dir: string, topicsFile = resolve("scripts/blog-agent/
   return posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 };
 
+/** Artículos por idioma: los originales (español) y sus traducciones, cada uno con los slugs de todas sus versiones. */
+export const loadPosts = (dir: string, topicsFile = resolve("scripts/blog-agent/topics.json")): Record<Lang, BlogPost[]> => {
+  const topicAreas = readTopicAreas(topicsFile);
+  const originals = readPosts(dir, topicAreas);
+  const byFile = new Map(originals.map((post) => [post.file, post]));
+  const all = LANGS.map((lang) => [lang, lang === DEFAULT_LANG ? originals : readPosts(join(dir, lang), topicAreas, byFile)] as const);
+  for (const [lang, posts] of all) for (const post of posts) byFile.get(post.file)!.translations[lang] = post.slug;
+  return Object.fromEntries(
+    all.map(([lang, posts]) => [lang, posts.map(({ file, ...post }) => ({ ...post, translations: byFile.get(file)!.translations }))]),
+  ) as Record<Lang, BlogPost[]>;
+};
+
 export const blogPlugin = (): Plugin => {
   // BLOG_CONTENT_DIR permite probar el build con artículos de prueba sin tocar content/blog.
   const dir = resolve(process.env.BLOG_CONTENT_DIR ?? "content/blog");
-  let posts: BlogPost[] = [];
+  let posts = {} as Record<Lang, BlogPost[]>;
 
   return {
     name: "datasys-blog",
     buildStart() {
       posts = loadPosts(dir);
-      if (existsSync(dir)) {
-        for (const file of readdirSync(dir)) this.addWatchFile(join(dir, file));
+      for (const lang of LANGS) {
+        const folder = lang === DEFAULT_LANG ? dir : join(dir, lang);
+        for (const file of markdownFiles(folder)) this.addWatchFile(join(folder, file));
       }
+      const pending = posts[DEFAULT_LANG].flatMap((post) => LANGS.filter((lang) => !post.translations[lang]).map((lang) => `${post.slug} (${lang})`));
+      if (pending.length) this.info(`[blog] artículos sin traducir, se publican solo en español: ${pending.join(", ")}`);
     },
     resolveId(id) {
-      if (id === INDEX_ID || id.startsWith(POST_PREFIX)) return RESOLVED_PREFIX + id;
+      if ([INDEX_ID, TRANSLATIONS_ID].includes(id) || id.startsWith(LIST_PREFIX) || id.startsWith(POST_PREFIX)) return RESOLVED_PREFIX + id;
       return null;
     },
     load(id) {
@@ -132,22 +165,32 @@ export const blogPlugin = (): Plugin => {
       const virtualId = id.slice(RESOLVED_PREFIX.length);
 
       if (virtualId === INDEX_ID) {
-        const meta = posts.map(({ html: _html, faq: _faq, sources: _sources, ...rest }) => rest);
-        const loaders = posts
-          .map((p) => `  ${JSON.stringify(p.slug)}: () => import(${JSON.stringify(POST_PREFIX + p.slug)}),`)
-          .join("\n");
+        const load = (target: string) => `() => import(${JSON.stringify(target)}).then((m) => m.default)`;
+        const lists = LANGS.map((lang) => `  ${lang}: ${load(LIST_PREFIX + lang)},`).join("\n");
+        const loaders = LANGS.flatMap((lang) => posts[lang].map((p) => `  ${JSON.stringify(`${lang}/${p.slug}`)}: ${load(`${POST_PREFIX}${lang}/${p.slug}`)},`)).join("\n");
         return [
-          `export const posts = ${JSON.stringify(meta)};`,
           `export const buildDate = ${JSON.stringify(new Date().toISOString().slice(0, 10))};`,
+          `const lists = {\n${lists}\n};`,
           `const loaders = {\n${loaders}\n};`,
-          `export const loadPost = (slug) => (loaders[slug] ? loaders[slug]().then((m) => m.default) : Promise.resolve(null));`,
+          `export const loadPosts = (lang) => lists[lang]();`,
+          `export const loadPost = (lang, slug) => loaders[lang + "/" + slug]?.() ?? Promise.resolve(null);`,
+          `export const loadTranslations = ${load(TRANSLATIONS_ID)};`,
         ].join("\n");
       }
 
+      if (virtualId === TRANSLATIONS_ID) {
+        return `export default ${JSON.stringify(Object.fromEntries(posts[DEFAULT_LANG].map((p) => [p.slug, p.translations])))};`;
+      }
+
+      if (virtualId.startsWith(LIST_PREFIX)) {
+        const lang = virtualId.slice(LIST_PREFIX.length) as Lang;
+        return `export default ${JSON.stringify(posts[lang].map(({ html: _html, faq: _faq, sources: _sources, ...meta }) => meta))};`;
+      }
+
       if (virtualId.startsWith(POST_PREFIX)) {
-        const post = posts.find((p) => p.slug === virtualId.slice(POST_PREFIX.length));
-        if (!post) return null;
-        return `export default ${JSON.stringify(post)};`;
+        const [lang, slug] = virtualId.slice(POST_PREFIX.length).split("/") as [Lang, string];
+        const post = posts[lang]?.find((p) => p.slug === slug);
+        return post ? `export default ${JSON.stringify(post)};` : null;
       }
       return null;
     },

@@ -1,0 +1,540 @@
+{
+  "metaTitle": "Artificial Intelligence for SMEs and Companies | DataSys",
+  "metaDescription": "Artificial intelligence for SMEs in Colombia and Latin America: assistants, automation and integration, with human oversight. Request your AI assessment.",
+  "metaKeywords": [
+    "artificial intelligence for business",
+    "artificial intelligence for SMEs",
+    "AI implementation in companies",
+    "automation with artificial intelligence",
+    "business AI assistants",
+    "smart chatbots for businesses",
+    "artificial intelligence consulting",
+    "AI integration in business processes",
+    "administrative task automation",
+    "artificial intelligence for customer service",
+    "AI solutions for small businesses"
+  ],
+  "shareImage": {
+    "alt": "DataSys Latam Group: artificial intelligence to make your company more efficient, with human oversight"
+  },
+  "eyebrow": "AI consulting and implementation for small and medium-sized businesses",
+  "h1": "Artificial intelligence to make your company more efficient",
+  "lead": "We integrate AI into your operation to automate repetitive tasks, analyze information and serve your customers better, with your data protected and someone on your team always in charge of the decisions.",
+  "heroImageAlt": "Professional working at a computer with artificial intelligence tools to analyze data, serve customers and protect information",
+  "heroHighlights": [
+    "We automate repetitive tasks",
+    "We assist your team and your customers",
+    "We integrate AI into your systems",
+    "We strengthen your decisions"
+  ],
+  "primaryCta": "Request an AI consultation",
+  "secondaryCta": {
+    "label": "Discover solutions"
+  },
+  "whatsappText": "Hello, I'm interested in applying artificial intelligence in my company.",
+  "leadNeedsLabel": "Area where you would like to apply artificial intelligence",
+  "leadNeeds": [
+    "Task automation",
+    "Smart assistants",
+    "Customer service",
+    "Document queries",
+    "Information analysis",
+    "Integration with business systems",
+    "Other"
+  ],
+  "leadSubmitLabel": "Request an AI assessment",
+  "leadTitle": "Request your AI assessment",
+  "leadText": "Tell us which task takes up most of your team's time or what information is hard to find. We will contact you to evaluate it and then present a proposal with the solution, scope, stages and timelines, with no obligation.",
+  "breadcrumb": "Artificial intelligence",
+  "schema": {
+    "name": "Artificial intelligence for businesses",
+    "serviceType": "Consulting, implementation and integration of artificial intelligence in business processes",
+    "offers": [
+      {
+        "name": "Smart business assistants",
+        "description": "AI assistants for customers and employees that consult authorized corporate documents, procedures and information."
+      },
+      {
+        "name": "Intelligent task automation",
+        "description": "Request classification, data extraction from documents, summaries and drafts, with supervision."
+      },
+      {
+        "name": "Artificial intelligence for customer service",
+        "description": "Chatbots and conversational assistants for frequently asked questions and initial guidance, with handover to a person when needed."
+      },
+      {
+        "name": "AI for querying and analyzing business information",
+        "description": "Conversational document queries, intelligent search and report summaries."
+      },
+      {
+        "name": "AI integrated with business applications and systems",
+        "description": "Adding AI features to web applications, administrative platforms and workflows."
+      },
+      {
+        "name": "AI to support decision-making",
+        "description": "Information synthesis, report analysis and trend identification, with decisions under human supervision."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "eyebrow": "Real situations",
+      "title": "What can artificial intelligence do for your company?",
+      "questions": [
+        "Answer frequent customer queries",
+        "Look up information contained in company documents",
+        "Classify and organize information",
+        "Support report preparation",
+        "Summarize long documents",
+        "Automate administrative activities",
+        "Make information easier to find",
+        "Support request follow-up",
+        "Draft communications and replies",
+        "Identify relevant information for decision-making"
+      ],
+      "closing": "Artificial intelligence can take on part of the operational work so your team can focus on what really creates value.",
+      "note": "Each application requires an evaluation of its feasibility, its scope, the information sources it will use and the level of supervision it needs."
+    },
+    {
+      "eyebrow": "The first step",
+      "title": "It all starts with an AI assessment",
+      "text": "Before talking about tools, we get to know your operation: which tasks take the most time and what information is hard to find. That lets us identify where AI contributes and propose a solution with a defined scope.",
+      "points": [
+        "Repetitive tasks and information problems identified",
+        "Use cases where AI truly adds value",
+        "Proposal with solution, scope, stages and timelines",
+        "No commercial commitment"
+      ],
+      "primary": "Request an AI assessment",
+      "secondary": "Talk to an advisor"
+    },
+    {
+      "eyebrow": "Our solutions",
+      "title": "Artificial intelligence solutions we can implement",
+      "intro": "We work in six areas of application, depending on what your company needs to solve:",
+      "items": [
+        {
+          "title": "Smart business assistants",
+          "text": "We develop and integrate AI assistants that let people interact with information and support your teams' activities.",
+          "points": [
+            "Virtual assistants for customer service",
+            "Internal assistants for employees",
+            "Assistants specialized in processes",
+            "Querying of procedures and documents",
+            "Answers to frequently asked questions",
+            "Administrative support",
+            "Corporate information lookup"
+          ],
+          "benefits": [
+            "Faster access to information",
+            "Fewer repetitive queries",
+            "Information available through conversation",
+            "Support for employees and customers",
+            "Better use of company knowledge"
+          ]
+        },
+        {
+          "title": "Intelligent task automation",
+          "text": "AI complements automation in tasks that involve interpreting a text or classifying a request.",
+          "points": [
+            "Request classification",
+            "Data extraction from documents",
+            "Draft replies",
+            "Record organization",
+            "Summary generation",
+            "Help with emails and communications",
+            "Administrative tasks with supervision"
+          ],
+          "benefits": [
+            "A lighter load of repetitive tasks",
+            "Greater operational agility",
+            "Fewer manual activities",
+            "Better organized information",
+            "More time for strategic activities"
+          ]
+        },
+        {
+          "title": "AI for customer service",
+          "text": "Solutions that help improve the service experience on your website and other channels.",
+          "points": [
+            "Smart chatbots for websites",
+            "Conversational assistants",
+            "Answers to frequently asked questions",
+            "Initial guidance for customers",
+            "Information about products and services",
+            "Request classification and routing",
+            "Initial out-of-hours service, if configured"
+          ],
+          "benefits": [
+            "Faster service",
+            "More information available",
+            "Fewer repetitive operational queries",
+            "More consistent service",
+            "Better organized requests"
+          ],
+          "note": "Complaints, sensitive cases and anything the assistant cannot resolve with confidence are escalated to a person on your team."
+        },
+        {
+          "title": "Information queries and analysis",
+          "text": "Use AI to interact with the information your organization already has.",
+          "points": [
+            "Conversational document queries",
+            "Intelligent information search",
+            "Summaries of reports and documents",
+            "Identification of relevant information",
+            "Content comparison",
+            "Help with interpreting reports",
+            "Structured information, with the right integration"
+          ],
+          "benefits": [
+            "Easier access to knowledge",
+            "Less time searching for documents",
+            "Better understanding of information",
+            "Support in preparing reports",
+            "Use of previously scattered information"
+          ]
+        },
+        {
+          "title": "AI integrated with your systems",
+          "text": "We add AI capabilities to your technology platforms or to custom-built applications.",
+          "points": [
+            "Assistants integrated with web applications",
+            "Connection to databases through controlled mechanisms",
+            "Intelligent querying of business information",
+            "Integration with administrative platforms",
+            "Workflow automation",
+            "Smart features in existing systems"
+          ],
+          "note": "Integrations depend on the architecture, available interfaces, permissions and technical conditions of each system.",
+          "linkLabel": "View custom software development"
+        },
+        {
+          "title": "AI to support decision-making",
+          "text": "It helps the people in charge of the company better understand the information available.",
+          "points": [
+            "Information synthesis",
+            "Report analysis",
+            "Trend identification",
+            "Comparison of results",
+            "Generation of questions for analysis",
+            "Possible opportunities and alerts",
+            "Help with interpreting KPIs"
+          ],
+          "note": "AI offers information and recommendations that must be evaluated by the people in charge of the organization. Decisions remain under human supervision.",
+          "linkLabel": "View data analytics"
+        }
+      ]
+    },
+    {
+      "eyebrow": "Use cases",
+      "title": "How can AI help the different areas of your company?",
+      "items": [
+        {
+          "title": "Administration",
+          "text": "Less time spent on documents and office tasks.",
+          "points": [
+            "Document drafts",
+            "Information classification",
+            "Procedure lookup",
+            "Report summaries",
+            "Support with administrative tasks"
+          ]
+        },
+        {
+          "title": "Sales",
+          "text": "Greater agility in answering and preparing proposals.",
+          "points": [
+            "Assistants to answer queries",
+            "Support in preparing proposals",
+            "Product and service information",
+            "Classification of sales requests",
+            "Analysis of commercial information"
+          ]
+        },
+        {
+          "title": "Customer service",
+          "text": "Faster answers and a better supported team.",
+          "points": [
+            "Conversational assistants",
+            "Answers to frequently asked questions",
+            "Initial guidance",
+            "Request classification",
+            "Support for service teams"
+          ]
+        },
+        {
+          "title": "Document management and quality",
+          "text": "Find what you need in your documents.",
+          "points": [
+            "Intelligent querying of procedures",
+            "Search for information in documents",
+            "Document summaries",
+            "Identification of relevant information",
+            "Help with drafts"
+          ],
+          "linkLabel": "Discover Governex"
+        },
+        {
+          "title": "Operations",
+          "text": "Information at hand for daily work.",
+          "points": [
+            "Work instruction lookup",
+            "Incident classification",
+            "Record summaries",
+            "Support with activity follow-up",
+            "Automation of administrative tasks"
+          ]
+        }
+      ],
+      "note": "AI does not replace your employees' professional responsibility or carry out every activity without human intervention: it supports them in their work."
+    },
+    {
+      "eyebrow": "Methodology",
+      "title": "How do we implement artificial intelligence in your company?",
+      "items": [
+        {
+          "title": "Identifying opportunities",
+          "text": "We analyze your activities and detect repetitive tasks, information problems and opportunities to apply AI."
+        },
+        {
+          "title": "Assessment and scope",
+          "text": "We evaluate the processes, the information available, user needs and the goals of the project."
+        },
+        {
+          "title": "Solution design",
+          "text": "We define the architecture, tools, information sources, permissions and human supervision."
+        },
+        {
+          "title": "Development and integration",
+          "text": "We implement the assistant or solution, build the necessary integrations and run functional tests."
+        },
+        {
+          "title": "Implementation and support",
+          "text": "We facilitate the launch, guide users and evaluate opportunities for improvement."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Protected data and human oversight",
+      "title": "Artificial intelligence with control, security and responsibility",
+      "intro": "We design each solution with information security in mind, using ISO/IEC 27001 as a reference, and in accordance with Colombia's personal data protection law (Law 1581 of 2012).",
+      "items": [
+        {
+          "title": "Information protection",
+          "text": "Together we define which data the solution uses, where it is processed and how it is protected."
+        },
+        {
+          "title": "Access control",
+          "text": "Each user can only consult what the permissions defined for their role allow."
+        },
+        {
+          "title": "Evaluated information sources",
+          "text": "We review where the solution gets its information, so that its answers are based on reliable sources."
+        },
+        {
+          "title": "Human supervision and validation",
+          "text": "Critical processes remain in people's hands, and results are validated when necessary."
+        },
+        {
+          "title": "Transparency",
+          "text": "We explain clearly what the AI does, which data it works with and where it can get things wrong."
+        },
+        {
+          "title": "Responsibilities and rules of use",
+          "text": "We agree on who is accountable for each process and how your team should use the tool."
+        }
+      ],
+      "note": "Protection measures depend on the architecture, technology providers, configuration and controls established in each project. Before choosing a provider, we review its terms on the use of data."
+    },
+    {
+      "eyebrow": "Benefits",
+      "title": "Why should small and medium-sized businesses start using AI?",
+      "intro": "Artificial intelligence is also within reach of small and medium-sized businesses. These are some of the benefits it can bring:",
+      "items": [
+        "Better use of working time",
+        "Fewer repetitive tasks",
+        "Greater agility when looking up information",
+        "Support in serving customers",
+        "Better use of company knowledge",
+        "More capacity to process information",
+        "Support for employees in their activities",
+        "Opportunities to improve operational efficiency"
+      ],
+      "note": "The benefits depend on the process selected, the quality of the data, the implementation and user adoption. And if a problem is better solved without AI, with a rule, a form or a report, we will tell you."
+    },
+    {
+      "eyebrow": "Solutions adapted to each company",
+      "title": "You don't need to implement AI across your whole company. Start by solving one specific need",
+      "intro": "We help you move forward gradually, according to your priorities:",
+      "items": [
+        {
+          "name": "Starter level",
+          "title": "First applications",
+          "text": "To start with a well-defined need.",
+          "points": [
+            "Assistants for frequently asked questions",
+            "Document information lookup",
+            "Document summaries and classification",
+            "Support with administrative tasks"
+          ]
+        },
+        {
+          "name": "Intermediate level",
+          "title": "AI connected to your operation",
+          "text": "To bring AI into your tools and processes.",
+          "points": [
+            "Assistants connected to your information sources",
+            "Task automation with AI",
+            "Integration with web applications",
+            "Workflows with intelligent capabilities"
+          ]
+        },
+        {
+          "name": "Advanced level",
+          "title": "AI integrated across the company",
+          "text": "For organizations with several systems and more information.",
+          "points": [
+            "AI integrated with different systems",
+            "Automation of multi-stage processes",
+            "Information analysis with AI models",
+            "Custom applications with intelligent capabilities"
+          ]
+        }
+      ],
+      "note": "These levels are indicative. The actual scope is defined according to your needs, your infrastructure, the data available and the feasibility of each project."
+    },
+    {
+      "eyebrow": "We use it ourselves",
+      "title": "Artificial intelligence you can try right now",
+      "intro": "We use in our own products what we propose for your company:",
+      "points": [
+        "Nova, this site's assistant: it answers questions about our services using only published information and, when needed, offers to connect you with a person on WhatsApp. Try it with the button in the bottom corner.",
+        "Governex, our platform for ISO management systems: its AI assistants propose drafts, and your team reviews them and decides."
+      ],
+      "imageAlt": "Nova, DataSys Latam Group's artificial intelligence virtual assistant, open on a phone"
+    },
+    {
+      "eyebrow": "Technologies",
+      "title": "Artificial intelligence technologies we use",
+      "intro": "We choose the tool according to the problem, the cost and where your data needs to stay:",
+      "chips": [
+        "Machine learning",
+        "Natural language processing",
+        "Chatbots and virtual assistants",
+        "RPA",
+        "Python",
+        "OpenAI",
+        "Google Gemini"
+      ]
+    },
+    {
+      "eyebrow": "Why DataSys",
+      "title": "Why choose DataSys Latam Group?",
+      "intro": "First we understand your company's need, and then we select the appropriate technology.",
+      "items": [
+        {
+          "title": "We understand your processes",
+          "text": "If the process isn't organized, we organize it first: AI is only as good as the information it receives."
+        },
+        {
+          "title": "Assistants tailored to your business",
+          "text": "We adapt them to your questions, your documents and your working rules."
+        },
+        {
+          "title": "AI integrated with your technology",
+          "text": "We connect it to your applications and systems when feasible, or through custom software."
+        },
+        {
+          "title": "Real problems of smaller companies",
+          "text": "We focus on efficiency, effectiveness and making the most of your information."
+        },
+        {
+          "title": "Scalable solutions",
+          "text": "Start with a specific case and expand the solution as your organization grows."
+        },
+        {
+          "title": "Support during implementation",
+          "text": "We guide your users during the launch and evaluate opportunities for improvement."
+        }
+      ]
+    },
+    {
+      "title": "Your company is ready to work smarter",
+      "text": "Let's identify together how artificial intelligence can help you streamline tasks, make the most of your information and improve your business operation. At DataSys, we support you from identifying opportunities to implementing AI solutions.",
+      "primary": "Request an AI assessment",
+      "secondary": "Talk to an advisor",
+      "footnote": "Artificial intelligence doesn't have to replace your team's experience. It should help them work better."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What can artificial intelligence do for my company?",
+      "a": "It can answer frequent queries, search for information in your documents, classify requests, summarize texts and prepare drafts, among other tasks. Your team spends less time on repetitive work and more on what creates value."
+    },
+    {
+      "q": "Can a small or medium-sized business implement artificial intelligence solutions?",
+      "a": "Yes. Many useful applications, such as an assistant for frequently asked questions or invoice reading, are well-defined projects. We start with a specific use case and expand only if it delivers results."
+    },
+    {
+      "q": "Do I need technical knowledge to use AI assistants?",
+      "a": "No. You use an assistant by talking to it, as in a chat. We take care of the technical side and guide your users during the launch."
+    },
+    {
+      "q": "Can I create an assistant that consults my company's documents?",
+      "a": "Yes. We can build an assistant that answers based on your documents, such as procedures, policies or catalogs. The quality of the answers depends on those documents, and we define who can consult each piece of information."
+    },
+    {
+      "q": "Is it possible to integrate AI with my current applications?",
+      "a": "In many cases, yes. It depends on each system's architecture, the interfaces available and the permissions. During the assessment, we review how feasible it is and the best way to do it."
+    },
+    {
+      "q": "Can artificial intelligence automate administrative tasks?",
+      "a": "It can take on part of them: classifying requests, extracting data from documents, preparing summaries or drafts. We define which steps a person should review according to the importance of each task."
+    },
+    {
+      "q": "Can I use AI to improve customer service?",
+      "a": "Yes. An assistant can answer frequently asked questions, guide the customer and route each request to the right area. Cases that need it are passed to a person on your team."
+    },
+    {
+      "q": "How is my company's information protected?",
+      "a": "Together we define which data the solution uses, where it is processed and who has access to it. We work with information security in mind, with ISO/IEC 27001 as a reference, and in accordance with Colombia's Law 1581 of 2012. The specific measures depend on each project and on the terms of the chosen provider, which we review with you."
+    },
+    {
+      "q": "Can AI make decisions for my company?",
+      "a": "That is not what we recommend. AI offers information and recommendations, and it can make mistakes. Decisions that affect your customers, your team or your money stay in a person's hands."
+    },
+    {
+      "q": "Will artificial intelligence replace my team?",
+      "a": "Our approach is for AI to handle repetitive tasks so your team can spend its time serving customers and making decisions. It doesn't replace their experience: it supports it."
+    },
+    {
+      "q": "Do I need to have my data organized before starting?",
+      "a": "It helps, but it isn't a requirement. During the assessment, we review the state of your information and, if necessary, organize it first, because AI is only as good as the data it receives."
+    },
+    {
+      "q": "How can I start implementing artificial intelligence?",
+      "a": "Request an AI assessment through the form on this page or on WhatsApp. Together we identify the task where AI can contribute most and define the scope before starting."
+    },
+    {
+      "q": "How much does it cost to implement an AI solution?",
+      "a": "@precio"
+    }
+  ],
+  "related": [
+    {
+      "label": "Take the free 10-minute self-assessment"
+    },
+    {
+      "label": "Custom software development for businesses"
+    },
+    {
+      "label": "Process digitization for small and medium-sized businesses"
+    },
+    {
+      "label": "Data analytics for businesses"
+    },
+    {
+      "label": "Governex: software for ISO management systems"
+    }
+  ]
+}

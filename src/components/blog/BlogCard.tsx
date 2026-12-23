@@ -1,6 +1,9 @@
 import { Clock } from "lucide-react";
 import type { BlogPostMeta } from "@/blog/types";
-import { AREAS, findAuthor } from "@/blog/authors";
+import { useI18n } from "@/i18n/context";
+import { blogPath, postPath } from "@/i18n/paths";
+import { fill } from "@/i18n/texts";
+import { findAuthor } from "@/blog/authors";
 import { formatDate } from "@/blog/format";
 
 export const AuthorAvatar = ({ name, size = 28 }: { name: string; size?: number }) => {
@@ -16,12 +19,13 @@ export const AuthorAvatar = ({ name, size = 28 }: { name: string; size?: number 
 
 /** Tarjeta de artículo del blog: portada, categoría, fecha, título, resumen, autor y tiempo de lectura. */
 const BlogCard = ({ post, isNew = false }: { post: BlogPostMeta; isNew?: boolean }) => {
+  const { lang, t } = useI18n();
   const author = findAuthor(post.author);
-  const href = `/blog/${post.slug}`;
+  const href = postPath(lang, post.slug);
   return (
     <article className="group relative flex h-full flex-col rounded-2xl border-b-4 border-[#FF8024] bg-white shadow-[0_8px_30px_rgba(11,42,94,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(11,42,94,0.14)]">
       {isNew && (
-        <span className="absolute -top-3 left-5 z-10 rounded-md bg-[#FF8024] px-3 py-1 text-xs font-semibold text-navy-900 shadow-sm">Nuevo</span>
+        <span className="absolute -top-3 left-5 z-10 rounded-md bg-[#FF8024] px-3 py-1 text-xs font-semibold text-navy-900 shadow-sm">{t.blog.new}</span>
       )}
       <a href={href} className="block overflow-hidden rounded-t-2xl" tabIndex={-1} aria-hidden="true">
         <img
@@ -36,11 +40,11 @@ const BlogCard = ({ post, isNew = false }: { post: BlogPostMeta; isNew?: boolean
       </a>
       <div className="flex flex-1 flex-col p-5">
         <p className="mb-2 flex flex-wrap items-center gap-x-2 text-[11px] font-semibold uppercase tracking-wider">
-          <a href={`/blog?categoria=${AREAS[post.area].slug}`} className="text-electric-600 hover:text-electric-500">
-            {AREAS[post.area].label}
+          <a href={`${blogPath(lang)}?categoria=${post.area}`} className="text-electric-600 hover:text-electric-500">
+            {t.blog.areas[post.area]}
           </a>
           <span className="font-normal normal-case tracking-normal text-steel-500">
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
           </span>
         </p>
         <h2 className="mb-2 text-lg font-bold leading-snug text-navy-900">
@@ -56,7 +60,7 @@ const BlogCard = ({ post, isNew = false }: { post: BlogPostMeta; isNew?: boolean
           </span>
           <span className="flex shrink-0 items-center gap-1">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-            {post.readingMinutes} min
+            {fill(t.blog.minutes, { n: post.readingMinutes })}
           </span>
         </div>
       </div>

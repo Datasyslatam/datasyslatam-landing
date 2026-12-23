@@ -3,35 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- page-meta:start: etiquetas propias de cada página; scripts/prerender.mjs las reemplaza en las demás rutas -->
-    <!-- SEO básico: título de 50-60 caracteres y descripción de 140-160 con llamado a la acción -->
-    <title>Consultoría ISO 9001 en Barranquilla | DataSys Latam Group</title>
-    <meta name="description" content="Consultoría ISO 9001, 14001, 45001 y 27001 en Barranquilla para empresas de Colombia y LATAM. Implementación y auditoría. Haga el autodiagnóstico gratis." />
-    <!-- Google no usa meta keywords para posicionar; quedan como referencia de los términos objetivo y para otros buscadores -->
-    <meta name="keywords" content="consultoria iso barranquilla, certificacion iso 9001 barranquilla, asesoria sistemas de gestion barranquilla, auditoria iso barranquilla, consultores de calidad atlantico, consultoria iso colombia, implementacion iso 9001 colombia, transicion iso 9001 2026 colombia, certificacion de calidad empresas colombia, sistemas de gestion integrados colombia, consultoria iso para pymes colombia, consultoria iso latinoamerica, asesoria certificacion iso latam, sistemas de gestion de calidad latam, normas iso empresas latinoamerica, ISO 9001:2026, ISO 14001, ISO 45001, ISO 27001, ISO 22301, ISO 21001" />
-    <link rel="canonical" href="https://datasyslatam.com/" />
-
-    <!-- Open Graph: vista previa en Facebook, WhatsApp y LinkedIn -->
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_CO" />
-    <meta property="og:site_name" content="DataSys Latam Group" />
-    <meta property="og:url" content="https://datasyslatam.com/" />
-    <meta property="og:title" content="Consultoría ISO 9001 en Barranquilla | DataSys Latam Group" />
-    <meta property="og:description" content="Consultoría ISO 9001, 14001, 45001 y 27001 en Barranquilla para empresas de Colombia y LATAM. Implementación y auditoría. Haga el autodiagnóstico gratis." />
-    <meta property="og:image" content="https://datasyslatam.com/og-consultoria-iso-9001.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Consultoría ISO 9001:2026 de DataSys Latam Group para empresas de Barranquilla, Colombia y Latinoamérica" />
-
-    <!-- Twitter / X: tarjeta con imagen grande -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Consultoría ISO 9001 en Barranquilla | DataSys Latam Group" />
-    <meta name="twitter:description" content="Consultoría ISO 9001, 14001, 45001 y 27001 en Barranquilla para empresas de Colombia y LATAM. Implementación y auditoría. Haga el autodiagnóstico gratis." />
-    <meta name="twitter:image" content="https://datasyslatam.com/og-consultoria-iso-9001.jpg" />
-    <meta name="twitter:image:alt" content="Consultoría ISO 9001:2026 de DataSys Latam Group para empresas de Barranquilla, Colombia y Latinoamérica" />
+    <!-- page-meta:start: scripts/prerender.mjs pone aquí las etiquetas de cada página y de cada idioma (título, descripción,
+         canonical, hreflang, Open Graph), que genera src/blog/seo.ts; las del inicio salen de src/locales/<idioma>/seo.json -->
+    <title>DataSys Latam Group</title>
     <!-- page-meta:end -->
-    <link rel="alternate" type="application/rss+xml" title="Blog de DataSys Latam Group" href="/blog/rss.xml" />
     <!-- Indexar y seguir enlaces; permite vistas previas grandes de imagen y texto en los resultados -->
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <!-- Ubicación de la empresa (algunos buscadores la usan para resultados locales) -->
@@ -51,7 +26,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" />
 
     <!-- Datos estructurados: negocio local de servicios profesionales (las preguntas frecuentes van en FaqSection).
-         Cada servicio del catálogo enlaza su página (mismo @id que su JSON-LD); scripts/prerender.mjs falla si falta alguna. -->
+         Cada servicio del catálogo enlaza su página (mismo @id que su JSON-LD); scripts/prerender.mjs falla si falta alguna.
+         En los demás idiomas se publica con los textos de src/locales/<idioma>/organizacion.json. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -131,7 +107,7 @@
             "@id": "https://datasyslatam.com/#sitio",
             "url": "https://datasyslatam.com/",
             "name": "DataSys Latam Group",
-            "inLanguage": "es-CO",
+            "inLanguage": ["es-CO", "en-US"],
             "publisher": { "@id": "https://datasyslatam.com/#organizacion" }
           }
         ]

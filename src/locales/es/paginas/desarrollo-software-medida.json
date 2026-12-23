@@ -1,0 +1,375 @@
+{
+  "metaTitle": "Desarrollo de software a la medida, apps web e IA | DataSys",
+  "metaDescription": "Desarrollo de software a la medida, aplicaciones web y asistentes de IA para empresas en Colombia y Latinoamérica. Cuéntenos su idea y solicite una asesoría.",
+  "metaKeywords": [
+    "desarrollo de software a la medida",
+    "desarrollo de aplicaciones web",
+    "diseño de aplicaciones web empresariales",
+    "desarrollo de software empresarial",
+    "desarrollo de asistentes de inteligencia artificial",
+    "asistentes de IA para empresas",
+    "automatización de procesos empresariales",
+    "soluciones tecnológicas empresariales",
+    "desarrollo de sistemas de información",
+    "integración de inteligencia artificial en empresas"
+  ],
+  "shareImage": {
+    "alt": "DataSys Latam Group: aplicaciones web, asistentes de inteligencia artificial y software a la medida para empresas"
+  },
+  "eyebrow": "Software a la medida, aplicaciones web e IA",
+  "h1": "Creamos soluciones digitales que hacen evolucionar su empresa",
+  "lead": "Desde aplicaciones web hasta asistentes de inteligencia artificial y software a la medida: creamos soluciones digitales que conectan sus procesos, optimizan su operación y convierten sus ideas en herramientas funcionales.",
+  "heroImageAlt": "Equipo de desarrollo de software trabajando en código, con un tablero de proyecto en pantalla y diagramas de arquitectura en la pizarra",
+  "heroHighlights": [
+    "Aplicaciones web",
+    "Asistentes de IA",
+    "Software a la medida"
+  ],
+  "primaryCta": "Solicitar asesoría",
+  "secondaryCta": {
+    "label": "Conocer nuestros servicios"
+  },
+  "whatsappText": "Hola, quiero asesoría para desarrollar una solución tecnológica para mi empresa.",
+  "leadNeeds": [
+    "Aplicación web",
+    "Asistente de IA",
+    "Software a la medida",
+    "Aún no lo sé"
+  ],
+  "breadcrumb": "Desarrollo de software a la medida",
+  "schema": {
+    "name": "Desarrollo de software a la medida para empresas",
+    "serviceType": "Desarrollo de software a la medida",
+    "offers": [
+      {
+        "name": "Diseño y desarrollo de aplicaciones web",
+        "description": "Aplicaciones web empresariales para digitalizar procesos, centralizar información y gestionar operaciones desde cualquier dispositivo."
+      },
+      {
+        "name": "Desarrollo de asistentes de inteligencia artificial",
+        "description": "Asistentes conversacionales que consultan la información autorizada de la empresa para atender clientes y apoyar a los equipos."
+      },
+      {
+        "name": "Desarrollo de software a la medida",
+        "description": "Sistemas de información, automatización de procesos e integración de sistemas ajustados a las reglas de negocio de cada organización."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "eyebrow": "Nuestros servicios",
+      "title": "Transformamos sus ideas y procesos en soluciones digitales inteligentes",
+      "intro": "Diseñamos y desarrollamos aplicaciones web, asistentes de inteligencia artificial y software a la medida que responden a las necesidades reales de su negocio. Combinamos ingeniería de software e inteligencia artificial para crear herramientas que optimizan procesos, conectan información y facilitan la toma de decisiones.",
+      "items": [
+        {
+          "title": "Aplicaciones web",
+          "text": "Plataformas que su equipo, sus clientes o sus proveedores usan desde el navegador para gestionar la operación y consultar información.",
+          "points": [
+            "Acceso desde computador, tableta o celular",
+            "Información centralizada y organizada",
+            "Crecen junto con su negocio"
+          ],
+          "linkLabel": "Conocer más sobre aplicaciones web"
+        },
+        {
+          "title": "Asistentes de inteligencia artificial",
+          "text": "Asistentes que conversan con sus clientes o su equipo y responden con la información que su empresa autoriza.",
+          "points": [
+            "Respuestas ágiles a cualquier hora",
+            "Menos consultas repetitivas",
+            "Conectados a sus documentos y sistemas"
+          ],
+          "linkLabel": "Conocer más sobre asistentes de IA"
+        },
+        {
+          "title": "Software a la medida",
+          "text": "Herramientas construidas alrededor de sus procesos y reglas de negocio, cuando las soluciones estándar no se ajustan a su forma de trabajar.",
+          "points": [
+            "Se adapta a sus procesos",
+            "Automatiza tareas manuales",
+            "Usted decide cómo evoluciona"
+          ],
+          "linkLabel": "Conocer más sobre software a la medida"
+        }
+      ]
+    },
+    {
+      "eyebrow": "Diseño y desarrollo de aplicaciones web",
+      "title": "Aplicaciones web que impulsan la operación de su empresa",
+      "intro": "Diseñamos y desarrollamos aplicaciones web empresariales para digitalizar procesos, centralizar información y facilitar la gestión de sus operaciones. Plataformas funcionales e intuitivas que se usan desde el navegador y se adaptan a la forma de trabajar de cada organización.",
+      "examplesTitle": "Aplicaciones web que podemos desarrollar",
+      "examples": [
+        "Sistemas de gestión administrativa y operativa",
+        "Plataformas de gestión empresarial",
+        "Portales para clientes, proveedores y colaboradores",
+        "Paneles de control y tableros de indicadores",
+        "Sistemas de registro, seguimiento y trazabilidad",
+        "Plataformas de gestión documental",
+        "Aplicaciones web progresivas (PWA)",
+        "Sistemas de información con bases de datos centralizadas"
+      ],
+      "benefitsTitle": "Beneficios de una aplicación web empresarial",
+      "benefits": [
+        "Acceso a la información desde diferentes dispositivos",
+        "Actividades y procedimientos digitalizados",
+        "Datos centralizados y organizados",
+        "Mejor control y seguimiento de las operaciones",
+        "Experiencias de uso intuitivas",
+        "Nuevas funcionalidades a medida que su negocio crece"
+      ],
+      "imageAlt": "Módulo de roles y permisos de Novix ERP, aplicación web de gestión empresarial desarrollada por DataSys Latam Group",
+      "caption": "Novix ERP, nuestra aplicación web de gestión empresarial, con roles y permisos por usuario."
+    },
+    {
+      "eyebrow": "Asistentes de inteligencia artificial",
+      "title": "Asistentes de IA que trabajan con la información de su negocio",
+      "intro": "Integramos inteligencia artificial en sus procesos mediante asistentes capaces de conversar con los usuarios, consultar información, responder preguntas y apoyar actividades operativas y administrativas.",
+      "examplesTitle": "Asistentes de IA que podemos desarrollar",
+      "examples": [
+        "Asistentes virtuales para atención al cliente",
+        "Asistentes internos para colaboradores",
+        "Consulta de documentos empresariales",
+        "Búsqueda y recuperación de información",
+        "Chatbots inteligentes para su sitio web",
+        "Apoyo a procesos administrativos",
+        "Integración de IA con sus aplicaciones y sistemas",
+        "Automatización de consultas y tareas con IA"
+      ],
+      "note": "Cada asistente hace lo que su proyecto define: sus capacidades dependen de las integraciones, los permisos y las fuentes de información que se configuren. Responde con base en esa información y, cuando un caso lo requiere, lo deriva a una persona de su equipo.",
+      "benefitsTitle": "Beneficios de un asistente de IA para su empresa",
+      "benefits": [
+        "Información disponible de manera ágil",
+        "Menos consultas operativas repetitivas",
+        "Mejor experiencia de atención al usuario",
+        "Acceso conversacional al conocimiento de su empresa",
+        "Apoyo a sus equipos en el día a día",
+        "Inteligencia artificial integrada a sus procesos actuales"
+      ],
+      "imageAlt": "Nova, asistente virtual con inteligencia artificial de DataSys Latam Group, abierto en un celular",
+      "caption": "Nova, el asistente de este sitio: responde con el contenido publicado por DataSys y conecta con un asesor cuando hace falta.",
+      "link": {
+        "label": "Vea cómo aplicamos la inteligencia artificial en las empresas"
+      }
+    },
+    {
+      "eyebrow": "Desarrollo de software a la medida",
+      "title": "Software diseñado alrededor de las necesidades de su negocio",
+      "intro": "Desarrollamos software empresarial para organizaciones que necesitan herramientas ajustadas a sus procesos, reglas de negocio y objetivos estratégicos. No todas las empresas funcionan igual: por eso analizamos cada necesidad antes de proponer una solución.",
+      "examplesTitle": "Software a la medida que podemos desarrollar",
+      "examples": [
+        "Sistemas de información empresarial",
+        "Software administrativo y operativo",
+        "Sistemas de gestión de procesos",
+        "Plataformas de control y seguimiento",
+        "Inventarios y gestión de recursos",
+        "Aplicaciones para automatizar procesos",
+        "Integraciones entre diferentes sistemas",
+        "Modernización de aplicaciones existentes",
+        "Soluciones con funciones de inteligencia artificial"
+      ],
+      "benefitsTitle": "Beneficios del software a la medida",
+      "benefits": [
+        "Se adapta a los procesos de su organización",
+        "Automatiza actividades y reduce tareas manuales",
+        "Mayor trazabilidad de la información",
+        "Integración con sus sistemas, cuando es técnicamente viable",
+        "Flexibilidad para incorporar nuevas funcionalidades",
+        "Control sobre la evolución de su solución"
+      ],
+      "imageAlt": "Matriz de riesgos y oportunidades de Governex, software con funciones de inteligencia artificial desarrollado por DataSys Latam Group",
+      "caption": "Governex, nuestro software para sistemas de gestión ISO, propone riesgos con IA para que el equipo los revise y confirme.",
+      "link": {
+        "label": "Vea cómo digitalizamos y automatizamos procesos"
+      }
+    },
+    {
+      "eyebrow": "Casos de uso",
+      "title": "¿Qué podemos desarrollar para su empresa?",
+      "intro": "Estas son algunas de las necesidades que más resolvemos con soluciones tecnológicas empresariales:",
+      "items": [
+        {
+          "title": "Digitalización de procesos manuales",
+          "text": "Formatos en papel, correos y hojas de cálculo convertidos en flujos digitales con responsables, fechas y registros."
+        },
+        {
+          "title": "Automatización de tareas administrativas",
+          "text": "Reportes, aprobaciones, recordatorios y cálculos que se ejecutan solos y liberan tiempo de su equipo."
+        },
+        {
+          "title": "Consulta inteligente de información",
+          "text": "Asistentes que responden preguntas sobre sus documentos, políticas o productos en lenguaje natural."
+        },
+        {
+          "title": "Plataformas de gestión",
+          "text": "Sistemas para controlar operaciones, inventarios, solicitudes o proyectos en un solo lugar."
+        },
+        {
+          "title": "Integración de sistemas empresariales",
+          "text": "Conectamos su contabilidad, ERP, CRM, sitio web u otras herramientas para no digitar los mismos datos dos veces."
+        },
+        {
+          "title": "Portales y aplicaciones personalizadas",
+          "text": "Portales para clientes, proveedores o colaboradores, con acceso seguro a la información que cada uno necesita."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Lo que ya construimos",
+      "title": "Soluciones desarrolladas por DataSys",
+      "intro": "Nuestros propios productos muestran cómo combinamos aplicaciones web, software a la medida e inteligencia artificial.",
+      "items": [
+        {
+          "title": "Novix ERP",
+          "text": "Sistema de gestión empresarial web con compras, almacén, calidad, ventas, contabilidad y tableros gerenciales, con roles y permisos por usuario.",
+          "linkLabel": "Conocer Novix ERP"
+        },
+        {
+          "title": "Governex",
+          "text": "Software para gestionar sistemas ISO: procesos, riesgos, auditorías, no conformidades e indicadores, con asistentes de IA que proponen borradores.",
+          "linkLabel": "Conocer Governex"
+        },
+        {
+          "title": "Nova, asistente del sitio",
+          "text": "Responde preguntas con el contenido publicado en este sitio, guía el autodiagnóstico y conecta con un asesor por WhatsApp. Pruébelo en el botón de la esquina inferior."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Metodología",
+      "title": "Nuestra metodología de trabajo, en cinco etapas",
+      "items": [
+        {
+          "title": "Diagnóstico de la necesidad",
+          "text": "Entendemos su negocio, sus procesos, sus usuarios y el problema que quiere resolver."
+        },
+        {
+          "title": "Requerimientos y alcance",
+          "text": "Definimos qué hará la solución, sus prioridades, etapas y plazos, antes de escribir código."
+        },
+        {
+          "title": "Experiencia de usuario y arquitectura",
+          "text": "Diseñamos pantallas claras y la arquitectura técnica que soportará el crecimiento."
+        },
+        {
+          "title": "Desarrollo, pruebas y validación",
+          "text": "Construimos por entregas, probamos cada funcionalidad y la validamos con su equipo."
+        },
+        {
+          "title": "Implementación y evolución",
+          "text": "Ponemos la solución en marcha, acompañamos a sus usuarios y la mejoramos según su operación."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Tecnologías",
+      "title": "Tecnologías con las que desarrollamos su solución",
+      "intro": "Trabajamos con tecnologías modernas, probadas y con amplio soporte, elegidas según lo que su proyecto necesita:",
+      "chips": [
+        "React",
+        "Python",
+        "Django",
+        "Node.js",
+        "PostgreSQL",
+        "MySQL",
+        "Docker",
+        "GitHub",
+        "Power BI",
+        "OpenAI"
+      ]
+    },
+    {
+      "eyebrow": "Por qué DataSys",
+      "title": "¿Por qué desarrollar su solución con DataSys?",
+      "items": [
+        {
+          "title": "Soluciones adaptadas a su negocio",
+          "text": "Partimos de cómo opera su empresa, no de una plantilla. Si una herramienta existente le sirve, también se lo diremos."
+        },
+        {
+          "title": "Ingeniería de software e IA",
+          "text": "Integramos inteligencia artificial donde aporta valor, dentro de software bien construido y seguro."
+        },
+        {
+          "title": "Primero el proceso, después el código",
+          "text": "Con criterio de sistemas de gestión ordenamos el proceso antes de automatizarlo, para resolver el problema correcto."
+        },
+        {
+          "title": "Pensado para quien lo usa",
+          "text": "Diseñamos interfaces claras y las validamos con sus usuarios para facilitar la adopción."
+        },
+        {
+          "title": "Acompañamiento en todo el ciclo",
+          "text": "Del diagnóstico a la puesta en marcha, con soporte y mantenimiento después de implementar."
+        },
+        {
+          "title": "Visión de crecimiento",
+          "text": "Arquitecturas que permiten sumar módulos, usuarios e integraciones cuando su negocio lo necesite."
+        }
+      ]
+    },
+    {
+      "title": "Su próximo proyecto tecnológico comienza con una idea",
+      "text": "Cuéntenos qué necesita su empresa. Analizamos su requerimiento y le orientamos sobre la solución tecnológica más adecuada.",
+      "primary": "Solicitar una asesoría",
+      "secondary": "Hablar con un asesor"
+    }
+  ],
+  "faq": [
+    {
+      "q": "¿Qué tipo de aplicaciones web desarrolla DataSys?",
+      "a": "Aplicaciones web empresariales a la medida: sistemas de gestión administrativa y operativa, portales para clientes, proveedores o colaboradores, tableros de indicadores, sistemas de seguimiento y trazabilidad, gestión documental y aplicaciones web progresivas (PWA), que se usan desde el celular como una app."
+    },
+    {
+      "q": "¿Puedo solicitar un software diseñado específicamente para mi empresa?",
+      "a": "Sí. Analizamos sus procesos, reglas de negocio y usuarios, y diseñamos la solución alrededor de ellos. Si una herramienta que ya existe resuelve bien su necesidad, también se lo diremos."
+    },
+    {
+      "q": "¿Qué es un asistente de inteligencia artificial empresarial?",
+      "a": "Es un asistente conversacional que responde preguntas y apoya tareas usando la información de su empresa: documentos, políticas, catálogos o datos de sus sistemas. Sus capacidades dependen de las fuentes de información, las integraciones y los permisos que se definan en el proyecto, y las decisiones siguen a cargo de su equipo."
+    },
+    {
+      "q": "¿Es posible integrar inteligencia artificial con mis sistemas actuales?",
+      "a": "En muchos casos, sí: cuando el sistema permite conectarse por API, base de datos o exportación de archivos. En el diagnóstico revisamos qué tan viable es la integración y qué información puede usar el asistente de forma segura."
+    },
+    {
+      "q": "¿Puedo automatizar procesos que hoy hago en Excel?",
+      "a": "Sí, es una de las necesidades más frecuentes. Llevamos esas hojas de cálculo a una aplicación con datos centralizados, validaciones, permisos por usuario y reportes automáticos, y trasladamos la información que ya tiene."
+    },
+    {
+      "q": "¿Cómo comienza un proyecto de desarrollo de software?",
+      "a": "Con una conversación sin compromiso para entender su necesidad. Después hacemos el diagnóstico y definimos el alcance, las etapas y los plazos antes de empezar a desarrollar. Puede solicitar la asesoría en el formulario de esta página o por WhatsApp."
+    },
+    {
+      "q": "¿Cuánto cuesta un desarrollo de software a la medida?",
+      "a": "@precio"
+    },
+    {
+      "q": "¿Desarrollan aplicaciones móviles además de web?",
+      "a": "Sí. Además de aplicaciones web, desarrollamos aplicaciones móviles y aplicaciones web progresivas (PWA), que se instalan en el celular desde el navegador. Le recomendamos la opción que mejor se ajuste a sus usuarios."
+    },
+    {
+      "q": "¿DataSys ofrece soporte y mantenimiento después de implementar una solución?",
+      "a": "Sí. Acompañamos la puesta en marcha y ofrecemos soporte y mantenimiento para la continuidad de la solución, además de su evolución con nuevas funcionalidades cuando su negocio lo requiera."
+    }
+  ],
+  "related": [
+    {
+      "label": "Inteligencia artificial para empresas"
+    },
+    {
+      "label": "Digitalización y automatización de procesos"
+    },
+    {
+      "label": "Analítica de datos para empresas"
+    },
+    {
+      "label": "Novix ERP: software de gestión empresarial"
+    },
+    {
+      "label": "Governex: software para sistemas de gestión ISO"
+    },
+    {
+      "label": "Artículos de tecnología en el blog"
+    }
+  ]
+}

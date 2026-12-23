@@ -1,0 +1,53 @@
+{
+  "home": {
+    "title": "ISO 9001 Consulting in Barranquilla, Colombia | DataSys Latam",
+    "description": "ISO 9001, 14001, 45001 and 27001 consulting in Barranquilla for companies in Colombia and Latin America, plus custom software and AI. Free self-assessment.",
+    "imageAlt": "DataSys Latam Group: ISO 9001 consulting, software and artificial intelligence for companies in Colombia and Latin America",
+    "keywords": [
+      "iso consulting barranquilla",
+      "iso 9001 certification barranquilla",
+      "management system consulting barranquilla",
+      "iso audit barranquilla",
+      "quality consultants colombia",
+      "iso consulting colombia",
+      "iso 9001 implementation colombia",
+      "iso 9001 2026 transition colombia",
+      "quality certification companies colombia",
+      "integrated management systems colombia",
+      "iso consulting for small businesses colombia",
+      "iso consulting latin america",
+      "iso certification consulting latam",
+      "quality management systems latam",
+      "iso standards companies latin america",
+      "ISO 9001:2026",
+      "ISO 14001",
+      "ISO 45001",
+      "ISO 27001",
+      "ISO 22301",
+      "ISO 21001"
+    ]
+  },
+  "rssDescription": "Guides on ISO management systems, digital transformation, software and artificial intelligence for business.",
+  "knowledge": {
+    "title": "DataSys Latam Group website ({url}) — generated on {date}",
+    "home": "Home page content",
+    "pages": "Service and product pages",
+    "page": "Page",
+    "articles": "Blog articles",
+    "noArticles": "There are no articles yet.",
+    "articleInfo": "URL: {path} · Author: {author} · Published: {date}",
+    "summaryHeading": "In summary",
+    "keyPoints": "Key points:",
+    "faq": "Frequently asked questions:"
+  },
+  "llms": {
+    "summary": "Company based in Barranquilla, Colombia, that helps micro, small and medium-sized businesses in Colombia and Latin America organize their processes with ISO criteria, automate them with software and artificial intelligence, and make decisions with data. First we organize, then we automate.",
+    "contact": "Contact: contacto@datasyslatam.com · WhatsApp +57 324 624 9237 · Barranquilla, Colombia. Free 10-minute ISO 9001 self-assessment: {url}",
+    "services": "Services",
+    "product": "Product",
+    "fullTitle": "Full site content",
+    "fullText": "text of every service page and summaries of the articles in a single file.",
+    "languageTitle": "English site",
+    "languageText": "this same index for the English version of the site."
+  }
+}

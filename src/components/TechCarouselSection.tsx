@@ -1,3 +1,5 @@
+import { useI18n } from "@/i18n/context";
+
 const techs = [
   { name: "React",      color: "#61DAFB",  logo: "react" },
   { name: "Node.js",     color: "#339933",  logo: "nodejs" },
@@ -98,31 +100,34 @@ function Logo({ type, color }: LogoProps) {
   }
 }
 
-const TechCarouselSection = () => (
-  <section className="relative w-full border-b border-gray-100 bg-white py-6" style={{ boxShadow: "0 4px 12px rgba(0,0,0,0.06)" }}>
-    <div className="container mx-auto px-4 max-w-7xl">
-      <p className="mb-5 text-center text-sm font-bold uppercase tracking-wide text-blue-600">
-        Algunas de las tecnologías que utilizamos
-      </p>
-    </div>
-
-    {/* carousel track */}
-    <div className="relative overflow-hidden">
-      {/* gradient fade edges */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-white to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-white to-transparent" />
-
-      {/* Se detiene al pasar el cursor para poder leer los nombres */}
-      <div className="flex w-max animate-marquee gap-10 hover:[animation-play-state:paused] motion-reduce:animate-none">
-        {[...techs, ...techs].map((t, i) => (
-          <div key={i} className="flex shrink-0 items-center gap-2.5" aria-hidden={i >= techs.length || undefined}>
-            <Logo type={t.logo} color={t.color} />
-            <span className="text-sm font-semibold" style={{ color: t.color }}>{t.name}</span>
-          </div>
-        ))}
+const TechCarouselSection = () => {
+  const { tech } = useI18n().t;
+  return (
+    <section className="relative w-full border-b border-gray-100 bg-white py-6" style={{ boxShadow: "0 4px 12px rgba(0,0,0,0.06)" }}>
+      <div className="container mx-auto px-4 max-w-7xl">
+        <p className="mb-5 text-center text-sm font-bold uppercase tracking-wide text-blue-600">
+          {tech.title}
+        </p>
       </div>
-    </div>
-  </section>
-);
+
+      {/* carousel track */}
+      <div className="relative overflow-hidden">
+        {/* gradient fade edges */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-white to-transparent" />
+
+        {/* Se detiene al pasar el cursor para poder leer los nombres */}
+        <div className="flex w-max animate-marquee gap-10 hover:[animation-play-state:paused] motion-reduce:animate-none">
+          {[...techs, ...techs].map((t, i) => (
+            <div key={i} className="flex shrink-0 items-center gap-2.5" aria-hidden={i >= techs.length || undefined}>
+              <Logo type={t.logo} color={t.color} />
+              <span className="text-sm font-semibold" style={{ color: t.color }}>{t.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
 
 export default TechCarouselSection;

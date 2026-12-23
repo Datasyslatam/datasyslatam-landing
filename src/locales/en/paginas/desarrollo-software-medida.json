@@ -1,0 +1,375 @@
+{
+  "metaTitle": "Custom Software Development, Web Apps & AI | DataSys",
+  "metaDescription": "Custom software, web applications and AI assistants for companies in Colombia and Latin America. Tell us your idea and request a consultation.",
+  "metaKeywords": [
+    "custom software development",
+    "web application development",
+    "business web application design",
+    "enterprise software development",
+    "AI assistant development",
+    "AI assistants for businesses",
+    "business process automation",
+    "business technology solutions",
+    "information systems development",
+    "AI integration for companies"
+  ],
+  "shareImage": {
+    "alt": "DataSys Latam Group: web applications, artificial intelligence assistants and custom software for businesses"
+  },
+  "eyebrow": "Custom software, web applications and AI",
+  "h1": "We create digital solutions that move your company forward",
+  "lead": "From web applications to artificial intelligence assistants and custom software: we create digital solutions that connect your processes, optimize your operation and turn your ideas into working tools.",
+  "heroImageAlt": "Software development team working on code, with a project board on screen and architecture diagrams on the whiteboard",
+  "heroHighlights": [
+    "Web applications",
+    "AI assistants",
+    "Custom software"
+  ],
+  "primaryCta": "Request a consultation",
+  "secondaryCta": {
+    "label": "Explore our services"
+  },
+  "whatsappText": "Hello, I'd like advice on developing a technology solution for my company.",
+  "leadNeeds": [
+    "Web application",
+    "AI assistant",
+    "Custom software",
+    "I'm not sure yet"
+  ],
+  "breadcrumb": "Custom software development",
+  "schema": {
+    "name": "Custom software development for businesses",
+    "serviceType": "Custom software development",
+    "offers": [
+      {
+        "name": "Web application design and development",
+        "description": "Business web applications to digitize processes, centralize information and manage operations from any device."
+      },
+      {
+        "name": "Artificial intelligence assistant development",
+        "description": "Conversational assistants that consult the company's authorized information to serve customers and support teams."
+      },
+      {
+        "name": "Custom software development",
+        "description": "Information systems, process automation and systems integration tailored to each organization's business rules."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "eyebrow": "Our services",
+      "title": "We turn your ideas and processes into intelligent digital solutions",
+      "intro": "We design and develop web applications, artificial intelligence assistants and custom software that respond to the real needs of your business. We combine software engineering and artificial intelligence to create tools that optimize processes, connect information and make decision-making easier.",
+      "items": [
+        {
+          "title": "Web applications",
+          "text": "Platforms your team, customers or suppliers use from the browser to manage the operation and look up information.",
+          "points": [
+            "Access from a computer, tablet or phone",
+            "Centralized, organized information",
+            "They grow with your business"
+          ],
+          "linkLabel": "Learn more about web applications"
+        },
+        {
+          "title": "Artificial intelligence assistants",
+          "text": "Assistants that talk with your customers or your team and answer with the information your company authorizes.",
+          "points": [
+            "Quick answers at any time of day",
+            "Fewer repetitive queries",
+            "Connected to your documents and systems"
+          ],
+          "linkLabel": "Learn more about AI assistants"
+        },
+        {
+          "title": "Custom software",
+          "text": "Tools built around your processes and business rules, when off-the-shelf solutions don't fit the way you work.",
+          "points": [
+            "Adapts to your processes",
+            "Automates manual tasks",
+            "You decide how it evolves"
+          ],
+          "linkLabel": "Learn more about custom software"
+        }
+      ]
+    },
+    {
+      "eyebrow": "Web application design and development",
+      "title": "Web applications that power your company's operation",
+      "intro": "We design and develop business web applications to digitize processes, centralize information and make your operations easier to manage. Functional, intuitive platforms that run in the browser and adapt to the way each organization works.",
+      "examplesTitle": "Web applications we can develop",
+      "examples": [
+        "Administrative and operational management systems",
+        "Business management platforms",
+        "Portals for customers, suppliers and employees",
+        "Control panels and KPI dashboards",
+        "Recording, tracking and traceability systems",
+        "Document management platforms",
+        "Progressive web applications (PWA)",
+        "Information systems with centralized databases"
+      ],
+      "benefitsTitle": "Benefits of a business web application",
+      "benefits": [
+        "Access to information from different devices",
+        "Digitized activities and procedures",
+        "Centralized, organized data",
+        "Better control and tracking of operations",
+        "Intuitive user experiences",
+        "New features as your business grows"
+      ],
+      "imageAlt": "Roles and permissions module of Novix ERP, a business management web application developed by DataSys Latam Group",
+      "caption": "Novix ERP, our business management web application, with roles and permissions per user."
+    },
+    {
+      "eyebrow": "Artificial intelligence assistants",
+      "title": "AI assistants that work with your business information",
+      "intro": "We integrate artificial intelligence into your processes through assistants that can talk with users, look up information, answer questions and support operational and administrative activities.",
+      "examplesTitle": "AI assistants we can develop",
+      "examples": [
+        "Virtual assistants for customer service",
+        "Internal assistants for employees",
+        "Querying of company documents",
+        "Information search and retrieval",
+        "Smart chatbots for your website",
+        "Support for administrative processes",
+        "AI integration with your applications and systems",
+        "Automation of queries and tasks with AI"
+      ],
+      "note": "Each assistant does what your project defines: its capabilities depend on the integrations, permissions and information sources that are configured. It answers based on that information and, when a case requires it, hands it over to a person on your team.",
+      "benefitsTitle": "Benefits of an AI assistant for your company",
+      "benefits": [
+        "Information available quickly",
+        "Fewer repetitive operational queries",
+        "A better service experience for users",
+        "Conversational access to your company's knowledge",
+        "Day-to-day support for your teams",
+        "Artificial intelligence built into your current processes"
+      ],
+      "imageAlt": "Nova, DataSys Latam Group's artificial intelligence virtual assistant, open on a phone",
+      "caption": "Nova, this site's assistant: it answers with the content published by DataSys and connects you with an advisor when needed.",
+      "link": {
+        "label": "See how we apply artificial intelligence in companies"
+      }
+    },
+    {
+      "eyebrow": "Custom software development",
+      "title": "Software designed around the needs of your business",
+      "intro": "We develop business software for organizations that need tools tailored to their processes, business rules and strategic goals. Not all companies work the same way: that is why we analyze each need before proposing a solution.",
+      "examplesTitle": "Custom software we can develop",
+      "examples": [
+        "Business information systems",
+        "Administrative and operational software",
+        "Process management systems",
+        "Control and tracking platforms",
+        "Inventory and resource management",
+        "Process automation applications",
+        "Integrations between different systems",
+        "Modernization of existing applications",
+        "Solutions with artificial intelligence features"
+      ],
+      "benefitsTitle": "Benefits of custom software",
+      "benefits": [
+        "Adapts to your organization's processes",
+        "Automates activities and reduces manual tasks",
+        "Greater traceability of information",
+        "Integration with your systems, when technically feasible",
+        "Flexibility to add new features",
+        "Control over how your solution evolves"
+      ],
+      "imageAlt": "Risk and opportunity matrix in Governex, software with artificial intelligence features developed by DataSys Latam Group",
+      "caption": "Governex, our software for ISO management systems, proposes risks with AI for the team to review and confirm.",
+      "link": {
+        "label": "See how we digitize and automate processes"
+      }
+    },
+    {
+      "eyebrow": "Use cases",
+      "title": "What can we develop for your company?",
+      "intro": "These are some of the needs we most often solve with business technology solutions:",
+      "items": [
+        {
+          "title": "Digitization of manual processes",
+          "text": "Paper forms, emails and spreadsheets turned into digital workflows with owners, dates and records."
+        },
+        {
+          "title": "Automation of administrative tasks",
+          "text": "Reports, approvals, reminders and calculations that run on their own and free up your team's time."
+        },
+        {
+          "title": "Intelligent information lookup",
+          "text": "Assistants that answer questions about your documents, policies or products in natural language."
+        },
+        {
+          "title": "Management platforms",
+          "text": "Systems to control operations, inventory, requests or projects in one place."
+        },
+        {
+          "title": "Integration of business systems",
+          "text": "We connect your accounting, ERP, CRM, website or other tools so the same data isn't typed twice."
+        },
+        {
+          "title": "Portals and custom applications",
+          "text": "Portals for customers, suppliers or employees, with secure access to the information each one needs."
+        }
+      ]
+    },
+    {
+      "eyebrow": "What we have already built",
+      "title": "Solutions developed by DataSys",
+      "intro": "Our own products show how we combine web applications, custom software and artificial intelligence.",
+      "items": [
+        {
+          "title": "Novix ERP",
+          "text": "Web-based business management system with purchasing, warehouse, quality, sales, accounting and management dashboards, with roles and permissions per user.",
+          "linkLabel": "Discover Novix ERP"
+        },
+        {
+          "title": "Governex",
+          "text": "Software for managing ISO systems: processes, risks, audits, nonconformities and KPIs, with AI assistants that propose drafts.",
+          "linkLabel": "Discover Governex"
+        },
+        {
+          "title": "Nova, the site assistant",
+          "text": "Answers questions with the content published on this site, guides you to the self-assessment and connects you with an advisor on WhatsApp. Try it with the button in the bottom corner."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Methodology",
+      "title": "How we work, in five stages",
+      "items": [
+        {
+          "title": "Needs assessment",
+          "text": "We learn about your business, your processes, your users and the problem you want to solve."
+        },
+        {
+          "title": "Requirements and scope",
+          "text": "We define what the solution will do, its priorities, stages and timelines, before writing any code."
+        },
+        {
+          "title": "User experience and architecture",
+          "text": "We design clear screens and the technical architecture that will support growth."
+        },
+        {
+          "title": "Development, testing and validation",
+          "text": "We build in increments, test each feature and validate it with your team."
+        },
+        {
+          "title": "Implementation and evolution",
+          "text": "We launch the solution, support your users and improve it as your operation evolves."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Technologies",
+      "title": "The technologies behind your solution",
+      "intro": "We work with modern, proven and widely supported technologies, chosen according to what your project needs:",
+      "chips": [
+        "React",
+        "Python",
+        "Django",
+        "Node.js",
+        "PostgreSQL",
+        "MySQL",
+        "Docker",
+        "GitHub",
+        "Power BI",
+        "OpenAI"
+      ]
+    },
+    {
+      "eyebrow": "Why DataSys",
+      "title": "Why develop your solution with DataSys?",
+      "items": [
+        {
+          "title": "Solutions adapted to your business",
+          "text": "We start from how your company operates, not from a template. If an existing tool works for you, we will tell you that too."
+        },
+        {
+          "title": "Software engineering and AI",
+          "text": "We integrate artificial intelligence where it adds value, within well-built, secure software."
+        },
+        {
+          "title": "Process first, code second",
+          "text": "Drawing on management system principles, we organize the process before automating it, so we solve the right problem."
+        },
+        {
+          "title": "Designed for the people who use it",
+          "text": "We design clear interfaces and validate them with your users to make adoption easier."
+        },
+        {
+          "title": "Support throughout the life cycle",
+          "text": "From assessment to launch, with support and maintenance after implementation."
+        },
+        {
+          "title": "Built for growth",
+          "text": "Architectures that let you add modules, users and integrations when your business needs them."
+        }
+      ]
+    },
+    {
+      "title": "Your next technology project starts with an idea",
+      "text": "Tell us what your company needs. We will analyze your requirement and guide you toward the most suitable technology solution.",
+      "primary": "Request a consultation",
+      "secondary": "Talk to an advisor"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What kinds of web applications does DataSys develop?",
+      "a": "Custom business web applications: administrative and operational management systems, portals for customers, suppliers or employees, KPI dashboards, tracking and traceability systems, document management and progressive web applications (PWA), which work like an app on your phone."
+    },
+    {
+      "q": "Can I request software designed specifically for my company?",
+      "a": "Yes. We analyze your processes, business rules and users, and design the solution around them. If an existing tool already meets your need well, we will tell you that too."
+    },
+    {
+      "q": "What is a business artificial intelligence assistant?",
+      "a": "It is a conversational assistant that answers questions and supports tasks using your company's information: documents, policies, catalogs or data from your systems. Its capabilities depend on the information sources, integrations and permissions defined in the project, and decisions remain with your team."
+    },
+    {
+      "q": "Can artificial intelligence be integrated with my current systems?",
+      "a": "In many cases, yes: when the system allows a connection through an API, a database or file export. During the assessment, we review how feasible the integration is and what information the assistant can use securely."
+    },
+    {
+      "q": "Can I automate processes I currently handle in Excel?",
+      "a": "Yes, it is one of the most common needs. We move those spreadsheets into an application with centralized data, validations, user permissions and automatic reports, and transfer the information you already have."
+    },
+    {
+      "q": "How does a software development project begin?",
+      "a": "With a no-obligation conversation to understand your need. We then carry out the assessment and define the scope, stages and timelines before starting development. You can request a consultation through the form on this page or on WhatsApp."
+    },
+    {
+      "q": "How much does custom software development cost?",
+      "a": "@precio"
+    },
+    {
+      "q": "Do you develop mobile applications as well as web?",
+      "a": "Yes. In addition to web applications, we develop mobile apps and progressive web applications (PWA), which are installed on the phone from the browser. We recommend the option that best suits your users."
+    },
+    {
+      "q": "Does DataSys offer support and maintenance after implementing a solution?",
+      "a": "Yes. We support the launch and offer support and maintenance to keep the solution running, as well as its evolution with new features when your business requires them."
+    }
+  ],
+  "related": [
+    {
+      "label": "Artificial intelligence for businesses"
+    },
+    {
+      "label": "Process digitization and automation"
+    },
+    {
+      "label": "Data analytics for businesses"
+    },
+    {
+      "label": "Novix ERP: business management software"
+    },
+    {
+      "label": "Governex: software for ISO management systems"
+    },
+    {
+      "label": "Technology articles on the blog"
+    }
+  ]
+}

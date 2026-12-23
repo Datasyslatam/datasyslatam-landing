@@ -1,8 +1,6 @@
-// Tipos de las páginas comerciales (landing pages) y textos comunes a varias de ellas.
+import type { LandingId } from "@/i18n/paths";
 
-// Respuesta común sobre el precio: el brochure establece que no hay cotizaciones estandarizadas, sino diagnóstico a la medida.
-export const PRICE_ANSWER =
-  "No trabajamos con cotizaciones estandarizadas: cada empresa es distinta. Tras un diagnóstico a la medida de su operación le presentamos una ruta de acción clara, con alcance, etapas y plazos, sin ningún compromiso comercial, para que invierta solo en lo que realmente le genera retorno.";
+// Tipos de las páginas comerciales (landing pages).
 
 /** Iconos disponibles para tarjetas y servicios (LandingPage.tsx los traduce a íconos de lucide). */
 export type LandingIcon =
@@ -192,6 +190,8 @@ export type LandingSection =
     };
 
 export interface LandingPage {
+  id: LandingId;
+  /** Ruta en el idioma de la página. */
   path: string;
   /** Etiqueta <title> (palabra clave al inicio, máximo ~60 caracteres). */
   metaTitle: string;
@@ -243,3 +243,8 @@ export interface LandingPage {
   faq: { q: string; a: string }[];
   related: { label: string; href: string }[];
 }
+
+type Structure<T> = T extends readonly (infer U)[] ? Structure<U>[] : T extends object ? { [K in keyof T]?: Structure<T[K]> } : T;
+
+/** Lo que una página tiene igual en todos los idiomas (secciones, íconos, imágenes, enlaces). Los textos llegan de src/locales/. */
+export type LandingStructure = Structure<Omit<LandingPage, "id" | "path">>;

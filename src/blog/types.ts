@@ -1,3 +1,5 @@
+import type { Lang } from "../i18n/config.ts";
+
 export interface BlogSource {
   title: string;
   url: string;
@@ -15,6 +17,8 @@ export type BlogArea = "gestion" | "tecnologia" | "analitica";
 /** Datos de un artículo que se usan en el listado (sin el cuerpo). */
 export interface BlogPostMeta {
   slug: string;
+  /** Slug del mismo artículo en cada idioma en que está publicado. */
+  translations: Partial<Record<Lang, string>>;
   title: string;
   description: string;
   /** Fecha de publicación, AAAA-MM-DD. */

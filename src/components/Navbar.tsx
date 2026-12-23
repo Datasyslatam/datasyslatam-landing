@@ -2,9 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import logoImg from "@/assets/logo-datasyslatam.webp";
-import { NAV_LINKS } from "./navLinks";
+import { navLinks, NAV_SECTIONS, type NavKey } from "./navLinks";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { useI18n } from "@/i18n/context";
+import { homePath } from "@/i18n/paths";
+import { resolveRoute, type Route } from "@/routes";
 import { useActiveSection } from "@/lib/activeSection";
-
 
 const Logo = () => (
   <div className="flex items-center">
@@ -24,30 +27,31 @@ const Logo = () => (
   </div>
 );
 
-const SECTION_IDS = NAV_LINKS.filter((l) => l.href.startsWith("/#")).map((l) => l.href.slice(2));
+const SECTION_IDS = Object.keys(NAV_SECTIONS);
 
-/** Fuera del inicio, el enlace que corresponde a la página actual (blog, servicios, productos). */
-const linkForPath = (path: string): string | null => {
-  if (path === "/blog" || path.startsWith("/blog/")) return "/blog";
-  if (path.startsWith("/servicios/")) return "/#servicios";
-  if (path.startsWith("/producto/")) return "/#productos";
+/** Fuera del inicio, el enlace del menú que corresponde a la página actual (blog, servicios, productos). */
+const linkForRoute = (route: Route): NavKey | null => {
+  if (route.type === "blog-index" || route.type === "blog-post") return "blog";
+  if (route.type === "landing") return route.id === "governex" || route.id === "novix-erp" ? "products" : "services";
   return null;
 };
 
-const isHome = (path: string) => path === "/" || path === "/index.html";
-
 const Navbar = () => {
+  const i18n = useI18n();
+  const { nav } = i18n.t;
+  const links = navLinks(i18n);
+  const contactHref = `${homePath(i18n.lang)}#contacto`;
   const [open, setOpen] = useState(false);
-  const [path, setPath] = useState<string | null>(null);
+  const [route, setRoute] = useState<Route | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => setPath(location.pathname.replace(/\/+$/, "") || "/"), []);
+  useEffect(() => setRoute(resolveRoute(location.pathname)), []);
 
-  const home = path !== null && isHome(path);
+  const home = route?.type === "home";
   const section = useActiveSection(SECTION_IDS, home);
-  const current = home ? (section ? `/#${section}` : null) : path ? linkForPath(path) : null;
+  const current: NavKey | null = home ? (section ? NAV_SECTIONS[section] : null) : route && linkForRoute(route);
 
   // Barra de avance de lectura bajo el menú: muestra cuánto de la página se ha recorrido.
   useEffect(() => {
@@ -95,27 +99,27 @@ const Navbar = () => {
     };
   }, [open]);
 
-  const ariaCurrent = (href: string) =>
-    href === current ? (home ? ("location" as const) : ("page" as const)) : undefined;
+  const ariaCurrent = (key: NavKey) =>
+    key === current ? (home ? ("location" as const) : ("page" as const)) : undefined;
 
   return (
-    <nav ref={navRef} aria-label="Principal" className="fixed top-0 left-0 right-0 z-[100] w-full bg-white/85 backdrop-blur-[12px] border-b border-gray-200/50">
+    <nav ref={navRef} aria-label={nav.main} className="fixed top-0 left-0 right-0 z-[100] w-full bg-white/85 backdrop-blur-[12px] border-b border-gray-200/50">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
 
-        <a href="/" onClick={() => setOpen(false)} className="flex-shrink-0 rounded" aria-label="DataSys Latam Group, ir al inicio">
+        <a href={homePath(i18n.lang)} onClick={() => setOpen(false)} className="flex-shrink-0 rounded" aria-label={nav.logo}>
           <Logo />
         </a>
 
         {/* Links desktop */}
-        <ul className="hidden lg:flex items-center gap-0.5 xl:gap-1">
-          {NAV_LINKS.map((link) => {
-            const isCurrent = link.href === current;
+        <ul className="hidden lg:flex items-center gap-0.5">
+          {links.map((link) => {
+            const isCurrent = link.key === current;
             return (
-              <li key={link.href}>
+              <li key={link.key}>
                 <a
                   href={link.href}
-                  aria-current={ariaCurrent(link.href)}
-                  className={`relative block px-2.5 xl:px-3.5 py-2 rounded text-sm tracking-wide transition-colors duration-200 hover:bg-[#0A192F]/5 ${
+                  aria-current={ariaCurrent(link.key)}
+                  className={`relative block whitespace-nowrap px-2.5 py-2 rounded text-sm tracking-wide transition-colors duration-200 hover:bg-[#0A192F]/5 ${
                     isCurrent ? "font-semibold text-[#0052CC]" : "font-medium text-[#0A192F] hover:text-[#FF6B00]"
                   }`}
                 >
@@ -123,7 +127,7 @@ const Navbar = () => {
                   {/* Subrayado de la sección actual */}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-2.5 xl:inset-x-3.5 -bottom-0.5 h-0.5 origin-center rounded-full bg-[#FF6B00] transition-transform duration-300 motion-reduce:transition-none ${
+                    className={`absolute inset-x-2.5 -bottom-0.5 h-0.5 origin-center rounded-full bg-[#FF6B00] transition-transform duration-300 motion-reduce:transition-none ${
                       isCurrent ? "scale-x-100" : "scale-x-0"
                     }`}
                   />
@@ -133,25 +137,25 @@ const Navbar = () => {
           })}
         </ul>
 
-        {/* CTA desktop */}
-        <div className="hidden xl:flex items-center gap-3">
-          <a href="/#contacto" className="px-5 py-2 rounded text-sm font-semibold bg-[#0052CC] text-white hover:bg-[#003d99] transition-all duration-200 tracking-wide shadow-sm">
-            Hablemos de su proyecto
+        {/* Idioma (en todos los tamaños), CTA de escritorio y botón del menú móvil */}
+        <div className="flex items-center gap-2 xl:gap-3">
+          <LanguageSwitcher />
+          <a href={contactHref} className="hidden xl:block whitespace-nowrap px-4 py-2 rounded text-sm font-semibold bg-[#0052CC] text-white hover:bg-[#003d99] transition-all duration-200 tracking-wide shadow-sm">
+            {nav.cta}
           </a>
-        </div>
 
-        {/* Boton menu movil */}
-        <button
-          ref={toggleRef}
-          type="button"
-          className="lg:hidden -mr-1 flex h-11 w-11 items-center justify-center rounded text-[#0A192F] hover:text-[#FF6B00] hover:bg-[#0A192F]/5 transition-colors duration-200"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={open}
-          aria-controls="menu-movil"
-        >
-          {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
-        </button>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="lg:hidden -mr-1 flex h-11 w-11 items-center justify-center rounded text-[#0A192F] hover:text-[#FF6B00] hover:bg-[#0A192F]/5 transition-colors duration-200"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? nav.closeMenu : nav.openMenu}
+            aria-expanded={open}
+            aria-controls="menu-movil"
+          >
+            {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
 
       {/* Avance de lectura */}
@@ -173,14 +177,14 @@ const Navbar = () => {
           >
             {/* En pantallas bajas (celular girado) el menú se desplaza en vez de quedar cortado */}
             <ul className="px-6 py-4 flex flex-col gap-1 max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain">
-              {NAV_LINKS.map((link) => {
-                const isCurrent = link.href === current;
+              {links.map((link) => {
+                const isCurrent = link.key === current;
                 return (
-                  <li key={link.href}>
+                  <li key={link.key}>
                     <a
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      aria-current={ariaCurrent(link.href)}
+                      aria-current={ariaCurrent(link.key)}
                       className={`flex items-center justify-between rounded border-l-[3px] px-4 py-3 text-sm tracking-wide transition-colors duration-200 ${
                         isCurrent
                           ? "border-[#FF6B00] bg-[#0052CC]/[0.07] font-semibold text-[#0052CC]"
@@ -188,14 +192,14 @@ const Navbar = () => {
                       }`}
                     >
                       {link.label}
-                      {isCurrent && <span className="text-xs font-medium text-[#0052CC]/80">{home ? "Está aquí" : "Página actual"}</span>}
+                      {isCurrent && <span className="text-xs font-medium text-[#0052CC]/80">{home ? nav.currentSection : nav.currentPage}</span>}
                     </a>
                   </li>
                 );
               })}
               <li className="pt-3 mt-1 border-t border-gray-200/50">
-                <a href="/#contacto" onClick={() => setOpen(false)} className="block text-center px-4 py-3 rounded text-sm font-semibold bg-[#0052CC] text-white hover:bg-[#003d99] transition-colors duration-200 tracking-wide">
-                  Hablemos de su proyecto
+                <a href={contactHref} onClick={() => setOpen(false)} className="block text-center px-4 py-3 rounded text-sm font-semibold bg-[#0052CC] text-white hover:bg-[#003d99] transition-colors duration-200 tracking-wide">
+                  {nav.cta}
                 </a>
               </li>
             </ul>

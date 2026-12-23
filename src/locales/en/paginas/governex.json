@@ -1,0 +1,386 @@
+{
+  "metaTitle": "Governex: ISO 9001 and Quality Management Software",
+  "metaDescription": "Manage your ISO 9001 quality system on one platform: processes, risks, audits, nonconformities and KPIs, with AI. Request a demo.",
+  "eyebrow": "Governex · Quality management platform",
+  "h1": "Software for ISO 9001 quality management systems",
+  "lead": "Your entire quality management system, connected from the context of the organization to continual improvement. Governex replaces folders, spreadsheets and emails with a space where processes, risks, audits, KPIs and improvement actions work together. Artificial intelligence proposes the drafts; your team reviews and decides.",
+  "heroImageAlt": "Executive summary of the quality management system in Governex with KPIs, compliance by process and a risk map",
+  "heroHighlights": [
+    "25 modules covering clauses 4 to 10",
+    "22 artificial intelligence assistants",
+    "Permissions by module and action"
+  ],
+  "primaryCta": "Request a demo",
+  "whatsappText": "Hello, I'd like to learn about Governex, the quality management system software.",
+  "breadcrumb": "Governex",
+  "schema": {
+    "name": "Governex"
+  },
+  "sections": [
+    {
+      "eyebrow": "Does this sound familiar?",
+      "title": "Does your quality management system live in folders, emails and spreadsheets?",
+      "intro": "It isn't a lack of commitment: it's the lack of a platform that connects the system.",
+      "items": [
+        {
+          "title": "Scattered documents",
+          "text": "Nobody knows which version is current or which folder it is in."
+        },
+        {
+          "title": "Disconnected processes",
+          "text": "The process description is in Word, the KPIs in Excel and the risks in yet another file."
+        },
+        {
+          "title": "Corrective actions that get lost",
+          "text": "They are opened after each audit and nobody follows up until the next one."
+        },
+        {
+          "title": "No traceability",
+          "text": "There is no way to see which finding led to which action, or whether it was effective."
+        },
+        {
+          "title": "Audits against the clock",
+          "text": "Every audit means spending weeks piecing evidence back together."
+        },
+        {
+          "title": "Late KPIs",
+          "text": "They arrive at month-end, when there is no time left to correct course."
+        }
+      ]
+    },
+    {
+      "eyebrow": "The solution",
+      "title": "A connected quality management system, from start to finish",
+      "intro": "Governex organizes your QMS under the same clauses as the standard and connects information across modules: the process map feeds the risks and KPIs, audit findings become nonconformities, and the management review brings together what the system already knows.",
+      "items": [
+        {
+          "title": "Describe your organization",
+          "text": "Enter your company's details, its process map (you can also upload an image) and its organization chart."
+        },
+        {
+          "title": "Build with AI",
+          "text": "Governex proposes PESTEL and SWOT analyses, process descriptions, role and resource matrices, KPIs and risks; your team refines them."
+        },
+        {
+          "title": "Operate and improve",
+          "text": "Connected audits, KPIs, nonconformities and actions, with permissions for each role."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Modules",
+      "title": "Your entire QMS, organized into six areas",
+      "intro": "25 modules grouped so each team can find what it needs.",
+      "items": [
+        {
+          "title": "Context and strategy",
+          "text": "Organization profile, interested parties, QMS scope, process map, PESTEL and SWOT. A documented, coherent context in days, not months."
+        },
+        {
+          "title": "Risk and planning",
+          "text": "Risk and opportunity matrix with heat map and effectiveness evaluation, quality objectives with measurements, and planning of changes."
+        },
+        {
+          "title": "Processes and operation",
+          "text": "Process description, planning and control, requirements for products and services, design and development, purchasing, suppliers, production, release and nonconforming outputs."
+        },
+        {
+          "title": "Leadership and people",
+          "text": "Quality policy with a read-receipt record, roles and authorities, competence, job profiles, training, awareness and communication."
+        },
+        {
+          "title": "Performance evaluation",
+          "text": "Audit program, findings, KPIs, customer satisfaction and management review."
+        },
+        {
+          "title": "Continual improvement",
+          "text": "Nonconformities, immediate correction, root cause analysis with 5 Whys and Ishikawa, actions and opportunities for improvement."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Context of the organization",
+      "title": "From process map to complete analysis",
+      "intro": "Build your process map by hand or upload your company's own, and Governex prepares the context analysis for your team to review.",
+      "points": [
+        "Strategic, core and support processes, with customer inputs and satisfaction outputs.",
+        "Reading of the process map or organization chart from an image.",
+        "PESTEL, SWOT and process descriptions proposed by artificial intelligence.",
+        "Interested parties and system scope documented in the organization profile."
+      ],
+      "imageAlt": "Process map in Governex with strategic, core and support processes"
+    },
+    {
+      "eyebrow": "Risk-based thinking",
+      "title": "Visible risks and opportunities, so you can decide in time",
+      "intro": "The matrix starts from the context analysis and stays alive as each risk is treated.",
+      "points": [
+        "Risks and opportunities identified from PESTEL, SWOT and process activities.",
+        "Heat map by likelihood and impact, with low, medium, high and critical levels.",
+        "Treatment status, attached evidence and evaluation of the effectiveness of actions.",
+        "Drafts proposed by the AI are confirmed before they are added to the register."
+      ],
+      "imageAlt": "Governex risk and opportunity matrix with heat map and risk register"
+    },
+    {
+      "eyebrow": "Leadership",
+      "title": "Clear roles, responsibilities and authority",
+      "intro": "Governex proposes the role matrix from the organization chart, and every cell can be edited.",
+      "points": [
+        "Person responsible, decision-making authority, duties, resources and accountability by process.",
+        "Processes classified as strategic, core or support.",
+        "Complementary job matrix and job profiles with their training plan.",
+        "Quality policy with a record of staff who have read it."
+      ],
+      "imageAlt": "Matrix of roles, responsibilities and authority by process in Governex"
+    },
+    {
+      "eyebrow": "Documented information",
+      "title": "Your documented information, organized and under control",
+      "intro": "From loose files in a folder to a master list connected to your processes.",
+      "items": [
+        {
+          "title": "Master list",
+          "text": "Manuals, policies, processes, work instructions and forms in one place."
+        },
+        {
+          "title": "Automatic coding",
+          "text": "Each document gets its code according to its type, with no manual numbering."
+        },
+        {
+          "title": "Life cycle",
+          "text": "Draft, under review, approved and obsolete statuses, with role-based permissions to change them."
+        },
+        {
+          "title": "Linked to processes",
+          "text": "Each document is associated with its process, with search and filters by type and status."
+        },
+        {
+          "title": "AI-assisted documentation",
+          "text": "Process descriptions, procedure map and manual, technical data sheets and training guides as a starting point."
+        },
+        {
+          "title": "Secure evidence",
+          "text": "Files in cloud storage, accessible only to your organization through temporary links."
+        }
+      ]
+    },
+    {
+      "eyebrow": "ISO 9001:2015",
+      "title": "Organized around the structure of ISO 9001:2015",
+      "intro": "Every clause has its place. Governex makes it easier to manage the requirements; using the platform does not guarantee certification, which is granted by an independent certification body after evaluating your system.",
+      "items": [
+        {
+          "title": "4 · Context of the organization",
+          "text": "Company profile, interested parties, QMS scope, process map, PESTEL, SWOT and process descriptions."
+        },
+        {
+          "title": "5 · Leadership",
+          "text": "Quality policy with a read-receipt record, role and authority matrices, and customer focus with complaints, requests and surveys."
+        },
+        {
+          "title": "6 · Planning",
+          "text": "Risks and opportunities with heat map and effectiveness, quality objectives with measurements, and planning of changes."
+        },
+        {
+          "title": "7 · Support",
+          "text": "Resources, competence, job profiles, training, awareness, communication and documented information."
+        },
+        {
+          "title": "8 · Operation",
+          "text": "Requirements for products and services, design and development, purchasing, suppliers, production, release and nonconforming outputs."
+        },
+        {
+          "title": "9 · Performance evaluation",
+          "text": "KPIs, customer satisfaction, audit program and findings, and management review with analysis."
+        },
+        {
+          "title": "10 · Improvement",
+          "text": "Nonconformities, correction, root cause with 5 Whys and Ishikawa, and actions and improvements linked to findings."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Artificial intelligence",
+      "title": "Artificial intelligence proposes, you decide",
+      "intro": "22 assistants turn your company's information into drafts ready for review. Nothing is saved or approved without your team's review.",
+      "items": [
+        {
+          "title": "From image to map",
+          "text": "Upload an image of your process map or organization chart and Governex turns it into editable information."
+        },
+        {
+          "title": "Context in a single analysis",
+          "text": "PESTEL, SWOT, process descriptions, matrices of roles, jobs and resources, and suggested KPIs."
+        },
+        {
+          "title": "Guided root cause analysis",
+          "text": "A proposed 5 Whys analysis or Ishikawa (6M) diagram for each nonconformity, which your team can edit."
+        },
+        {
+          "title": "Assisted operation",
+          "text": "Legal matrix, requirements review, technical data sheets, quote reading, design control and supplier evaluation."
+        },
+        {
+          "title": "People and training",
+          "text": "Job manual analysis, job profile checklist, and training plan and guide."
+        },
+        {
+          "title": "Customers and management",
+          "text": "Satisfaction surveys, analysis of the responses and analysis of the management review."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Benefits",
+      "title": "Turn quality management into a strategic advantage",
+      "intro": "Results for the organization, not just features.",
+      "chips": [
+        "QMS information in one place",
+        "Control of documented information",
+        "Traceability from finding to action",
+        "Overdue actions visible on the dashboard",
+        "Nonconformities handled methodically",
+        "Connected risks, KPIs and reviews",
+        "Performance visible to management",
+        "Continual improvement with follow-up"
+      ]
+    },
+    {
+      "eyebrow": "Who is it for?",
+      "title": "Designed for the people who manage quality",
+      "items": [
+        {
+          "title": "Small and medium-sized businesses",
+          "text": "Digitize your QMS without a large quality team: AI saves you weeks of writing."
+        },
+        {
+          "title": "Certified companies",
+          "text": "Keep the system alive between audits and arrive prepared for the surveillance audit."
+        },
+        {
+          "title": "Companies implementing a system",
+          "text": "Go from assessment to a structured system with a clear, clause-by-clause path."
+        },
+        {
+          "title": "ISO consultants",
+          "text": "Manage each client in its own isolated space, with the same working structure."
+        },
+        {
+          "title": "Quality managers",
+          "text": "Stop chasing files and spend your time analyzing and improving."
+        }
+      ]
+    },
+    {
+      "eyebrow": "What sets it apart",
+      "title": "From traditional management to an integrated platform",
+      "items": [
+        {
+          "title": "Master list with codes and statuses",
+          "text": "Instead of shared folders with duplicate versions."
+        },
+        {
+          "title": "Connected context, processes, risks and KPIs",
+          "text": "Instead of matrices in separate spreadsheets."
+        },
+        {
+          "title": "Nonconformities with root cause and follow-up",
+          "text": "Instead of corrective actions lost in email."
+        },
+        {
+          "title": "Findings linked to their nonconformity or improvement",
+          "text": "Instead of findings that are forgotten between audits."
+        },
+        {
+          "title": "Consolidated management review",
+          "text": "Instead of a report put together by hand every year, with AI analysis of the information in the modules."
+        },
+        {
+          "title": "Permissions by module and action",
+          "text": "Instead of files anyone can edit, with an activity log."
+        }
+      ]
+    },
+    {
+      "eyebrow": "DataSys Latam Group",
+      "title": "Software from a team that implements management systems",
+      "paragraphs": [
+        "Governex grew out of DataSys Latam Group's experience in management system consulting and business software development. We combine knowledge of the standard, process automation and artificial intelligence under one principle: first we organize, then we automate.",
+        "If you are just starting out, you can combine the platform with our consulting to design and implement your system."
+      ],
+      "link": {
+        "label": "Learn about our ISO 9001 consulting"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Governex?",
+      "a": "It is DataSys Latam Group's web platform for managing and digitizing the quality management system: context, processes, risks, operation, audits, KPIs and improvement, with artificial intelligence assistants."
+    },
+    {
+      "q": "What problems does it solve?",
+      "a": "Information scattered across folders and spreadsheets, disconnected processes, corrective actions without follow-up, lack of traceability and audits that force you to piece evidence back together."
+    },
+    {
+      "q": "Which modules does it include?",
+      "a": "25 modules grouped into context and strategy, risk and planning, processes and operation, leadership and people, performance evaluation and continual improvement."
+    },
+    {
+      "q": "How does document management work?",
+      "a": "Governex keeps the master list of your documented information, with automatic coding by type, statuses (draft, under review, approved and obsolete) controlled by permissions, and a link between each document and its process."
+    },
+    {
+      "q": "How does it control document versions?",
+      "a": "Each document records its current version and its status within the life cycle, and only authorized roles can change them."
+    },
+    {
+      "q": "How does it relate to ISO 9001?",
+      "a": "It is organized around the structure of ISO 9001:2015, from clause 4 to clause 10, so that every requirement has a place to be managed. It makes management easier but does not guarantee certification, which is granted by an independent certification body."
+    },
+    {
+      "q": "How does it support internal audits?",
+      "a": "With an annual audit program based on ISO 19011, including its calendar and PDF, a record of findings and their conversion into nonconformities or opportunities for improvement."
+    },
+    {
+      "q": "How does it make corrective actions easier?",
+      "a": "Each nonconformity records its source, the immediate correction, the root cause analysis with 5 Whys or Ishikawa (which the AI can propose) and the actions with dates and status."
+    },
+    {
+      "q": "What does the artificial intelligence do?",
+      "a": "It proposes drafts: context analysis, process descriptions, matrices, risks, technical data sheets, surveys, root causes and management review analysis, among others. Your team reviews, edits and decides."
+    },
+    {
+      "q": "Is my data kept separate from other companies' data?",
+      "a": "Yes. Each organization works in its own space, files are delivered through temporary links, and access is controlled by role, module and action."
+    },
+    {
+      "q": "Which companies can use it?",
+      "a": "Small and medium-sized businesses, companies that are implementing a system or already certified, ISO consultants and quality managers in any industry."
+    },
+    {
+      "q": "Is it suitable for consultants who serve several companies?",
+      "a": "Yes. Each client company works in its own isolated space, with the same structure, and the consultant accesses each one with their own user account."
+    },
+    {
+      "q": "How do I request a demo?",
+      "a": "Through the form on this page or on WhatsApp. We will show you the platform in a walkthrough adapted to your organization."
+    },
+    {
+      "q": "How is it implemented and contracted?",
+      "a": "@precio"
+    }
+  ],
+  "related": [
+    {
+      "label": "ISO 9001 consulting in Colombia"
+    },
+    {
+      "label": "Novix ERP: business management software"
+    },
+    {
+      "label": "Documenting processes without drowning in paperwork"
+    }
+  ]
+}
