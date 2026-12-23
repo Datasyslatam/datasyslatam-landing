@@ -9,13 +9,14 @@ import { promisify } from "node:util";
 
 const run = promisify(execFile);
 const USER_AGENT = "Mozilla/5.0 (compatible; DataSysBlogAgent/1.0; +https://datasyslatam.com)";
-const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+// Admite paréntesis dentro de la URL ("...Journal%20(Vol.%202)...pdf"): sin eso, el enlace se cortaba y dejaba su resto en el texto.
+export const MARKDOWN_LINK = /\[([^\]]+)\]\((https?:\/\/(?:[^()\s]|\([^()\s]*\))+)\)/g;
 
 // Cifras con unidad (%, millones…) o números grandes con separador de miles (294.896, 36.000). Los números sueltos
 // pequeños (años, días, artículos de una ley) no se comprueban: darían demasiadas coincidencias falsas.
 const FIGURE = /(?<![\w.,])\$?\s?(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d{1,2})?)\s?(%|por ciento|mil millones|millones|millón|billones)?(?![\w])/gi;
 
-const strip = (text) => text.replace(LINK, "$1").replace(/[*_`>#]/g, "");
+const strip = (text) => text.replace(MARKDOWN_LINK, "$1").replace(/[*_`>#]/g, "");
 
 /** Párrafos y elementos de lista del cuerpo, con sus enlaces externos; las FAQ van sin enlaces. */
 export const segments = (body, faq = []) => {
@@ -24,7 +25,7 @@ export const segments = (body, faq = []) => {
     .map((b) => b.trim())
     .filter((b) => b && !b.startsWith("#"));
   return [
-    ...blocks.map((block) => ({ text: strip(block), urls: [...new Set([...block.matchAll(LINK)].map((m) => m[2]))] })),
+    ...blocks.map((block) => ({ text: strip(block), urls: [...new Set([...block.matchAll(MARKDOWN_LINK)].map((m) => m[2]))] })),
     ...faq.map((f) => ({ text: `${f.q} ${f.a}`, urls: [] })),
   ];
 };
@@ -98,7 +99,7 @@ export const fetchSourceText = async (url) => {
  * todas las fuentes del artículo. Devuelve las cifras no encontradas como problemas a corregir.
  */
 export const checkFiguresLocally = async (article, fetchText = fetchSourceText) => {
-  const allUrls = [...new Set([...article.body_markdown.matchAll(LINK)].map((m) => m[2]))];
+  const allUrls = [...new Set([...article.body_markdown.matchAll(MARKDOWN_LINK)].map((m) => m[2]))];
   const texts = new Map(await Promise.all(allUrls.map(async (u) => [u, await fetchText(u)])));
   const issues = [];
   const unreadable = new Set();

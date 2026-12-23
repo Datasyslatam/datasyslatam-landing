@@ -12,7 +12,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { z } from "zod";
 import { parse as parseYaml, stringify as toYaml } from "yaml";
-import { checkFiguresLocally } from "./figures.mjs";
+import { MARKDOWN_LINK, checkFiguresLocally } from "./figures.mjs";
 import { nextPublication } from "./schedule.mjs";
 
 const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
@@ -119,7 +119,6 @@ export const normalizeUrl = (url) => {
   }
 };
 
-const MARKDOWN_LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
 const USER_AGENT = "Mozilla/5.0 (compatible; DataSysBlogAgent/1.0; +https://datasyslatam.com)";
 
 const EXCLUDED_DOMAINS = JSON.parse(await readFile(new URL("./excluded-domains.json", import.meta.url), "utf8")).dominios;
@@ -446,6 +445,9 @@ const parseJson = (interaction, schema, step) => {
   return parsed.data;
 };
 
+/** Gemini a veces escapa dos veces los saltos de línea del JSON y llegan como los caracteres "\n": el artículo saldría en un solo párrafo. */
+export const fixLineBreaks = (text) => text.replace(/\\r\\n|\\n/g, "\n");
+
 const writeArticle = async (input, step) => {
   const interaction = await gemini(
     {
@@ -458,7 +460,8 @@ const writeArticle = async (input, step) => {
     },
     step,
   );
-  return { article: parseJson(interaction, ArticleSchema, step), interaction };
+  const article = parseJson(interaction, ArticleSchema, step);
+  return { article: { ...article, body_markdown: fixLineBreaks(article.body_markdown) }, interaction };
 };
 
 // ---------------------------------------------------------------------------
