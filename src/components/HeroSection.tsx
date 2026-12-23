@@ -1,6 +1,6 @@
 import { AnimatePresence, m } from "framer-motion";
-import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { type TouchEvent, useEffect, useRef, useState } from "react";
 import tecnologia from "@/assets/banners/tecnologia-corporativo.webp";
 import inteligencia from "@/assets/banners/inteligencia-corporativo.webp";
 import gestion from "@/assets/banners/gestion-corporativo.webp";
@@ -9,11 +9,10 @@ import tecnologiaMovil from "@/assets/banners/tecnologia-corporativo-movil.webp"
 import inteligenciaMovil from "@/assets/banners/inteligencia-corporativo-movil.webp";
 import gestionMovil from "@/assets/banners/gestion-corporativo-movil.webp";
 import transformacionMovil from "@/assets/banners/transformacion-corporativo-movil.webp";
-import empresario from "@/assets/hero-empresario.webp";
 import { useI18n } from "@/i18n/context";
 import { highlight } from "@/i18n/highlight";
 import { fill } from "@/i18n/texts";
-import { PremiumBackground, PremiumContent } from "./HeroPremium";
+import { PremiumBackground, PremiumContent, premiumPhoto } from "./HeroPremium";
 import { PymeBackground, PymeContent } from "./HeroPyme";
 import { heroBtnBlue, heroBtnOutline } from "./heroButtons";
 import { heroPhoto } from "./heroPhoto";
@@ -75,6 +74,8 @@ const slides = [
 
 const TOTAL_SLIDES = slides.length;
 const INTERVAL_MS = 8000;
+// Distancia mínima del gesto de deslizar para cambiar de diapositiva.
+const SWIPE_PX = 50;
 
 // Fundido cruzado: el texto que sale se desvanece y se difumina mientras, en el mismo lugar y al mismo tiempo, el que
 // entra aparece y se enfoca. Sin desplazamientos, para que el texto no salte de una diapositiva a otra.
@@ -110,7 +111,7 @@ const HeroSection = () => {
   useEffect(() => {
     const mobile = window.matchMedia(MOBILE_IMAGE_QUERY).matches;
     const photo = heroPhoto(lang);
-    const urls = [mobile ? photo.mobile : photo.full, empresario, ...banners.map((b) => (mobile ? b.imageMobile : b.image))];
+    const urls = [mobile ? photo.mobile : photo.full, mobile ? premiumPhoto.mobile : premiumPhoto.full, ...banners.map((b) => (mobile ? b.imageMobile : b.image))];
     const preload = () => urls.forEach((url) => (new Image().src = url));
     if (document.readyState === "complete") preload();
     else window.addEventListener("load", preload, { once: true });
@@ -130,6 +131,22 @@ const HeroSection = () => {
     setActive((c) => (c + dir + TOTAL_SLIDES) % TOTAL_SLIDES);
   };
 
+  // Deslizar el dedo en el celular cambia de diapositiva (allí no se muestran las flechas laterales).
+  const touchX = useRef<number | null>(null);
+  const onTouchStart = (e: TouchEvent<HTMLElement>) => {
+    touchX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = (e: TouchEvent<HTMLElement>) => {
+    if (touchX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    touchX.current = null;
+    if (Math.abs(dx) > SWIPE_PX) go(dx < 0 ? 1 : -1);
+  };
+
+  const running = visible && !paused;
+  const arrow =
+    "absolute top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-navy-900/40 text-white backdrop-blur-sm transition-colors duration-200 hover:border-primary hover:bg-primary sm:flex";
+
   return (
     <section
       ref={ref}
@@ -138,58 +155,83 @@ const HeroSection = () => {
       aria-label={hero.label}
       onFocus={() => setPaused(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setPaused(false)}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
       className="relative flex min-h-[calc(100svh-72px)] flex-col overflow-hidden bg-navy-900 text-white"
     >
+      {/* Fondo a todo el ancho: la foto entra con un fundido y un acercamiento lento (se omite si el visitante prefiere
+          menos movimiento: MotionConfig reducedMotion="user" en App.tsx). */}
       <AnimatePresence initial={false}>
-        <m.div key={active} aria-hidden="true" className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8, ease: "easeInOut" }}>
-          {slides[active].background}
+        <m.div key={active} aria-hidden="true" className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.9, ease: "easeInOut" }}>
+          <m.div className="absolute inset-0" initial={{ scale: 1.06 }} animate={{ scale: 1 }} transition={{ duration: INTERVAL_MS / 1000 + 1, ease: "easeOut" }}>
+            {slides[active].background}
+          </m.div>
         </m.div>
       </AnimatePresence>
-      <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/40 to-transparent hidden lg:block" />
 
-      {/* El héroe ocupa justo el espacio bajo el menú fijo (72 px) y la barra de avance queda abajo, en el mismo lugar
-          en las seis diapositivas. Las diapositivas se apilan en la misma celda y todas arrancan arriba de ella
-          (self-start): el antetítulo y el título quedan a la misma altura en todas. El bloque completo, que mide lo
-          de la diapositiva más alta, se centra en el alto que sobra. */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pt-10 pb-8 [@media(max-height:720px)]:pt-6 [@media(max-height:720px)]:pb-6">
+      {/* Las diapositivas se apilan en la misma celda y todas arrancan arriba de ella (self-start): el antetítulo y el
+          título quedan a la misma altura en todas. El bloque, que mide lo de la diapositiva más alta, se centra en el
+          alto que sobra; abajo queda espacio para los indicadores y a los lados para las flechas. */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pt-10 pb-20 sm:px-20 [@media(max-height:720px)]:pt-6 [@media(max-height:720px)]:pb-16">
         <div className="flex flex-1 items-center">
-        <div className="grid w-full">
-          {slides.map((slide, i) => {
-            const isActive = i === active;
-            return (
-              <m.div
-                key={i}
-                variants={contentVariants}
-                initial={false}
-                animate={isActive ? "center" : "exit"}
-                aria-hidden={!isActive || undefined}
-                // inert: las diapositivas ocultas no reciben el foco del teclado ni clics mientras se desvanecen.
-                {...(isActive ? {} : { inert: "" })}
-                className={`[grid-area:1/1] self-start ${isActive ? "" : "pointer-events-none"}`}
-              >
-                {slide.content}
-              </m.div>
-            );
-          })}
-        </div>
-        </div>
-
-        <div className="mt-8 flex items-center gap-4 [@media(max-height:720px)]:mt-5">
-          <button type="button" onClick={() => go(-1)} aria-label={hero.previous} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition hover:bg-white/10">
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
-            <div className="h-1.5 rounded-full bg-[#FF8024] transition-[width] duration-700 ease-out motion-reduce:transition-none" style={{ width: ((active + 1) / TOTAL_SLIDES) * 100 + "%" }} />
+          <div className="grid w-full">
+            {slides.map((slide, i) => {
+              const isActive = i === active;
+              return (
+                <m.div
+                  key={i}
+                  variants={contentVariants}
+                  initial={false}
+                  animate={isActive ? "center" : "exit"}
+                  aria-hidden={!isActive || undefined}
+                  // inert: las diapositivas ocultas no reciben el foco del teclado ni clics mientras se desvanecen.
+                  {...(isActive ? {} : { inert: "" })}
+                  className={`[grid-area:1/1] self-start ${isActive ? "" : "pointer-events-none"}`}
+                >
+                  {slide.content}
+                </m.div>
+              );
+            })}
           </div>
-          <button type="button" onClick={() => go(1)} aria-label={hero.next} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition hover:bg-white/10">
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <span className="text-sm font-semibold text-white/80 tabular-nums">
-            <span aria-hidden="true">{String(active + 1).padStart(2, "0")} / {String(TOTAL_SLIDES).padStart(2, "0")}</span>
-            <span className="sr-only">{fill(hero.position, { n: active + 1, total: TOTAL_SLIDES })}</span>
-          </span>
         </div>
       </div>
+
+      {/* Flechas laterales, centradas en el alto del héroe (desde 640 px; en el celular se desliza el dedo). */}
+      <button type="button" onClick={() => go(-1)} aria-label={hero.previous} className={`${arrow} left-4 lg:left-6`}>
+        <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+      </button>
+      <button type="button" onClick={() => go(1)} aria-label={hero.next} className={`${arrow} right-4 lg:right-6`}>
+        <ChevronRight className="h-6 w-6" aria-hidden="true" />
+      </button>
+
+      {/* Indicadores: uno por diapositiva. El activo es más largo y se llena en naranja mientras corre el tiempo de la
+          diapositiva; se reinicia (igual que el temporizador) cuando el carrusel se detiene y vuelve a andar. */}
+      <div className="absolute inset-x-0 bottom-6 z-20 flex justify-center gap-2 [@media(max-height:720px)]:bottom-4">
+        {slides.map((_, i) => {
+          const isActive = i === active;
+          return (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setActive(i)}
+              aria-label={fill(hero.position, { n: i + 1, total: TOTAL_SLIDES })}
+              aria-current={isActive || undefined}
+              className="group flex h-6 items-center"
+            >
+              <span className={`relative block h-1 overflow-hidden rounded-full bg-white/35 transition-all duration-500 group-hover:bg-white/60 ${isActive ? "w-12" : "w-6"}`}>
+                {isActive && (
+                  <span
+                    key={`${active}-${running}`}
+                    className="absolute inset-0 origin-left rounded-full bg-[#FF8024] motion-safe:animate-[hero-progress_linear_forwards]"
+                    style={{ animationDuration: `${INTERVAL_MS}ms`, animationPlayState: running ? "running" : "paused" }}
+                  />
+                )}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <p className="sr-only" aria-live={running ? "off" : "polite"}>{fill(hero.position, { n: active + 1, total: TOTAL_SLIDES })}</p>
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-navy-700 to-transparent" />
     </section>
   );
