@@ -1,15 +1,18 @@
-import empresario from "@/assets/hero-empresario.webp";
+import evolucion from "@/assets/hero-evolucion-digital.webp";
+import evolucionMovil from "@/assets/hero-evolucion-digital-movil.webp";
 import { useI18n } from "@/i18n/context";
 import { highlight } from "@/i18n/highlight";
 import { heroBtnBlue, heroBtnOutline } from "./heroButtons";
+import ResponsiveImage from "./ResponsiveImage";
 
-/** Fondo de la diapositiva 2. La imagen es pequeña (508×576): en escritorio ocupa solo el lado derecho para no ampliarla demasiado. */
+/** Foto de la diapositiva 2 (también se descarga por adelantado en HeroSection). */
+export const premiumPhoto = { full: evolucion, mobile: evolucionMovil };
+
+/** Fondo de la diapositiva 2: foto a todo el ancho (1600×900), oscurecida hacia la izquierda, donde va el texto. */
 export const PremiumBackground = () => (
   <>
-    <div className="absolute inset-0 lg:left-[40%]">
-      <img src={empresario} alt="" width={508} height={576} decoding="async" className="h-full w-full object-cover object-[75%_20%]" />
-    </div>
-    <div className="absolute inset-0 bg-navy-900/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy-900 lg:via-navy-900/85 lg:to-navy-900/20" />
+    <ResponsiveImage src={evolucion} mobileSrc={evolucionMovil} alt="" width={1600} height={900} decoding="async" className="h-full w-full object-cover object-center" />
+    <div className="absolute inset-0 bg-gradient-to-r from-navy-900/95 via-navy-900/75 to-navy-900/30" />
     <div className="absolute inset-0 bg-gradient-to-t from-navy-900/70 via-transparent to-navy-900/20" />
   </>
 );

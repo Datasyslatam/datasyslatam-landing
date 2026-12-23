@@ -284,6 +284,12 @@
   }
 }
 
+/* Indicador activo del carrusel del héroe (HeroSection): se llena durante el tiempo de cada diapositiva. */
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 /* Informe del autodiagnóstico en PDF (AutodiagnosticoDialog): al imprimir solo se ve la copia del informe. */
 @media screen {
   .autodiag-print {

@@ -12,17 +12,17 @@ const weakPercents = [0, 7, 27];
 const LEVELS = 5;
 const SAMPLE_LEVEL = 2;
 
-/** Fondo de la diapositiva 1: en escritorio la foto cubre el lado derecho y se funde con el azul hacia el texto; en móvil queda de fondo. */
+/**
+ * Fondo de la diapositiva 1: la foto ocupa todo el ancho y se oscurece hacia la izquierda, donde va el texto. La foto
+ * lleva rótulos en su franja inferior, así que esa franja se oscurece más para que no compitan con los botones.
+ */
 export const PymeBackground = () => {
   const photo = heroPhoto(useI18n().lang);
   return (
     <>
-      <div className="absolute inset-0 lg:left-[35%]">
-        <ResponsiveImage src={photo.full} mobileSrc={photo.mobile} alt="" width={1600} height={902} decoding="async" className="h-full w-full object-cover object-[90%_center]" />
-        <div className="absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-navy-900 to-transparent lg:block" />
-      </div>
-      <div className="absolute inset-0 bg-navy-900/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy-900 lg:via-navy-900/70 lg:to-navy-900/0" />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/10 to-navy-900/30" />
+      <ResponsiveImage src={photo.full} mobileSrc={photo.mobile} alt="" width={1600} height={902} decoding="async" className="h-full w-full object-cover object-[75%_center]" />
+      <div className="absolute inset-0 bg-navy-900/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy-900 lg:via-navy-900/85 lg:to-navy-900/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/50 to-navy-900/30" />
     </>
   );
 };
