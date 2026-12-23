@@ -1,6 +1,6 @@
 # Idiomas del sitio (español e inglés)
 
-El español es el idioma predeterminado y conserva sus direcciones de siempre. El inglés vive bajo `/en`. Las traducciones están escritas en el repositorio: no se usa ningún servicio de traducción automática.
+El español es el idioma predeterminado y conserva sus direcciones de siempre. El inglés vive bajo `/en`. Las traducciones están escritas en el repositorio y el sitio no usa ningún servicio de traducción automática. La única excepción es el artículo mensual del blog: Gemini redacta también su versión en inglés, que se revisa en el PR antes de publicarse.
 
 ## Cómo funciona
 
@@ -41,7 +41,8 @@ La foto de la primera diapositiva lleva rótulos dentro de la imagen, así que h
 - Su cabecera solo necesita `title`, `slug` (en inglés), `description`, `keywords`, `imageAlt` y `faq`. La fecha, el autor, la categoría, la portada y las fuentes se toman del artículo en español.
 - El apartado final debe titularse exactamente `## In summary`, y los enlaces internos deben apuntar a `/en/...`.
 - **Un artículo sin traducir no rompe nada**: aparece solo en `/blog`, sin `hreflang`, y el selector lleva a `/en/blog`.
-- El asistente mensual (`scripts/blog-agent/generate.mjs`) sigue escribiendo solo en español. Para publicar también en inglés, agregue la traducción en el mismo PR.
+- **El asistente mensual escribe los dos idiomas** en el mismo PR (`scripts/blog-agent/translate.mjs`): traduce el artículo en español ya verificado y comprueba, sin IA, que el inglés conserve cifras, años, normas, enlaces, secciones y preguntas. Si algo no coincide, pide una corrección; lo que siga distinto aparece en el PR en "Versión en inglés" para revisarlo a mano. Un enlace que no esté en el español se convierte en texto.
+- Si la traducción falla, el PR lo avisa y trae el artículo solo en español. Si corrige el texto en español durante la revisión, corrija también el inglés.
 
 ## Agregar una página de servicio
 

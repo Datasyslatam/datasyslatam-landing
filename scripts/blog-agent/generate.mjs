@@ -6,14 +6,18 @@
 //    vuelve a comprobar. Lo que siga sin confirmarse queda señalado en el PR.
 // 4) Verifica los enlaces: solo quedan fuentes investigadas que responden, sin competidores ni copias de normas.
 // 5) Genera la portada con Gemini y escribe content/blog/<slug>.md.
+// 6) Traduce el artículo al inglés, comprueba que conserve cifras, normas y enlaces, y escribe content/blog/en/<slug>.md
+//    (translate.mjs). Si la traducción falla, el artículo sigue adelante solo en español.
 // El flujo .github/workflows/blog-agent.yml abre un PR con el resultado para revisión humana.
-import { appendFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { z } from "zod";
 import { parse as parseYaml, stringify as toYaml } from "yaml";
 import { MARKDOWN_LINK, checkFiguresLocally } from "./figures.mjs";
 import { nextPublication } from "./schedule.mjs";
+import { TRANSLATOR_SYSTEM, TranslationSchema, translateArticle } from "./translate.mjs";
+import { loadPosts } from "../../vite-plugin-blog.ts";
 
 const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const TEXT_MODEL = process.env.BLOG_TEXT_MODEL || "gemini-3.8-flash";
@@ -31,6 +35,7 @@ const MIN_SOURCES = 2;
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const CONTENT_DIR = `${root}content/blog`;
+const ENGLISH_DIR = `${CONTENT_DIR}/en`;
 const IMAGE_DIR = `${root}public/blog`;
 const OUT_DIR = `${root}.blog-agent`;
 
@@ -226,15 +231,19 @@ export class GeminiError extends Error {
 const RETRYABLE = [429, 500, 502, 503, 504];
 const POLL_MS = Number(process.env.BLOG_POLL_MS) || 10_000;
 const MAX_WAIT_MS = 20 * 60_000;
+// La traducción espera menos: si Gemini se demora, no debe agotar el tiempo del flujo con el artículo en español ya listo.
+const TRANSLATION_WAIT_MS = 8 * 60_000;
+// Minuto del proceso en el que se deja de traducir: el flujo se corta a los 60 y aún debe compilar y abrir el PR.
+const TRANSLATION_DEADLINE_MS = (Number(process.env.BLOG_TRANSLATION_DEADLINE_MIN) || 45) * 60_000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const geminiHeaders = () => ({ "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY });
 const networkError = (err) => `error de red (${err?.cause?.code ?? err?.name ?? "sin detalle"})`;
 
 /** Espera a que una interacción en segundo plano termine, consultándola cada POLL_MS. */
-const waitFor = async (interaction, step) => {
-  const deadline = Date.now() + MAX_WAIT_MS;
+const waitFor = async (interaction, step, maxWaitMs) => {
+  const deadline = Date.now() + maxWaitMs;
   while (interaction.status === "in_progress") {
-    if (Date.now() > deadline) throw new GeminiError(`${step}: Gemini no terminó en ${MAX_WAIT_MS / 60_000} minutos.`);
+    if (Date.now() > deadline) throw new GeminiError(`${step}: Gemini no terminó en ${Math.round(maxWaitMs / 60_000)} minutos.`);
     await sleep(POLL_MS);
     try {
       const res = await fetch(`${GEMINI_URL}/${interaction.id}`, { headers: geminiHeaders(), signal: AbortSignal.timeout(60_000) });
@@ -264,7 +273,7 @@ const waitFor = async (interaction, step) => {
  * que terminan: con razonamiento alto pueden tardar más de los 5 minutos que una conexión HTTP aguarda la respuesta.
  * Reintenta una vez si el servicio está saturado, falla de forma temporal (también dentro de Gemini) o se corta la red.
  */
-const gemini = async (body, step, { background = true } = {}) => {
+const gemini = async (body, step, { background = true, maxWaitMs = MAX_WAIT_MS } = {}) => {
   let lastError;
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
@@ -274,7 +283,7 @@ const gemini = async (body, step, { background = true } = {}) => {
         body: JSON.stringify(background ? { ...body, background: true } : body),
         signal: AbortSignal.timeout(background ? 120_000 : 280_000),
       });
-      if (res.ok) return await waitFor(await res.json(), step);
+      if (res.ok) return await waitFor(await res.json(), step, maxWaitMs);
       lastError = `${step} (Gemini ${res.status}): ${(await res.text()).slice(0, 400)}`;
       // Clave inválida, sin permisos, sin facturación o solicitud mal formada: reintentar no sirve.
       if (!RETRYABLE.includes(res.status)) break;
@@ -651,6 +660,85 @@ const generateImage = async (prompt, slug) => {
 };
 
 // ---------------------------------------------------------------------------
+// Versión en inglés
+// ---------------------------------------------------------------------------
+
+/**
+ * Escribe content/blog/en/<slug>.md a partir del artículo final en español. Nunca lanza un error: si no se puede traducir,
+ * o el archivo no pasa la misma validación que hace el build, el artículo se queda solo en español y el PR lo dice.
+ */
+const writeEnglish = async (article, slug, runs) => {
+  const file = `${ENGLISH_DIR}/${slug}.md`;
+  const ask = async (input, step) => {
+    const remaining = TRANSLATION_DEADLINE_MS - process.uptime() * 1000;
+    if (remaining < 60_000) throw new Error(`${step}: no queda tiempo en esta ejecución.`);
+    const interaction = await gemini(
+      {
+        model: TEXT_MODEL,
+        system_instruction: TRANSLATOR_SYSTEM,
+        input,
+        response_format: { type: "text", mime_type: "application/json", schema: jsonSchema(TranslationSchema) },
+        generation_config: { thinking_level: "high" },
+      },
+      step,
+      { maxWaitMs: Math.min(TRANSLATION_WAIT_MS, remaining) },
+    );
+    runs.push(interaction);
+    const translation = parseJson(interaction, TranslationSchema, step);
+    return { ...translation, body_markdown: fixLineBreaks(translation.body_markdown) };
+  };
+  try {
+    const published = loadPosts(CONTENT_DIR);
+    const posts = Object.fromEntries(published.es.map((p) => [p.slug, p.translations]));
+    const { translation, issues, corrected } = await translateArticle(article, ask, posts);
+
+    let englishSlug = slugify(translation.slug) || slugify(translation.title);
+    if (published.en.some((p) => p.slug === englishSlug)) englishSlug = `${englishSlug}-${today()}`;
+    // La fecha, el autor, el área, la portada y las fuentes salen del original (vite-plugin-blog.ts).
+    const frontmatter = {
+      title: translation.title.trim(),
+      slug: englishSlug,
+      description: translation.description.trim(),
+      keywords: translation.keywords,
+      imageAlt: translation.image_alt.trim(),
+      faq: translation.faq,
+    };
+    await mkdir(ENGLISH_DIR, { recursive: true });
+    await writeFile(file, `---\n${toYaml(frontmatter, { lineWidth: 0 })}---\n\n${translation.body_markdown.trim()}\n`);
+    loadPosts(CONTENT_DIR);
+    console.log(`Versión en inglés lista: content/blog/en/${slug}.md (${issues.length} diferencias por revisar)`);
+    return { ...frontmatter, issues, corrected };
+  } catch (err) {
+    await rm(file, { force: true });
+    const error = err instanceof Error ? err.message : String(err);
+    console.log(`Versión en inglés: ${error} El artículo sigue solo en español.`);
+    return { error };
+  }
+};
+
+/** Sección del PR sobre la versión en inglés. */
+const englishReport = (english, slug) =>
+  english.error
+    ? [
+        "### Versión en inglés",
+        `⚠️ **No se pudo generar** (${english.error})`,
+        `Si aprueba así, el artículo se publica solo en español. Para agregarla, escriba \`content/blog/en/${slug}.md\` en esta misma rama (ver \`docs/idiomas.md\`).`,
+      ]
+    : [
+        "### Versión en inglés",
+        `**${english.title}**`,
+        "",
+        `> ${english.description}`,
+        "",
+        `- **URL al publicar:** https://datasyslatam.com/en/blog/${english.slug}`,
+        `- **Archivo:** \`content/blog/en/${slug}.md\`, traducido por Gemini del artículo en español ya verificado.`,
+        english.issues.length
+          ? "- ⚠️ **Revise a mano** estas diferencias con el español:"
+          : `- Comprobación local (sin IA): conserva las cifras, normas, enlaces y secciones del español${english.corrected ? " después de una corrección" : ""}.`,
+        ...english.issues.map((issue) => `  - ${issue}`),
+      ];
+
+// ---------------------------------------------------------------------------
 // Principal
 // ---------------------------------------------------------------------------
 
@@ -752,6 +840,20 @@ const main = async () => {
   };
   await writeFile(`${CONTENT_DIR}/${slug}.md`, `---\n${toYaml(frontmatter, { lineWidth: 0 })}---\n\n${body.trim()}\n`);
 
+  // Después de guardar el español y con su texto final: así el inglés hereda las correcciones y un fallo no lo afecta.
+  const english = await writeEnglish(
+    {
+      title: frontmatter.title,
+      description: frontmatter.description,
+      keywords: frontmatter.keywords,
+      body_markdown: body.trim(),
+      faq: frontmatter.faq,
+      image_alt: frontmatter.imageAlt,
+    },
+    slug,
+    runs,
+  );
+
   const repo = process.env.GITHUB_REPOSITORY ?? "Datasyslatam/datasyslatam-landing";
   const imageUrl = `https://github.com/${repo}/blob/blog/${slug}/public${image}?raw=true`;
   const words = countWords(body);
@@ -787,10 +889,13 @@ const main = async () => {
         ? ["- Sin problemas pendientes."]
         : []),
     "",
+    ...englishReport(english, slug),
+    "",
     "### Antes de aprobar",
     "- [ ] El contenido es correcto y coherente con lo que hacemos.",
     "- [ ] Las cifras y normas citadas coinciden con sus fuentes.",
     "- [ ] La imagen es adecuada para la marca.",
+    ...(english.error ? [] : ["- [ ] La versión en inglés dice lo mismo que la de español y se lee con naturalidad."]),
     "",
     "Al hacer **Merge**, Railway publica el artículo en unos minutos. Para descartarlo, cierre el PR.",
     "",

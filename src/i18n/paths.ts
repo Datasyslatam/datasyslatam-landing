@@ -1,4 +1,4 @@
-import { DEFAULT_LANG, LANGS, LANGUAGES, type Lang } from "./config";
+import { DEFAULT_LANG, LANGS, LANGUAGES, type Lang } from "./config.ts";
 
 /** Ruta de cada página comercial por idioma. La clave es el nombre de su archivo en src/landing/paginas/ y src/locales/<idioma>/paginas/. */
 export const LANDING_ROUTES = {
