@@ -1,4 +1,8 @@
-import type { Route } from "@/routes";
+import { DEFAULT_LANG, LANGS, LANGUAGES, type Lang } from "@/i18n/config";
+import { homePath, blogPath, postPath } from "@/i18n/paths";
+import type { SiteTexts } from "@/i18n/texts";
+import type { LoadedPage } from "@/loadPage";
+import { equivalents } from "@/routes";
 import type { BlogPost } from "./types";
 import type { LandingPage } from "@/landing/pages";
 
@@ -6,9 +10,8 @@ export const SITE_URL = "https://datasyslatam.com";
 const SITE_NAME = "DataSys Latam Group";
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
 
-export const BLOG_TITLE = "Blog: ISO, transformación digital e IA para empresas";
-export const BLOG_DESCRIPTION =
-  "Guías prácticas sobre sistemas de gestión ISO, digitalización de procesos, software a la medida, inteligencia artificial y analítica de datos para empresas en Colombia.";
+/** Textos que solo van en el <head> y en los archivos para buscadores: no llegan al JavaScript del navegador. */
+export type SeoTexts = typeof import("../locales/es/seo.json");
 
 const esc = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -16,6 +19,11 @@ const esc = (value: string) =>
 const absolute = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path}`);
 
 interface PageMeta {
+  lang: Lang;
+  /** Título del feed RSS del blog en el idioma de la página. */
+  rssTitle: string;
+  /** La misma página en cada idioma en que existe (hreflang). */
+  equivalents: Partial<Record<Lang, string>>;
   title: string;
   description: string;
   path: string;
@@ -28,14 +36,31 @@ interface PageMeta {
   publishedTime?: string;
 }
 
+/**
+ * Versiones de la página por idioma: cada una declara todas, incluida ella misma, y x-default es la del idioma
+ * predeterminado. public/idioma.js las usa para llevar al visitante a su idioma preferido; por eso va después.
+ */
+const languageTags = (paths: PageMeta["equivalents"], lang: Lang) => {
+  const available = LANGS.filter((l) => paths[l]);
+  if (available.length < 2) return [];
+  return [
+    ...available.map((l) => `<link rel="alternate" hreflang="${l}" href="${esc(absolute(paths[l]!))}" />`),
+    paths[DEFAULT_LANG] ? `<link rel="alternate" hreflang="x-default" href="${esc(absolute(paths[DEFAULT_LANG]))}" />` : "",
+    ...available.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LANGUAGES[l].ogLocale}" />`),
+    lang === DEFAULT_LANG ? `<script src="/idioma.js"></script>` : "",
+  ];
+};
+
 const renderTags = (m: PageMeta) =>
   [
     `<title>${esc(m.title)}</title>`,
     `<meta name="description" content="${esc(m.description)}" />`,
     m.keywords?.length ? `<meta name="keywords" content="${esc(m.keywords.join(", "))}" />` : "",
     `<link rel="canonical" href="${esc(absolute(m.path))}" />`,
+    ...languageTags(m.equivalents, m.lang),
+    `<link rel="alternate" type="application/rss+xml" title="${esc(m.rssTitle)}" href="${blogPath(m.lang)}/rss.xml" />`,
     `<meta property="og:type" content="${m.type}" />`,
-    `<meta property="og:locale" content="es_CO" />`,
+    `<meta property="og:locale" content="${LANGUAGES[m.lang].ogLocale}" />`,
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
     `<meta property="og:url" content="${esc(absolute(m.path))}" />`,
     `<meta property="og:title" content="${esc(m.title)}" />`,
@@ -54,38 +79,57 @@ const renderTags = (m: PageMeta) =>
     .filter(Boolean)
     .join("\n    ");
 
-/**
- * Etiquetas de <head> propias de cada página del blog. Devuelve null en el inicio,
- * que conserva las de index.html.
- */
-export const buildHead = (route: Route, post: BlogPost | null, landing: LandingPage | null): string | null => {
-  if (landing) {
+/** Imagen del inicio al compartir. La principal tiene textos en español: los demás idiomas usan la de la marca. */
+const HOME_IMAGE: Partial<Record<Lang, string>> = { es: "/og-consultoria-iso-9001.jpg" };
+
+/** Etiquetas de <head> propias de cada página (título, descripción, canonical, hreflang, Open Graph); null en el 404. */
+export const buildHead = ({ route, t, post, landing }: LoadedPage, seo: SeoTexts): string | null => {
+  const base = { lang: route.lang, rssTitle: t.seo.rssTitle, equivalents: equivalents(route, post?.translations) };
+  if (route.type === "home") {
     return renderTags({
+      ...base,
+      title: seo.home.title,
+      description: seo.home.description,
+      path: homePath(route.lang),
+      image: HOME_IMAGE[route.lang] ?? DEFAULT_IMAGE,
+      imageAlt: seo.home.imageAlt,
+      imageSize: { width: 1200, height: 630 },
+      keywords: seo.home.keywords,
+      type: "website",
+    });
+  }
+  if (landing) {
+    // Las imágenes para redes con textos son del español; las demás versiones comparten la foto del héroe.
+    const share = route.lang === DEFAULT_LANG ? landing.shareImage : undefined;
+    return renderTags({
+      ...base,
       title: landing.metaTitle,
       description: landing.metaDescription,
       path: landing.path,
-      image: landing.shareImage?.src ?? landing.heroImage,
-      imageAlt: landing.shareImage?.alt ?? landing.heroImageAlt,
-      imageSize: landing.shareImage,
+      image: share?.src ?? landing.heroImage,
+      imageAlt: share?.alt ?? landing.heroImageAlt,
+      imageSize: share,
       keywords: landing.metaKeywords,
       type: "website",
     });
   }
   if (route.type === "blog-index") {
     return renderTags({
-      title: `${BLOG_TITLE} | ${SITE_NAME}`,
-      description: BLOG_DESCRIPTION,
-      path: "/blog",
+      ...base,
+      title: `${t.seo.blogTitle} | ${SITE_NAME}`,
+      description: t.blog.description,
+      path: blogPath(route.lang),
       image: DEFAULT_IMAGE,
-      imageAlt: `Blog de ${SITE_NAME}`,
+      imageAlt: t.seo.blogImageAlt,
       type: "website",
     });
   }
-  if (route.type === "blog-post" && post) {
+  if (post) {
     return renderTags({
+      ...base,
       title: `${post.title} | ${SITE_NAME}`,
       description: post.description,
-      path: `/blog/${post.slug}`,
+      path: postPath(route.lang, post.slug),
       image: post.image,
       imageAlt: post.imageAlt,
       type: "article",
@@ -95,9 +139,11 @@ export const buildHead = (route: Route, post: BlogPost | null, landing: LandingP
   return null;
 };
 
+const homeCrumb = (t: SiteTexts, lang: Lang) => ({ "@type": "ListItem", position: 1, name: t.common.home, item: absolute(homePath(lang)) });
+
 /** Datos estructurados del artículo: BlogPosting + migas de pan (+ FAQPage si tiene preguntas). */
-export const articleJsonLd = (post: BlogPost) => {
-  const url = `${SITE_URL}/blog/${post.slug}`;
+export const articleJsonLd = (post: BlogPost, t: SiteTexts, lang: Lang) => {
+  const url = absolute(postPath(lang, post.slug));
   const graph: Record<string, unknown>[] = [
     {
       "@type": "BlogPosting",
@@ -107,7 +153,7 @@ export const articleJsonLd = (post: BlogPost) => {
       image: absolute(post.image),
       datePublished: post.date,
       dateModified: post.updated ?? post.date,
-      inLanguage: "es-CO",
+      inLanguage: LANGUAGES[lang].locale,
       keywords: post.keywords.join(", "),
       mainEntityOfPage: url,
       author: { "@type": "Person", name: post.author },
@@ -117,8 +163,8 @@ export const articleJsonLd = (post: BlogPost) => {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+        homeCrumb(t, lang),
+        { "@type": "ListItem", position: 2, name: t.nav.blog, item: absolute(blogPath(lang)) },
         { "@type": "ListItem", position: 3, name: post.title, item: url },
       ],
     },
@@ -133,7 +179,7 @@ export const articleJsonLd = (post: BlogPost) => {
 };
 
 /** Datos estructurados de una página comercial: el servicio o el software, las migas de pan y sus preguntas frecuentes. */
-export const landingJsonLd = (page: LandingPage) => {
+export const landingJsonLd = (page: LandingPage, t: SiteTexts, lang: Lang) => {
   const url = `${SITE_URL}${page.path}`;
   const main =
     page.schema.type === "Service"
@@ -148,7 +194,7 @@ export const landingJsonLd = (page: LandingPage) => {
           areaServed: [
             { "@type": "City", name: "Barranquilla" },
             { "@type": "Country", name: "Colombia" },
-            { "@type": "Place", name: "Latinoamérica" },
+            { "@type": "Place", name: t.seo.region },
           ],
           ...(page.schema.offers && {
             hasOfferCatalog: {
@@ -178,7 +224,7 @@ export const landingJsonLd = (page: LandingPage) => {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
+          homeCrumb(t, lang),
           { "@type": "ListItem", position: 2, name: page.breadcrumb, item: url },
         ],
       },

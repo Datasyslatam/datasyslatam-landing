@@ -1,38 +1,42 @@
 // Cliente del asistente: habla con /api/chat (server/chat.mjs), que es quien llama a Gemini.
+import type { Lang } from "@/i18n/config";
 
 export type AssistantAction = "whatsapp" | "mensaje" | "agendar" | "autodiagnostico";
+
+/** Mensajes que escribe el navegador, no el modelo. Se guardan por su clave en asistente.json para mostrarlos en el idioma de la página. */
+export type LocalMessage = "greeting" | "errorRate" | "errorUnavailable";
 
 export interface ChatMessage {
   role: "user" | "assistant";
   text: string;
   actions?: AssistantAction[];
   suggestions?: string[];
-  /** Mensajes generados en el navegador (saludo, avisos de error): no se envían al modelo. */
-  local?: boolean;
+  /** Mensaje del navegador (saludo, avisos de error): su texto sale de asistente.json y no se envía al modelo. */
+  local?: LocalMessage;
 }
 
 export type AskResult =
   | { ok: true; message: ChatMessage }
-  | { ok: false; reason: "rate" | "unavailable" };
+  | { ok: false; reason: "errorRate" | "errorUnavailable" };
 
-export const askAssistant = async (history: ChatMessage[]): Promise<AskResult> => {
+export const askAssistant = async (history: ChatMessage[], lang: Lang): Promise<AskResult> => {
   const messages = history.filter((m) => !m.local).map(({ role, text }) => ({ role, text }));
   try {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages }),
+      body: JSON.stringify({ messages, lang }),
       signal: AbortSignal.timeout(60_000),
     });
-    if (res.status === 429) return { ok: false, reason: "rate" };
-    if (!res.ok) return { ok: false, reason: "unavailable" };
+    if (res.status === 429) return { ok: false, reason: "errorRate" };
+    if (!res.ok) return { ok: false, reason: "errorUnavailable" };
     const data = await res.json();
     return {
       ok: true,
       message: { role: "assistant", text: data.answer, actions: data.actions ?? [], suggestions: data.suggestions ?? [] },
     };
   } catch {
-    return { ok: false, reason: "unavailable" };
+    return { ok: false, reason: "errorUnavailable" };
   }
 };
 

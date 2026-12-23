@@ -2,6 +2,8 @@
 
 Sitio corporativo de DataSys Latam Group: React 18, TypeScript, Vite y Tailwind CSS. Las páginas se prerenderizan en el build (HTML completo, legible sin JavaScript para Google y asistentes de IA) y se sirven con un pequeño servidor Node (`server/`) en Railway.
 
+El sitio está en español (raíz) e inglés (`/en`). Cómo cambiar textos, traducir artículos o agregar un idioma: [docs/idiomas.md](docs/idiomas.md).
+
 ## Desarrollo local
 
 ```bash
@@ -18,7 +20,7 @@ npm run build
 npm run start                # http://localhost:3000
 ```
 
-`npm run build` hace tres pasos: build del cliente, build SSR de `src/entry-server.tsx` y `scripts/prerender.mjs`, que genera el HTML de `/`, `/blog`, cada artículo, `404.html`, `sitemap.xml`, `blog/rss.xml`, `llms.txt` y `llms-full.txt` (índice y contenido completo para asistentes de IA) y la base de conocimiento del asistente (`dist-server/knowledge.md`). Cada página de servicio debe figurar en el `hasOfferCatalog` de `index.html`: el build falla si falta alguna.
+`npm run build` comprueba primero que los textos estén completos en todos los idiomas (`scripts/check-i18n.mjs`) y luego hace tres pasos: build del cliente, build SSR de `src/entry-server.tsx` y `scripts/prerender.mjs`, que genera, en cada idioma, el HTML del inicio, las páginas de servicios, el blog y cada artículo, además de `404.html`, `sitemap.xml`, `blog/rss.xml`, `llms.txt` y `llms-full.txt` (índice y contenido completo para asistentes de IA) y la base de conocimiento del asistente (`dist-server/knowledge.md` y `knowledge.en.md`). Cada página de servicio debe figurar en el `hasOfferCatalog` de `index.html`: el build falla si falta alguna.
 
 ## Variables de entorno
 

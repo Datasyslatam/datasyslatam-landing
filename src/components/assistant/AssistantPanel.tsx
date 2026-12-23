@@ -16,36 +16,25 @@ import {
 } from "lucide-react";
 import logoImg from "@/assets/logo-datasyslatam.webp";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { submitWeb3Forms, SUBMIT_ERROR_MESSAGES } from "@/lib/web3forms";
+import { useI18n } from "@/i18n/context";
+import { blogPath } from "@/i18n/paths";
+import { fill, type AssistantTexts } from "@/i18n/texts";
+import { submitWeb3Forms } from "@/lib/web3forms";
 import { AUTODIAGNOSTICO_HASH } from "@/components/autodiagnostico/hash";
-import { askAssistant, transcriptText, type AssistantAction, type ChatMessage } from "./api";
+import { askAssistant, transcriptText, type AssistantAction, type ChatMessage, type LocalMessage } from "./api";
 import RichText from "./RichText";
 import NovaAvatar from "./NovaAvatar";
 
 const STORAGE_KEY = "datasys-assistant";
 const MAX_CHARS = 800;
 
-const GREETING: ChatMessage = {
+/** Mensajes del navegador: el texto (y las sugerencias del saludo) se toman de asistente.json al mostrarlos. */
+const localMessage = (local: LocalMessage): ChatMessage => ({
   role: "assistant",
-  local: true,
-  text: "¡Hola! Soy Nova ✨, asistente virtual de DataSys Latam. Pregúnteme por nuestros servicios, la consultoría ISO o cómo empezar.",
-  suggestions: ["¿Qué servicios ofrecen?", "Un cliente me exige ISO 9001", "Quiero automatizar procesos", "¿Cuánto cuesta?"],
-};
-
-const ERRORS: Record<"rate" | "unavailable", ChatMessage> = {
-  rate: {
-    role: "assistant",
-    local: true,
-    text: "Ha enviado varias preguntas seguidas. Espere unos minutos o, si prefiere, continúe con un asesor.",
-    actions: ["whatsapp", "mensaje"],
-  },
-  unavailable: {
-    role: "assistant",
-    local: true,
-    text: "No pude responder en este momento. Un asesor puede ayudarle de inmediato por WhatsApp o puede dejarnos un mensaje.",
-    actions: ["whatsapp", "mensaje"],
-  },
-};
+  local,
+  text: "",
+  actions: local === "greeting" ? undefined : ["whatsapp", "mensaje"],
+});
 
 type View = "home" | "chat" | "form";
 type FormMode = "mensaje" | "agendar";
@@ -64,20 +53,23 @@ const loadStored = (): Stored | null => {
   }
 };
 
-const ACTION_LABELS: Record<AssistantAction, { label: string; Icon: typeof Mail }> = {
-  whatsapp: { label: "Hablar por WhatsApp", Icon: MessageCircle },
-  agendar: { label: "Agendar una reunión", Icon: CalendarDays },
-  mensaje: { label: "Dejar un mensaje", Icon: Mail },
-  autodiagnostico: { label: "Hacer el autodiagnóstico", Icon: ClipboardCheck },
+const ACTION_ICONS: Record<AssistantAction, typeof Mail> = {
+  whatsapp: MessageCircle,
+  agendar: CalendarDays,
+  mensaje: Mail,
+  autodiagnostico: ClipboardCheck,
 };
 
 interface Props {
+  texts: AssistantTexts;
   onClose: () => void;
 }
 
-const AssistantPanel = ({ onClose }: Props) => {
+const AssistantPanel = ({ texts, onClose }: Props) => {
+  const { lang, t } = useI18n();
+  const { cards } = texts;
   const stored = useRef(loadStored()).current;
-  const [messages, setMessages] = useState<ChatMessage[]>(stored?.messages?.length ? stored.messages : [GREETING]);
+  const [messages, setMessages] = useState<ChatMessage[]>(stored?.messages?.length ? stored.messages : [localMessage("greeting")]);
   const [view, setView] = useState<View>(stored?.view === "chat" ? "chat" : "home");
   const [formMode, setFormMode] = useState<FormMode>("mensaje");
   const [draft, setDraft] = useState("");
@@ -113,11 +105,9 @@ const AssistantPanel = ({ onClose }: Props) => {
   }, [view]);
 
   const lastUserText = [...messages].reverse().find((m) => m.role === "user")?.text ?? "";
-  const whatsappLink = whatsappUrl(
-    lastUserText
-      ? `Hola, vengo del asistente del sitio web. Mi consulta: ${lastUserText}`
-      : "Hola, quisiera más información sobre sus servicios",
-  );
+  const whatsappLink = whatsappUrl(lastUserText ? fill(texts.whatsappQuestion, { question: lastUserText }) : texts.whatsappDefault);
+  const textOf = (m: ChatMessage) => (m.local && texts[m.local]) || m.text;
+  const suggestionsOf = (m?: ChatMessage) => (m?.local === "greeting" ? texts.greetingSuggestions : m?.suggestions) ?? [];
 
   const send = async (text: string) => {
     const clean = text.trim().slice(0, MAX_CHARS);
@@ -127,8 +117,8 @@ const AssistantPanel = ({ onClose }: Props) => {
     setDraft("");
     setView("chat");
     setPending(true);
-    const result = await askAssistant(next);
-    setMessages((prev) => [...prev, result.ok ? result.message : ERRORS[result.reason]]);
+    const result = await askAssistant(next, lang);
+    setMessages((prev) => [...prev, result.ok ? result.message : localMessage(result.reason)]);
     setPending(false);
   };
 
@@ -176,15 +166,15 @@ const AssistantPanel = ({ onClose }: Props) => {
           <Sparkles aria-hidden="true" className="pointer-events-none absolute bottom-14 right-8 h-3 w-3 text-white/50" />
           <div className="relative flex items-start justify-between">
             <img src={logoImg} alt="DataSys Latam Group" width={120} height={37} className="h-9 w-auto object-contain" />
-            <button type="button" onClick={onClose} aria-label="Cerrar el chat con Nova" className="rounded-full p-1.5 text-white/80 hover:bg-white/10 hover:text-white">
+            <button type="button" onClick={onClose} aria-label={t.assistant.close} className="rounded-full p-1.5 text-white/80 hover:bg-white/10 hover:text-white">
               <X className="h-5 w-5" />
             </button>
           </div>
           <div className="relative mt-6 flex items-center gap-4">
             <NovaAvatar size={68} animated className="drop-shadow-[0_0_18px_rgba(217,70,239,0.55)]" />
             <h2 id="assistant-title" className="font-heading text-[1.55rem] font-bold leading-tight">
-              ¡Hola! Soy Nova
-              <span className="mt-1 block text-base font-medium text-white/80">Vamos a resolver sus dudas juntos 🚀</span>
+              {texts.homeTitle}
+              <span className="mt-1 block text-base font-medium text-white/80">{texts.homeSubtitle}</span>
             </h2>
           </div>
         </header>
@@ -193,7 +183,7 @@ const AssistantPanel = ({ onClose }: Props) => {
           <button
             type="button"
             onClick={() => setView(view === "form" ? "chat" : "home")}
-            aria-label="Volver"
+            aria-label={texts.back}
             className="rounded-full p-1.5 text-white/85 hover:bg-white/10 hover:text-white"
           >
             <ArrowLeft className="h-5 w-5" />
@@ -201,14 +191,14 @@ const AssistantPanel = ({ onClose }: Props) => {
           <NovaAvatar size={38} />
           <div className="min-w-0 flex-1">
             <h2 id="assistant-title" className="truncate text-sm font-semibold">
-              {view === "form" ? (formMode === "agendar" ? "Agendar una reunión" : "Envíenos un mensaje") : "Nova"}
+              {view === "form" ? (formMode === "agendar" ? texts.scheduleTitle : texts.messageTitle) : "Nova"}
             </h2>
             <p className="flex items-center gap-1.5 text-xs text-white/75">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              {view === "form" ? "Le responde una persona del equipo" : "En línea · responde al instante"}
+              {view === "form" ? texts.answeredByPerson : texts.online}
             </p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Cerrar el chat con Nova" className="rounded-full p-1.5 text-white/85 hover:bg-white/10 hover:text-white">
+          <button type="button" onClick={onClose} aria-label={t.assistant.close} className="rounded-full p-1.5 text-white/85 hover:bg-white/10 hover:text-white">
             <X className="h-5 w-5" />
           </button>
         </header>
@@ -218,23 +208,22 @@ const AssistantPanel = ({ onClose }: Props) => {
       {view === "home" && (
         <div className="relative z-10 -mt-10 flex-1 space-y-3 overflow-y-auto px-5 pb-5">
           <HomeCard
-            title="Pregúntele a Nova"
-            text="Respuestas al instante sobre servicios, normas ISO y tecnología"
+            {...cards.ask}
             Icon={Send}
             onClick={() => setView("chat")}
             highlight
           />
-          <HomeCard title="Hacer el autodiagnóstico gratis" text="Conozca en 10 minutos su nivel en ISO 9001" Icon={ClipboardCheck} onClick={openAutodiagnostico} />
-          <HomeCard title="Hablar por WhatsApp" text="Un asesor le atiende directamente" Icon={MessageCircle} href={whatsappLink} />
-          <HomeCard title="Agendar una reunión" text="Cuéntenos su necesidad y cuándo le sirve" Icon={CalendarDays} onClick={() => openForm("agendar")} />
-          <HomeCard title="Leer el blog" text="Guías prácticas sobre ISO, procesos y tecnología" Icon={BookOpen} href="/blog" internal onNavigate={onClose} />
+          <HomeCard {...cards.selfAssessment} Icon={ClipboardCheck} onClick={openAutodiagnostico} />
+          <HomeCard {...cards.whatsapp} Icon={MessageCircle} href={whatsappLink} />
+          <HomeCard {...cards.schedule} Icon={CalendarDays} onClick={() => openForm("agendar")} />
+          <HomeCard {...cards.blog} Icon={BookOpen} href={blogPath(lang)} internal onNavigate={onClose} />
           <div className="nova-glass flex items-center gap-3 rounded-2xl border border-[#7c3aed]/10 p-4">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50">
               <CheckCircle2 className="h-5 w-5 text-emerald-600" />
             </span>
             <div>
-              <p className="text-sm font-semibold">Nova está disponible</p>
-              <p className="text-xs text-steel-500">Si lo necesita, un asesor continúa por WhatsApp o correo.</p>
+              <p className="text-sm font-semibold">{texts.available}</p>
+              <p className="text-xs text-steel-500">{texts.availableText}</p>
             </div>
           </div>
         </div>
@@ -253,12 +242,13 @@ const AssistantPanel = ({ onClose }: Props) => {
                   <NovaAvatar size={28} className="mt-1" />
                   <div className="flex min-w-0 flex-col gap-2">
                     <div className="nova-glass space-y-2 rounded-2xl rounded-tl-md border border-[#7c3aed]/10 px-4 py-3 text-sm leading-relaxed shadow-sm">
-                      <RichText text={m.text} onNavigate={onClose} />
+                      <RichText text={textOf(m)} labels={texts.links} onNavigate={onClose} />
                     </div>
                     {!!m.actions?.length && (
                       <div className="flex flex-wrap gap-2">
                         {m.actions.map((action) => {
-                          const { label, Icon } = ACTION_LABELS[action];
+                          const label = texts.actions[action];
+                          const Icon = ACTION_ICONS[action];
                           const cls =
                             "nova-gradient inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:brightness-110";
                           return action === "whatsapp" ? (
@@ -280,19 +270,19 @@ const AssistantPanel = ({ onClose }: Props) => {
             {pending && (
               <div className="flex max-w-[95%] gap-2">
                 <NovaAvatar size={28} animated className="mt-1" />
-                <div className="nova-glass flex w-fit items-center gap-3 rounded-2xl rounded-tl-md border border-[#7c3aed]/10 px-4 py-3" aria-label="Nova está escribiendo">
+                <div className="nova-glass flex w-fit items-center gap-3 rounded-2xl rounded-tl-md border border-[#7c3aed]/10 px-4 py-3" aria-label={texts.typing}>
                   <span className="flex shrink-0 gap-1">
                     {[0, 1, 2].map((d) => (
                       <span key={d} className="h-2 w-2 animate-bounce rounded-full bg-[#a855f7]" style={{ animationDelay: `${d * 150}ms` }} />
                     ))}
                   </span>
-                  {slow && <span className="text-xs text-steel-500">Estoy preparando la respuesta, un momento…</span>}
+                  {slow && <span className="text-xs text-steel-500">{texts.slow}</span>}
                 </div>
               </div>
             )}
-            {!pending && lastMessage?.role === "assistant" && !!lastMessage.suggestions?.length && (
+            {!pending && lastMessage?.role === "assistant" && suggestionsOf(lastMessage).length > 0 && (
               <div className="flex flex-wrap gap-2 pt-1">
-                {lastMessage.suggestions.map((s) => (
+                {suggestionsOf(lastMessage).map((s) => (
                   <button
                     key={s}
                     type="button"
@@ -314,7 +304,7 @@ const AssistantPanel = ({ onClose }: Props) => {
           >
             <div className="flex items-end gap-2 rounded-2xl border border-[#7c3aed]/20 bg-white px-3 py-2 focus-within:border-[#7c3aed] focus-within:ring-2 focus-within:ring-[#7c3aed]/15">
               <label htmlFor="assistant-input" className="sr-only">
-                Escriba su pregunta
+                {texts.inputLabel}
               </label>
               <textarea
                 id="assistant-input"
@@ -324,34 +314,34 @@ const AssistantPanel = ({ onClose }: Props) => {
                 maxLength={MAX_CHARS}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={onInputKey}
-                placeholder="Escriba su pregunta…"
+                placeholder={texts.inputPlaceholder}
                 className="max-h-28 min-h-[24px] flex-1 resize-none bg-transparent text-sm outline-none placeholder:text-steel-400"
               />
               <button
                 type="submit"
                 disabled={!draft.trim() || pending}
-                aria-label="Enviar"
+                aria-label={texts.send}
                 className="nova-gradient flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white transition hover:brightness-110 disabled:opacity-40"
               >
                 <Send className="h-4 w-4" />
               </button>
             </div>
             <p className="mt-1.5 px-1 text-[11px] leading-snug text-steel-500">
-              Respuestas generadas con IA a partir de este sitio; pueden contener errores. No comparta datos sensibles.
+              {texts.disclaimer}
             </p>
           </form>
         </>
       )}
 
-      {view === "form" && <ContactForm mode={formMode} messages={messages} whatsappLink={whatsappLink} />}
+      {view === "form" && <ContactForm texts={texts} mode={formMode} messages={messages} whatsappLink={whatsappLink} />}
 
       {/* Pestañas */}
       {view !== "form" && (
-        <nav className="nova-glass flex shrink-0 border-t border-[#7c3aed]/10" aria-label="Secciones del asistente">
+        <nav className="nova-glass flex shrink-0 border-t border-[#7c3aed]/10" aria-label={texts.tabsLabel}>
           {(
             [
-              ["home", "Inicio", Home],
-              ["chat", "Mensajes", MessagesSquare],
+              ["home", texts.tabHome, Home],
+              ["chat", texts.tabChat, MessagesSquare],
             ] as const
           ).map(([key, label, Icon]) => (
             <button
@@ -420,16 +410,23 @@ const HomeCard = ({ title, text, Icon, onClick, href, internal, onNavigate, high
 
 // ---------------------------------------------------------------------------
 
-const ContactForm = ({ mode, messages, whatsappLink }: { mode: FormMode; messages: ChatMessage[]; whatsappLink: string }) => {
+interface ContactFormProps {
+  texts: AssistantTexts;
+  mode: FormMode;
+  messages: ChatMessage[];
+  whatsappLink: string;
+}
+
+const ContactForm = ({ texts, mode, messages, whatsappLink }: ContactFormProps) => {
+  const { lang, t } = useI18n();
+  const { form } = texts;
+  const schedule = mode === "agendar";
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
   const [email, setEmail] = useState("");
   const conversation = transcriptText(messages);
   const lastQuestion = [...messages].reverse().find((m) => m.role === "user")?.text ?? "";
-  const defaultMessage =
-    mode === "agendar"
-      ? `Quisiera agendar una reunión.\nTema: ${lastQuestion}\nDías y horarios que me sirven: `
-      : lastQuestion;
+  const defaultMessage = schedule ? fill(form.scheduleDraft, { topic: lastQuestion }) : lastQuestion;
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -438,7 +435,7 @@ const ContactForm = ({ mode, messages, whatsappLink }: { mode: FormMode; message
     setStatus("sending");
     setError("");
     const result = await submitWeb3Forms({
-      subject: mode === "agendar" ? "Asistente web: solicitud de reunión" : "Asistente web: nuevo mensaje",
+      subject: schedule ? "Asistente web: solicitud de reunión" : "Asistente web: nuevo mensaje",
       from_name: "Nova, asistente de datasyslatam.com",
       name: String(data.get("name") ?? ""),
       email: String(data.get("email") ?? ""),
@@ -446,11 +443,11 @@ const ContactForm = ({ mode, messages, whatsappLink }: { mode: FormMode; message
       company: String(data.get("company") ?? ""),
       message: String(data.get("message") ?? ""),
       conversacion: conversation || "(sin conversación con el asistente)",
-    });
+    }, lang);
     if (result.ok) setStatus("sent");
     else {
       setStatus("idle");
-      setError(SUBMIT_ERROR_MESSAGES[result.reason]);
+      setError(t.errors.submit[result.reason]);
     }
   };
 
@@ -458,10 +455,10 @@ const ContactForm = ({ mode, messages, whatsappLink }: { mode: FormMode; message
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 text-center">
         <CheckCircle2 className="h-12 w-12 text-emerald-500" />
-        <p className="font-heading text-lg font-bold">¡Gracias! Recibimos su {mode === "agendar" ? "solicitud" : "mensaje"}.</p>
-        <p className="text-sm text-steel-500">Le responderemos a {email} lo antes posible.</p>
+        <p className="font-heading text-lg font-bold">{schedule ? form.sentSchedule : form.sentMessage}</p>
+        <p className="text-sm text-steel-500">{fill(form.sentText, { email })}</p>
         <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#6d28d9] underline underline-offset-2">
-          ¿Es urgente? Escríbanos por WhatsApp
+          {form.urgent}
         </a>
       </div>
     );
@@ -471,34 +468,32 @@ const ContactForm = ({ mode, messages, whatsappLink }: { mode: FormMode; message
   return (
     <form onSubmit={submit} className="flex-1 space-y-3 overflow-y-auto px-5 py-5">
       <p className="text-sm text-steel-500">
-        {mode === "agendar"
-          ? "Indíquenos el tema y los días u horarios que le sirven; le confirmaremos la reunión por correo."
-          : "Déjenos sus datos y su consulta; una persona del equipo le responderá por correo."}
+        {schedule ? form.introSchedule : form.introMessage}
       </p>
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
       <label className="block text-xs font-semibold">
-        Nombre *
+        {form.name}
         <input name="name" required autoComplete="name" className={`${field} mt-1`} />
       </label>
       <label className="block text-xs font-semibold">
-        Correo electrónico *
+        {form.email}
         <input name="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={`${field} mt-1`} />
       </label>
       <div className="grid grid-cols-2 gap-3">
         <label className="block text-xs font-semibold">
-          Teléfono
+          {form.phone}
           <input name="phone" type="tel" autoComplete="tel" className={`${field} mt-1`} />
         </label>
         <label className="block text-xs font-semibold">
-          Empresa
+          {form.company}
           <input name="company" autoComplete="organization" className={`${field} mt-1`} />
         </label>
       </div>
       <label className="block text-xs font-semibold">
-        {mode === "agendar" ? "Tema y disponibilidad *" : "Mensaje *"}
+        {schedule ? form.scheduleMessage : form.message}
         <textarea name="message" required rows={4} maxLength={2000} defaultValue={defaultMessage} className={`${field} mt-1 resize-none`} />
       </label>
-      {conversation && <p className="text-[11px] text-steel-500">Adjuntaremos su conversación con el asistente para entender mejor su necesidad.</p>}
+      {conversation && <p className="text-[11px] text-steel-500">{form.attachNote}</p>}
       {error && (
         <p role="alert" className="text-sm text-red-600">
           {error}
@@ -509,8 +504,8 @@ const ContactForm = ({ mode, messages, whatsappLink }: { mode: FormMode; message
         disabled={status === "sending"}
         className="nova-gradient flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-white shadow-md transition hover:brightness-110 disabled:opacity-60"
       >
-        {mode === "agendar" ? <CalendarDays className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
-        {status === "sending" ? "Enviando…" : mode === "agendar" ? "Solicitar la reunión" : "Enviar mensaje"}
+        {schedule ? <CalendarDays className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
+        {status === "sending" ? form.sending : schedule ? form.submitSchedule : form.submitMessage}
       </button>
     </form>
   );

@@ -1,12 +1,17 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { AUTODIAGNOSTICO_HASH } from "./hash";
 import ChunkErrorBoundary from "../ChunkErrorBoundary";
+import type { Lang } from "@/i18n/config";
+import { useI18n } from "@/i18n/context";
+import { loadDiagnosisTexts } from "@/i18n/texts";
 import { withChunkReload } from "@/lib/chunkReload";
 
-// El cuestionario (y su lógica) se descarga la primera vez que alguien lo abre: no pesa en la carga inicial.
+// El cuestionario (su lógica y sus textos) se descarga la primera vez que alguien lo abre: no pesa en la carga inicial.
 // Si la descarga falla (p. ej. tras un despliegue), se recarga la página una vez; la precarga al pasar el mouse no recarga.
-const loadDialog = () => import("./AutodiagnosticoDialog");
-const AutodiagnosticoDialog = lazy(withChunkReload(loadDialog));
+const loadDialog = async (lang: Lang) => {
+  const [{ default: Dialog }, texts] = await Promise.all([import("./AutodiagnosticoDialog"), loadDiagnosisTexts(lang)]);
+  return { default: () => <Dialog texts={texts} /> };
+};
 
 const isAutodiagnosticoLink = (target: EventTarget | null) =>
   target instanceof Element && !!target.closest(`a[href$="${AUTODIAGNOSTICO_HASH}"]`);
@@ -17,6 +22,8 @@ const isAutodiagnosticoLink = (target: EventTarget | null) =>
  * autodiagnóstico se adelanta la descarga, para que abra sin espera.
  */
 const AutodiagnosticoLazy = () => {
+  const { lang } = useI18n();
+  const [AutodiagnosticoDialog] = useState(() => lazy(withChunkReload(() => loadDialog(lang))));
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -25,7 +32,7 @@ const AutodiagnosticoLazy = () => {
       if (window.location.hash === AUTODIAGNOSTICO_HASH) setMounted(true);
     };
     const prefetch = (e: Event) => {
-      if (isAutodiagnosticoLink(e.target)) loadDialog().catch(() => {});
+      if (isAutodiagnosticoLink(e.target)) loadDialog(lang).catch(() => {});
     };
     sync();
     window.addEventListener("hashchange", sync);
@@ -36,10 +43,10 @@ const AutodiagnosticoLazy = () => {
       document.removeEventListener("pointerover", prefetch);
       document.removeEventListener("focusin", prefetch);
     };
-  }, [mounted]);
+  }, [mounted, lang]);
 
   return mounted ? (
-    <ChunkErrorBoundary feature="el autodiagnóstico">
+    <ChunkErrorBoundary feature="selfAssessment">
       <Suspense fallback={null}>
         <AutodiagnosticoDialog />
       </Suspense>

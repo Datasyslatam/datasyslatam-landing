@@ -1,0 +1,344 @@
+{
+  "ui": {
+    "label": "Autodiagnóstico ISO 9001",
+    "close": "Cerrar autodiagnóstico",
+    "printTitle": "Diagnóstico ISO 9001 | DataSys Latam",
+    "title": "¿En qué nivel está su Sistema de Gestión de la Calidad?",
+    "intro": "Evalúe los {n} requisitos clave de la norma ISO 9001:2015, del capítulo 4 al 10. En unos 10 minutos obtendrá su nivel de madurez, el cumplimiento por capítulo y un plan de acción priorizado que puede descargar en PDF.",
+    "chooseOption": "Para cada requisito elija una opción:",
+    "levelsTitle": "Niveles de madurez",
+    "start": "Comenzar autodiagnóstico",
+    "freeNote": "Gratis. Herramienta orientativa: no reemplaza una auditoría.",
+    "before": "Antes de empezar",
+    "dataTitle": "Sus datos para el informe",
+    "dataIntro": "Aparecen en su informe y nos permiten revisar el resultado con usted.",
+    "fields": {
+      "name": "Nombre",
+      "role": "Cargo",
+      "company": "Empresa",
+      "email": "Correo electrónico",
+      "sector": "Sector",
+      "size": "Tamaño de la empresa",
+      "phone": "Teléfono o WhatsApp",
+      "select": "Seleccione…"
+    },
+    "errors": {
+      "name": "El nombre es obligatorio.",
+      "company": "La empresa es obligatoria.",
+      "email": "Ingrese un correo válido.",
+      "sector": "Seleccione el sector.",
+      "size": "Seleccione el tamaño.",
+      "consent": "Necesitamos su autorización para continuar."
+    },
+    "sectors": [
+      "Servicios",
+      "Comercio",
+      "Industria y manufactura",
+      "Construcción",
+      "Salud",
+      "Educación",
+      "Transporte y logística",
+      "Tecnología",
+      "Agroindustria",
+      "Sector público",
+      "Otro"
+    ],
+    "sizes": [
+      "Micro (1 a 10 personas)",
+      "Pequeña (11 a 50)",
+      "Mediana (51 a 200)",
+      "Grande (más de 200)"
+    ],
+    "consent": "Autorizo a DataSys Latam Group a tratar mis datos personales para analizar este diagnóstico y contactarme sobre él, conforme a la Ley 1581 de 2012.",
+    "courtesyNote": "",
+    "continue": "Continuar",
+    "previous": "Anterior",
+    "progress": "Capítulo {chapter} · Paso {step} de {total}",
+    "answered": "{n} de {total} respondidos",
+    "legend": "Completo: se cumple con evidencia · Parcial: en parte · Ninguno: no se cumple · No aplica: no cuenta.",
+    "clause": "Numeral {clause}",
+    "seeResult": "Ver mi resultado",
+    "nextChapter": "Siguiente capítulo",
+    "answerAll": "Responda los {n} requisitos para continuar.",
+    "report": {
+      "eyebrow": "Informe de autodiagnóstico ISO 9001:2015",
+      "notCalculable": "No es posible calcular el cumplimiento",
+      "notCalculableText": "Marcó todos los requisitos como «No aplica». En un sistema de gestión de la calidad casi todos estos requisitos aplican a cualquier empresa: repita el autodiagnóstico o hable con un consultor para revisarlo.",
+      "level": "Nivel de madurez",
+      "compliance": "{n}% de cumplimiento",
+      "scale": "Escala de niveles de madurez",
+      "distribution": "Distribución de respuestas",
+      "byChapter": "Resultado por capítulo",
+      "notApplicable": "No aplica",
+      "gaps": "Fortalezas y brechas principales",
+      "strongest": "Capítulos más fuertes",
+      "weakest": "Capítulos que requieren atención",
+      "plan": "Plan de acción sugerido",
+      "planIntro": "Requisitos con respuesta Ninguno (prioridad alta) y Parcial (prioridad media), ordenados por prioridad.",
+      "priority": {
+        "alta": "Prioridad alta",
+        "media": "Prioridad media"
+      },
+      "action": "Acción recomendada:",
+      "noneEvaluated": "Sin requisitos evaluados: no hay plan de acción que sugerir.",
+      "allComplete": "Todos los requisitos que aplican están completos. Mantenga la evidencia al día y la mejora continua.",
+      "disclaimer": "Este autodiagnóstico es una herramienta orientativa de la etapa PLANEAR del ciclo PHVA. No reemplaza una auditoría, ya que no garantiza los principios de objetividad, imparcialidad e independencia. Resultado basado en ISO 9001:2015 (incluye la enmienda 1:2024 sobre cambio climático).",
+      "copyright": "Consultoría en sistemas de gestión y soluciones digitales"
+    },
+    "sending": "Enviando su resultado a DataSys Latam…",
+    "sentStrong": "Recibimos su diagnóstico.",
+    "sentText": "Un consultor de DataSys Latam le contactará para revisar el resultado y el plan de acción.",
+    "retry": "Reintentar envío",
+    "whatsappText": "Hola, hice el autodiagnóstico ISO 9001 en datasyslatam.com: mi sistema de gestión está en nivel {level} ({percent}% de cumplimiento). Quisiera revisar el plan de acción.",
+    "download": "Descargar informe (PDF)",
+    "repeat": "Repetir autodiagnóstico"
+  },
+  "answers": [
+    {
+      "label": "Completo",
+      "hint": "Se cumple y hay evidencia."
+    },
+    {
+      "label": "Parcial",
+      "hint": "Se cumple en parte o sin evidencia suficiente."
+    },
+    {
+      "label": "Ninguno",
+      "hint": "No se cumple."
+    },
+    {
+      "label": "No aplica",
+      "hint": "No aplica a su empresa; no cuenta en el cálculo."
+    }
+  ],
+  "levels": [
+    {
+      "name": "Inicial",
+      "description": "El sistema de gestión está en sus primeros pasos: la mayoría de los requisitos no se cumplen o dependen de prácticas informales. Conviene empezar por el contexto, el mapa de procesos y un plan de implementación."
+    },
+    {
+      "name": "En desarrollo",
+      "description": "Hay elementos del sistema definidos, pero con vacíos importantes en documentación, seguimiento y evidencia. Es momento de estructurar un plan de implementación por fases."
+    },
+    {
+      "name": "Implementado",
+      "description": "El sistema funciona en la mayoría de los procesos, pero quedan brechas de evidencia, seguimiento o mejora. Es momento de cerrarlas y prepararse para una auditoría interna."
+    },
+    {
+      "name": "Consolidado",
+      "description": "El sistema está implementado y genera evidencia de forma consistente. El siguiente paso es afinar indicadores, auditorías y mejora para una certificación o renovación sin contratiempos."
+    },
+    {
+      "name": "Optimizado",
+      "description": "El sistema cumple los requisitos de la norma y se mejora de forma continua. El reto es sostenerlo con eficiencia: evidencia digital, indicadores en tiempo real y decisiones con datos."
+    }
+  ],
+  "chapters": [
+    {
+      "name": "Contexto de la organización",
+      "short": "Contexto",
+      "requirements": [
+        {
+          "text": "Se han determinado las cuestiones externas e internas (p. ej. DOFA/PESTEL, incluido el cambio climático) y se les hace seguimiento y revisión.",
+          "action": "Elaborar y actualizar el análisis de contexto (DOFA/PESTEL), incluyendo cambio climático, y definir su frecuencia de revisión."
+        },
+        {
+          "text": "Se han identificado las partes interesadas pertinentes y sus requisitos, y se les hace seguimiento.",
+          "action": "Elaborar la matriz de partes interesadas con sus necesidades, expectativas y seguimiento."
+        },
+        {
+          "text": "El alcance del SGC está definido y documentado, con la justificación de los requisitos que no aplican.",
+          "action": "Definir y documentar el alcance del SGC (productos, servicios y sedes) y justificar los requisitos que no aplican."
+        },
+        {
+          "text": "Los procesos del SGC están identificados en un mapa de procesos con su secuencia e interacción.",
+          "action": "Diseñar el mapa de procesos (estratégicos, misionales, de apoyo y evaluación) y su interacción."
+        },
+        {
+          "text": "Cada proceso tiene su caracterización: entradas, salidas, responsables, recursos, criterios de control e indicadores.",
+          "action": "Elaborar la caracterización de cada proceso con entradas, salidas, responsables, recursos, controles e indicadores."
+        }
+      ]
+    },
+    {
+      "name": "Liderazgo",
+      "short": "Liderazgo",
+      "requirements": [
+        {
+          "text": "La alta dirección demuestra liderazgo y compromiso con el SGC: asume su eficacia, asigna recursos y promueve el enfoque a procesos y el pensamiento basado en riesgos.",
+          "action": "Formalizar el compromiso de la dirección con responsables, recursos asignados y seguimiento periódico al SGC."
+        },
+        {
+          "text": "Se determinan y cumplen los requisitos del cliente, legales y reglamentarios, y se mantiene el enfoque en aumentar la satisfacción.",
+          "action": "Establecer mecanismos para identificar requisitos del cliente y legales, y su verificación de cumplimiento."
+        },
+        {
+          "text": "Existe una política de calidad apropiada al propósito y contexto de la organización, con el compromiso de cumplir requisitos y de mejora continua.",
+          "action": "Establecer la política de calidad con los compromisos que exige la norma."
+        },
+        {
+          "text": "La política está documentada, comunicada, entendida y disponible para las partes interesadas.",
+          "action": "Diseñar una estrategia de socialización de la política y verificar su comprensión."
+        },
+        {
+          "text": "Los roles, responsabilidades y autoridades del SGC están asignados, comunicados y entendidos.",
+          "action": "Elaborar la matriz de roles y responsabilidades del SGC y comunicarla."
+        }
+      ]
+    },
+    {
+      "name": "Planificación",
+      "short": "Planificación",
+      "requirements": [
+        {
+          "text": "Se han identificado y valorado los riesgos y oportunidades de cada proceso.",
+          "action": "Construir la matriz de riesgos y oportunidades por proceso con metodología de valoración."
+        },
+        {
+          "text": "Se planifican acciones para abordar riesgos y oportunidades, integradas a los procesos, y se evalúa su eficacia.",
+          "action": "Definir planes de tratamiento de riesgos con responsables, fechas y evaluación de eficacia."
+        },
+        {
+          "text": "Los objetivos de calidad son medibles, coherentes con la política, comunicados y con seguimiento.",
+          "action": "Definir objetivos SMART alineados a la política y su tablero de seguimiento."
+        },
+        {
+          "text": "Existe un plan para lograr los objetivos: qué se hará, recursos, responsable, plazo y cómo se evaluarán los resultados.",
+          "action": "Elaborar la matriz de planificación de objetivos (qué, recursos, quién, cuándo, cómo se evalúa)."
+        },
+        {
+          "text": "Los cambios en el SGC se planifican considerando su propósito, consecuencias, recursos y responsabilidades.",
+          "action": "Establecer un procedimiento de gestión del cambio con su registro."
+        }
+      ]
+    },
+    {
+      "name": "Apoyo",
+      "short": "Apoyo",
+      "requirements": [
+        {
+          "text": "Se determinan y proporcionan las personas, la infraestructura y el ambiente necesarios para operar los procesos.",
+          "action": "Identificar necesidades de recursos y establecer planes de mantenimiento de infraestructura."
+        },
+        {
+          "text": "Los equipos de seguimiento y medición están identificados, calibrados o verificados y con trazabilidad.",
+          "action": "Levantar el inventario de equipos de medición y programar calibraciones/verificaciones."
+        },
+        {
+          "text": "Se determinan, mantienen y ponen a disposición los conocimientos de la organización.",
+          "action": "Implementar una estrategia de gestión del conocimiento (lecciones aprendidas, repositorio, mentorías)."
+        },
+        {
+          "text": "Se definen las competencias requeridas por cargo, se forma al personal y se evalúa la eficacia de la formación.",
+          "action": "Actualizar perfiles de cargo, plan de capacitación y evaluación de eficacia de la formación."
+        },
+        {
+          "text": "El personal es consciente de la política, los objetivos, su contribución y las implicaciones de incumplir.",
+          "action": "Desarrollar un programa de toma de conciencia y verificar su apropiación."
+        },
+        {
+          "text": "La comunicación interna y externa está planificada: qué, cuándo, a quién, cómo y quién comunica.",
+          "action": "Elaborar la matriz de comunicaciones internas y externas."
+        },
+        {
+          "text": "La información documentada está controlada: creación, actualización, versiones, acceso, conservación y disposición.",
+          "action": "Implementar el procedimiento y listado maestro de control de información documentada (idealmente digital)."
+        }
+      ]
+    },
+    {
+      "name": "Operación",
+      "short": "Operación",
+      "requirements": [
+        {
+          "text": "La operación se planifica y controla con criterios definidos, incluido el control de procesos contratados externamente.",
+          "action": "Documentar la planificación operacional con criterios de aceptación y controles."
+        },
+        {
+          "text": "Existe comunicación con el cliente sobre productos, consultas, contratos, quejas y propiedad del cliente.",
+          "action": "Definir canales de comunicación con el cliente y un sistema de PQRS."
+        },
+        {
+          "text": "Los requisitos de productos y servicios se determinan y revisan antes de comprometerse con el cliente.",
+          "action": "Implementar la revisión de requisitos previa a cotizaciones, contratos o pedidos."
+        },
+        {
+          "text": "El diseño y desarrollo se planifica y controla: entradas, revisiones, verificación, validación, salidas y cambios.",
+          "action": "Establecer el procedimiento de diseño y desarrollo por etapas, o justificar su exclusión."
+        },
+        {
+          "text": "Se aplican criterios para seleccionar, evaluar, hacer seguimiento y reevaluar a los proveedores externos.",
+          "action": "Implementar el procedimiento de selección, evaluación y reevaluación de proveedores."
+        },
+        {
+          "text": "Se comunican a los proveedores los requisitos de lo que se compra, competencia, controles y verificaciones.",
+          "action": "Estandarizar órdenes de compra/contratos con los requisitos comunicados al proveedor."
+        },
+        {
+          "text": "La producción o prestación del servicio se realiza en condiciones controladas (instrucciones, recursos, personal competente, validación).",
+          "action": "Documentar instructivos y puntos de control de la prestación del servicio o producción."
+        },
+        {
+          "text": "Se asegura la identificación, trazabilidad, cuidado de la propiedad del cliente y preservación de las salidas.",
+          "action": "Definir mecanismos de identificación, trazabilidad y preservación, y registro de propiedad del cliente."
+        },
+        {
+          "text": "Se gestionan las actividades posteriores a la entrega y se controlan los cambios en la producción o el servicio.",
+          "action": "Establecer el protocolo de posventa y el control de cambios operativos."
+        },
+        {
+          "text": "Se verifica el cumplimiento de requisitos antes de liberar productos y servicios, con evidencia y trazabilidad de quien autoriza.",
+          "action": "Diseñar listas de chequeo de liberación con criterios de aceptación."
+        },
+        {
+          "text": "Las salidas no conformes se identifican, controlan, documentan y se decide su tratamiento.",
+          "action": "Implementar el procedimiento de producto/servicio no conforme y su registro."
+        }
+      ]
+    },
+    {
+      "name": "Evaluación del desempeño",
+      "short": "Evaluación",
+      "requirements": [
+        {
+          "text": "Están definidos qué se mide, los métodos, la frecuencia y los indicadores de desempeño de los procesos.",
+          "action": "Construir el tablero de indicadores por proceso (ficha técnica, meta, frecuencia, responsable)."
+        },
+        {
+          "text": "Se mide y analiza la percepción de satisfacción del cliente.",
+          "action": "Aplicar la encuesta de satisfacción y analizar sus resultados con planes de acción."
+        },
+        {
+          "text": "Se analizan y evalúan los datos para tomar decisiones (conformidad, eficacia, riesgos, proveedores, mejoras).",
+          "action": "Establecer informes periódicos de análisis de datos para la toma de decisiones."
+        },
+        {
+          "text": "Se realizan auditorías internas planificadas, con auditores competentes e imparciales, y se toman acciones sobre sus hallazgos.",
+          "action": "Establecer el programa de auditorías internas con auditores competentes e imparciales y el seguimiento de hallazgos."
+        },
+        {
+          "text": "La alta dirección revisa el SGC a intervalos planificados con las entradas y salidas exigidas por la norma.",
+          "action": "Programar la revisión por la dirección con un informe que cubra todas las entradas requeridas."
+        }
+      ]
+    },
+    {
+      "name": "Mejora",
+      "short": "Mejora",
+      "requirements": [
+        {
+          "text": "Se determinan y seleccionan oportunidades de mejora para cumplir requisitos y aumentar la satisfacción del cliente.",
+          "action": "Implementar un banco de oportunidades de mejora con priorización."
+        },
+        {
+          "text": "Las no conformidades se corrigen, se analiza su causa raíz, se toman acciones correctivas y se verifica su eficacia.",
+          "action": "Implementar el procedimiento de acciones correctivas con análisis de causa raíz (5 porqués, Ishikawa)."
+        },
+        {
+          "text": "Existe evidencia de mejora continua de la conveniencia, adecuación y eficacia del SGC.",
+          "action": "Documentar los resultados de mejora y su seguimiento en la revisión por la dirección."
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { m } from "framer-motion";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
-import { SUBMIT_ERROR_MESSAGES, submitWeb3Forms } from "@/lib/web3forms";
+import { useI18n } from "@/i18n/context";
+import { highlight } from "@/i18n/highlight";
+import { submitWeb3Forms } from "@/lib/web3forms";
 import type { LeadField } from "@/landing/pages";
 
 const fadeUp = {
@@ -10,7 +12,7 @@ const fadeUp = {
 };
 
 /**
- * subject: asunto del correo; las páginas de servicios lo cambian para saber de dónde llegó cada solicitud.
+ * subject: asunto del correo (siempre en español); las páginas de servicios lo cambian para saber de dónde llegó cada solicitud.
  * needOptions: si se pasan, el formulario pregunta «¿Qué necesita?» (o needLabel) y la respuesta va en el asunto para clasificar el prospecto.
  * askPhone: pide también el teléfono, como campo obligatorio.
  * extraFields: campos obligatorios adicionales; llegan en el correo con su propio nombre.
@@ -18,11 +20,11 @@ const fadeUp = {
 const ContactSection = ({
   subject = "Nuevo mensaje de contacto - DatasysLatam Group",
   needOptions,
-  needLabel = "¿Qué necesita?",
+  needLabel,
   askPhone = false,
-  submitLabel = "Solicitar asesoría",
-  asideTitle = "¿Tiene en mente un desafío tecnológico?",
-  asideText = "Cuéntenos qué necesita transformar. Nuestro equipo puede ayudarle a convertir su necesidad empresarial en una solución tecnológica que genere resultados positivos.",
+  submitLabel,
+  asideTitle,
+  asideText,
   extraFields = [],
 }: {
   subject?: string;
@@ -34,6 +36,8 @@ const ContactSection = ({
   asideText?: string;
   extraFields?: LeadField[];
 }) => {
+  const { lang, t } = useI18n();
+  const { contact } = t;
   const [submitted,   setSubmitted]   = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -41,14 +45,14 @@ const ContactSection = ({
 
   const validate = (data: Record<string, string>) => {
     const errs: Record<string, string> = {};
-    if (!data.name.trim())    errs.name    = "El nombre es obligatorio.";
+    if (!data.name.trim())    errs.name    = contact.errors.name;
     if (!data.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))
-                               errs.email   = "Ingrese un correo válido.";
-    if (!data.message.trim()) errs.message = "El mensaje es obligatorio.";
-    if (needOptions?.length && !data.need) errs.need = "Elija una opción.";
-    if (askPhone && data.phone.replace(/\D/g, "").length < 7) errs.phone = "Ingrese un teléfono válido.";
+                               errs.email   = contact.errors.email;
+    if (!data.message.trim()) errs.message = contact.errors.message;
+    if (needOptions?.length && !data.need) errs.need = contact.errors.option;
+    if (askPhone && data.phone.replace(/\D/g, "").length < 7) errs.phone = contact.errors.phone;
     extraFields.forEach((field) => {
-      if (!data[field.name]?.trim()) errs[field.name] = field.options ? "Elija una opción." : "Este campo es obligatorio.";
+      if (!data[field.name]?.trim()) errs[field.name] = field.options ? contact.errors.option : contact.errors.required;
     });
     return errs;
   };
@@ -85,13 +89,14 @@ const ContactSection = ({
     const fields = askPhone ? { ...rest, phone } : rest;
     const result = await submitWeb3Forms(
       need ? { subject: `${subject} - ${need}`, necesidad: need, ...fields } : { subject, ...fields },
+      lang,
     );
     setIsSubmitting(false);
     if (result.ok) {
       setSubmitted(true);
       form.reset();
     } else {
-      setSubmitError(SUBMIT_ERROR_MESSAGES[result.reason]);
+      setSubmitError(t.errors.submit[result.reason]);
     }
   };
 
@@ -140,14 +145,13 @@ const ContactSection = ({
           transition={{ duration: 0.55 }}
           className="mb-8"
         >
-          <p className="label-corp text-electric-400 mb-3">Contacto</p>
+          <p className="label-corp text-electric-400 mb-3">{contact.eyebrow}</p>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight">
-              Hablemos de su <span className="gradient-text">próximo</span>{" "}
-              proyecto
+              {highlight(contact.title, "gradient-text")}
             </h2>
             <p className="text-steel-300 text-sm leading-relaxed max-w-sm">
-              Nuestro equipo está disponible para evaluar sus necesidades y proponer una solución a medida.
+              {contact.intro}
             </p>
           </div>
         </m.div>
@@ -167,8 +171,8 @@ const ContactSection = ({
             className="lg:col-span-2 flex flex-col gap-5"
           >
             <div className="flex flex-col gap-5">
-              <h3 className="text-2xl font-bold text-white">{asideTitle}</h3>
-              <p className="text-sm leading-relaxed text-white/70">{asideText}</p>
+              <h3 className="text-2xl font-bold text-white">{asideTitle ?? contact.asideTitle}</h3>
+              <p className="text-sm leading-relaxed text-white/70">{asideText ?? contact.asideText}</p>
             </div>
           </m.div>
 
@@ -184,16 +188,16 @@ const ContactSection = ({
             {submitted ? (
               <div className="flex flex-col items-center justify-center gap-4 p-8 rounded-lg border border-primary/30 bg-primary/5 text-center h-full min-h-[320px]">
                 <CheckCircle2 size={40} className="text-primary" strokeWidth={1.5} />
-                <h3 className="font-heading font-semibold text-white text-xl">Mensaje enviado</h3>
+                <h3 className="font-heading font-semibold text-white text-xl">{contact.sentTitle}</h3>
                 <p className="text-sm text-steel-300 max-w-xs leading-relaxed">
-                  Gracias por contactarnos. Nos pondremos en contacto con usted a la brevedad.
+                  {contact.sentText}
                 </p>
               <button
                 type="button"
                 onClick={resetForm}
                 className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded border border-white/30 text-sm font-semibold text-white/80 hover:bg-white/10 transition-all duration-200"
               >
-                Enviar otro mensaje
+                {contact.sendAnother}
               </button>
               </div>
             ) : (
@@ -205,7 +209,7 @@ const ContactSection = ({
                 {needOptions?.length ? (
                   <fieldset>
                     <legend className="block text-xs font-medium text-steel-300 mb-1.5 tracking-wide">
-                      {needLabel} <span className="text-destructive">*</span>
+                      {needLabel ?? contact.needLabel} <span className="text-destructive">*</span>
                     </legend>
                     <div className={`grid grid-cols-2 gap-2.5 ${needOptions.length > 4 ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
                       {needOptions.map((option) => (
@@ -233,7 +237,7 @@ const ContactSection = ({
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label htmlFor="contact-name" className="block text-xs font-medium text-steel-300 mb-1.5 tracking-wide">
-                      Nombre <span className="text-destructive">*</span>
+                      {contact.name} <span className="text-destructive">*</span>
                     </label>
                     <input
                       id="contact-name"
@@ -242,7 +246,7 @@ const ContactSection = ({
                       autoComplete="name"
                       maxLength={100}
                       aria-invalid={!!errors.name}
-                      placeholder="Su nombre completo"
+                      placeholder={contact.namePlaceholder}
                       className={`${inputBase} ${errors.name ? inputErr : inputOk}`}
                     />
                     {errors.name && (
@@ -253,7 +257,7 @@ const ContactSection = ({
                   </div>
                   <div>
                     <label htmlFor="contact-email" className="block text-xs font-medium text-steel-300 mb-1.5 tracking-wide">
-                      Correo electrónico <span className="text-destructive">*</span>
+                      {contact.email} <span className="text-destructive">*</span>
                     </label>
                     <input
                       id="contact-email"
@@ -262,7 +266,7 @@ const ContactSection = ({
                       autoComplete="email"
                       maxLength={150}
                       aria-invalid={!!errors.email}
-                      placeholder="correo@empresa.com"
+                      placeholder={contact.emailPlaceholder}
                       className={`${inputBase} ${errors.email ? inputErr : inputOk}`}
                     />
                     {errors.email && (
@@ -277,7 +281,7 @@ const ContactSection = ({
                 <div className={askPhone ? "grid sm:grid-cols-2 gap-5" : undefined}>
                   <div>
                     <label htmlFor="contact-company" className="block text-xs font-medium text-steel-300 mb-1.5 tracking-wide">
-                      Empresa <span className="text-steel-500 font-normal">(opcional)</span>
+                      {contact.company} <span className="text-steel-500 font-normal">{contact.optional}</span>
                     </label>
                     <input
                       id="contact-company"
@@ -285,14 +289,14 @@ const ContactSection = ({
                       name="company"
                       autoComplete="organization"
                       maxLength={150}
-                      placeholder="Nombre de su organización"
+                      placeholder={contact.companyPlaceholder}
                       className={`${inputBase} ${inputOk}`}
                     />
                   </div>
                   {askPhone && (
                     <div>
                       <label htmlFor="contact-phone" className="block text-xs font-medium text-steel-300 mb-1.5 tracking-wide">
-                        Teléfono <span className="text-destructive">*</span>
+                        {contact.phone} <span className="text-destructive">*</span>
                       </label>
                       <input
                         id="contact-phone"
@@ -328,7 +332,7 @@ const ContactSection = ({
                         aria-invalid={!!errors[field.name]}
                         className={`${inputBase} ${errors[field.name] ? inputErr : inputOk}`}
                       >
-                        <option value="" disabled className="bg-navy-900">Seleccione una opción</option>
+                        <option value="" disabled className="bg-navy-900">{contact.selectOption}</option>
                         {field.options.map((option) => (
                           <option key={option} value={option} className="bg-navy-900">{option}</option>
                         ))}
@@ -355,7 +359,7 @@ const ContactSection = ({
                 {/* Mensaje */}
                 <div>
                   <label htmlFor="contact-message" className="block text-xs font-medium text-steel-300 mb-1.5 tracking-wide">
-                    Mensaje <span className="text-destructive">*</span>
+                    {contact.message} <span className="text-destructive">*</span>
                   </label>
                   <textarea
                     id="contact-message"
@@ -363,7 +367,7 @@ const ContactSection = ({
                     maxLength={5000}
                     aria-invalid={!!errors.message}
                     rows={5}
-                    placeholder="Cuéntenos sobre su proyecto o necesidad…"
+                    placeholder={contact.messagePlaceholder}
                     className={`${inputBase} resize-none ${errors.message ? inputErr : inputOk}`}
                   />
                   {errors.message && (
@@ -387,7 +391,7 @@ const ContactSection = ({
                   className="self-start inline-flex items-center gap-2.5 px-7 py-3 rounded bg-[#FF6B00] text-white font-semibold text-sm tracking-wide hover:bg-[#FF8040] disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 shadow-card"
                 >
                   <Send size={15} strokeWidth={1.8} />
-              {isSubmitting ? "Enviando..." : submitLabel}
+              {isSubmitting ? contact.sending : (submitLabel ?? contact.submit)}
                 </button>
               </form>
             )}

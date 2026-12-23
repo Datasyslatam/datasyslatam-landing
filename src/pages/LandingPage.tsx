@@ -45,6 +45,8 @@ import SiteChrome from "@/components/SiteChrome";
 import ContactSection from "@/components/ContactSection";
 import { heroBtnOrange, heroBtnOutline } from "@/components/heroButtons";
 import ResponsiveImage from "@/components/ResponsiveImage";
+import { useI18n } from "@/i18n/context";
+import { homePath } from "@/i18n/paths";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { landingJsonLd } from "@/blog/seo";
 import type { LandingCard, LandingIcon, LandingPage as LandingData, LandingSection } from "@/landing/pages";
@@ -148,6 +150,7 @@ const SectionHeader = ({ eyebrow, title, intro, id }: { eyebrow?: string; title:
 );
 
 const Section = ({ section, index, whatsappText }: { section: LandingSection; index: number; whatsappText: string }) => {
+  const { landing } = useI18n().t;
   const bg = index % 2 === 0 ? "bg-white" : "bg-[#f5f7fb]";
   const wrap = (children: React.ReactNode) => (
     <section id={section.id} aria-labelledby={`${section.id}-titulo`} className={`${bg} py-14 md:py-16`}>
@@ -173,7 +176,7 @@ const Section = ({ section, index, whatsappText }: { section: LandingSection; in
         <>
           <SectionHeader {...section} />
           {section.quickNav && (
-            <nav aria-label="Accesos rápidos" className="mb-8 flex flex-wrap gap-2">
+            <nav aria-label={landing.quickNav} className="mb-8 flex flex-wrap gap-2">
               {section.quickNav.map(([id, label]) => (
                 <a key={id} href={`#${id}`} className="rounded-full border border-electric-600/30 bg-white px-4 py-2 text-sm font-semibold text-electric-600 transition hover:bg-electric-600 hover:text-white">
                   {label}
@@ -200,11 +203,11 @@ const Section = ({ section, index, whatsappText }: { section: LandingSection; in
                 {item.benefits ? (
                   <div className="mb-2 grid gap-5 sm:grid-cols-2">
                     <div>
-                      <h4 className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-electric-600">{section.pointsLabel ?? "Ejemplos"}</h4>
+                      <h4 className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-electric-600">{section.pointsLabel ?? landing.examples}</h4>
                       <PointList points={item.points} />
                     </div>
                     <div>
-                      <h4 className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-electric-600">{section.benefitsLabel ?? "Beneficios"}</h4>
+                      <h4 className="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-electric-600">{section.benefitsLabel ?? landing.benefits}</h4>
                       <PointList points={item.benefits} />
                     </div>
                   </div>
@@ -262,7 +265,7 @@ const Section = ({ section, index, whatsappText }: { section: LandingSection; in
                   </h3>
                   <div className="grid items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr]">
                     <div className="rounded-xl bg-gray-100 p-4">
-                      <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.15em] text-steel-500">Antes</p>
+                      <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.15em] text-steel-500">{landing.before}</p>
                       <p className="text-sm leading-relaxed text-[#0b2a5e]/75">{item.before}</p>
                     </div>
                     <span className="flex items-center justify-center text-[#FF8024]" aria-hidden="true">
@@ -270,7 +273,7 @@ const Section = ({ section, index, whatsappText }: { section: LandingSection; in
                       <ArrowDown className="h-6 w-6 sm:hidden" />
                     </span>
                     <div className="rounded-xl bg-electric-600/10 p-4">
-                      <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.15em] text-electric-600">Después</p>
+                      <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.15em] text-electric-600">{landing.after}</p>
                       <p className="text-sm leading-relaxed text-[#0b2a5e]">{item.after}</p>
                     </div>
                   </div>
@@ -413,7 +416,7 @@ const Section = ({ section, index, whatsappText }: { section: LandingSection; in
           <>
             <SectionHeader {...section} />
             {section.flow && (
-              <ol className="mb-10 flex flex-wrap items-center gap-2 sm:gap-3" aria-label="Recorrido">
+              <ol className="mb-10 flex flex-wrap items-center gap-2 sm:gap-3" aria-label={landing.flow}>
                 {section.flow.map((stage, i) => (
                   <li key={stage} className="flex items-center gap-2 sm:gap-3">
                     <span className="rounded-full bg-navy-900 px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-white sm:text-sm">{stage}</span>
@@ -538,10 +541,10 @@ const Section = ({ section, index, whatsappText }: { section: LandingSection; in
             <dl className="grid gap-4 text-sm sm:grid-cols-2">
               {(
                 [
-                  ["Desafío", section.challenge],
-                  ["Solución", section.solution],
-                  ["Tecnologías", section.tech],
-                  ["Resultado", section.result],
+                  [landing.challenge, section.challenge],
+                  [landing.solution, section.solution],
+                  [landing.technologies, section.tech],
+                  [landing.result, section.result],
                 ] as const
               ).map(([label, value]) => (
                 <div key={label}>
@@ -557,161 +560,165 @@ const Section = ({ section, index, whatsappText }: { section: LandingSection; in
 };
 
 /** Página comercial de un servicio o producto: héroe con la palabra clave en el H1, secciones, FAQ y formulario. */
-const LandingPage = ({ page }: { page: LandingData }) => (
-  <SiteChrome>
-    {/* Mismo lenguaje visual que el héroe del inicio: la foto ocupa el lado derecho y se funde con el azul hacia el texto.
-        En móvil queda de fondo, cubierta casi por completo para que el texto se lea. Los productos muestran su captura
-        sin fondo flotando sobre luces difuminadas. */}
-    <section className="relative flex items-center overflow-hidden bg-navy-900 text-white lg:min-h-[560px]">
-      {page.heroMockup ? (
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800" aria-hidden="true">
-          <div className="absolute -right-32 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full bg-electric-500/40 blur-3xl lg:right-[6%]" />
-          <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-electric-500/15 blur-3xl" />
-          <div className="absolute -bottom-40 right-1/3 h-80 w-80 rounded-full bg-[#FF8024]/10 blur-3xl" />
-        </div>
-      ) : (
-        <>
-          <div className="absolute inset-0 lg:left-[38%]">
-            <ResponsiveImage
-              src={page.heroImage}
-              mobileSrc={page.heroImageMobile}
-              alt={page.heroImageAlt}
-              width={1200}
-              height={800}
-              decoding="async"
-              className="h-full w-full object-cover"
-              style={{ objectPosition: page.heroImagePosition ?? "center" }}
-            />
-            <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-navy-900 to-transparent lg:block" />
+const LandingPage = ({ page }: { page: LandingData }) => {
+  const { lang, t } = useI18n();
+  const { common, landing } = t;
+  return (
+    <SiteChrome>
+      {/* Mismo lenguaje visual que el héroe del inicio: la foto ocupa el lado derecho y se funde con el azul hacia el texto.
+          En móvil queda de fondo, cubierta casi por completo para que el texto se lea. Los productos muestran su captura
+          sin fondo flotando sobre luces difuminadas. */}
+      <section className="relative flex items-center overflow-hidden bg-navy-900 text-white lg:min-h-[560px]">
+        {page.heroMockup ? (
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800" aria-hidden="true">
+            <div className="absolute -right-32 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full bg-electric-500/40 blur-3xl lg:right-[6%]" />
+            <div className="absolute -left-40 -top-40 h-96 w-96 rounded-full bg-electric-500/15 blur-3xl" />
+            <div className="absolute -bottom-40 right-1/3 h-80 w-80 rounded-full bg-[#FF8024]/10 blur-3xl" />
           </div>
-          <div className="pointer-events-none absolute inset-0 bg-navy-900/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy-900 lg:via-navy-900/75 lg:to-navy-900/10" />
-        </>
-      )}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-900/70 via-transparent to-navy-900/20" />
-      <div className="container relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="max-w-2xl">
-          <nav aria-label="Ruta de navegación" className="mb-5 text-sm text-white/60">
-            <ol className="flex flex-wrap items-center gap-1.5">
-              <li>
-                <a href="/" className="hover:text-white">
-                  Inicio
-                </a>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-white/85">
-                {page.breadcrumb}
-              </li>
-            </ol>
-          </nav>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#FF8024]">{page.eyebrow}</p>
-          <h1 className="mb-5 font-heading text-3xl font-bold leading-tight md:text-5xl">{page.h1}</h1>
-          <p className="mb-8 max-w-xl text-lg leading-relaxed text-white/80">{page.lead}</p>
-          <div className="flex flex-wrap gap-3">
-            <a href="#contacto" className={heroBtnOrange}>
-              {page.primaryCta}
-            </a>
-            {page.secondaryCta ? (
-              <a href={page.secondaryCta.href} className={heroBtnOutline}>
-                {page.secondaryCta.label}
-              </a>
-            ) : (
-              <a href={whatsappUrl(page.whatsappText)} target="_blank" rel="noopener noreferrer" className={heroBtnOutline}>
-                Hablar por WhatsApp
-              </a>
-            )}
-          </div>
-          {page.heroHighlights && (
-            <ul className="mt-7 flex flex-wrap gap-2">
-              {page.heroHighlights.map((h) => (
-                <li key={h} className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-white/85">
-                  <CheckCircle2 className="h-4 w-4 text-[#FF8024]" aria-hidden="true" />
-                  {h}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        {page.heroMockup && (
-          <img
-            src={page.heroMockup}
-            alt={page.heroImageAlt}
-            width={956}
-            height={602}
-            decoding="async"
-            className="mx-auto w-full max-w-xl drop-shadow-[0_30px_45px_rgba(2,8,23,0.6)] lg:max-h-[440px] lg:w-auto"
-          />
+        ) : (
+          <>
+            <div className="absolute inset-0 lg:left-[38%]">
+              <ResponsiveImage
+                src={page.heroImage}
+                mobileSrc={page.heroImageMobile}
+                alt={page.heroImageAlt}
+                width={1200}
+                height={800}
+                decoding="async"
+                className="h-full w-full object-cover"
+                style={{ objectPosition: page.heroImagePosition ?? "center" }}
+              />
+              <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-navy-900 to-transparent lg:block" />
+            </div>
+            <div className="pointer-events-none absolute inset-0 bg-navy-900/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy-900 lg:via-navy-900/75 lg:to-navy-900/10" />
+          </>
         )}
-      </div>
-    </section>
-
-    {page.sections.map((section, i) => (
-      <Section key={section.id} section={section} index={i} whatsappText={page.whatsappText} />
-    ))}
-
-    {page.testimonials.length > 0 && (
-      <section aria-labelledby="testimonios-titulo" className="bg-white py-14 md:py-16">
-        <div className="container mx-auto max-w-6xl px-4">
-          <SectionHeader id="testimonios" eyebrow="Testimonios" title="Lo que dicen las empresas que acompañamos" />
-          <ul className="grid gap-5 md:grid-cols-2">
-            {page.testimonials.map((t) => (
-              <li key={t.name} className="rounded-2xl border border-gray-200 bg-[#f5f7fb] p-6">
-                <Quote className="mb-3 h-6 w-6 text-[#FF8024]" aria-hidden="true" />
-                <blockquote className="mb-4 text-base leading-relaxed text-[#0b2a5e]/85">{t.quote}</blockquote>
-                <p className="text-sm font-bold text-navy-900">{t.name}</p>
-                <p className="text-sm text-steel-500">
-                  {t.role}, {t.company} · {t.city}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )}
-
-    <section aria-labelledby="faq-titulo" className="bg-[#f5f7fb] py-14 md:py-16">
-      <div className="container mx-auto max-w-3xl px-4">
-        <SectionHeader id="faq" eyebrow={page.breadcrumb} title="Preguntas frecuentes" />
-        <div className="divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white">
-          {page.faq.map(({ q, a }) => (
-            <details key={q} className="group px-5 py-4 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#0b2a5e]">
-                <h3 className="text-base">{q}</h3>
-                <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 text-electric-600 transition-transform group-open:rotate-180" />
-              </summary>
-              <p className="mt-3 text-sm leading-relaxed text-[#0b2a5e]/80">{a}</p>
-            </details>
-          ))}
-        </div>
-        {page.related.length > 0 && (
-          <div className="mt-10">
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.15em] text-navy-900">También le puede interesar</p>
-            <ul className="space-y-2">
-              {page.related.map((r) => (
-                <li key={r.href}>
-                  <a href={r.href} className="inline-flex items-center gap-1 font-semibold text-electric-600 hover:text-electric-500">
-                    {r.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-900/70 via-transparent to-navy-900/20" />
+        <div className="container relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="max-w-2xl">
+            <nav aria-label={common.breadcrumb} className="mb-5 text-sm text-white/60">
+              <ol className="flex flex-wrap items-center gap-1.5">
+                <li>
+                  <a href={homePath(lang)} className="hover:text-white">
+                    {common.home}
                   </a>
                 </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-white/85">
+                  {page.breadcrumb}
+                </li>
+              </ol>
+            </nav>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#FF8024]">{page.eyebrow}</p>
+            <h1 className="mb-5 font-heading text-3xl font-bold leading-tight md:text-5xl">{page.h1}</h1>
+            <p className="mb-8 max-w-xl text-lg leading-relaxed text-white/80">{page.lead}</p>
+            <div className="flex flex-wrap gap-3">
+              <a href="#contacto" className={heroBtnOrange}>
+                {page.primaryCta}
+              </a>
+              {page.secondaryCta ? (
+                <a href={page.secondaryCta.href} className={heroBtnOutline}>
+                  {page.secondaryCta.label}
+                </a>
+              ) : (
+                <a href={whatsappUrl(page.whatsappText)} target="_blank" rel="noopener noreferrer" className={heroBtnOutline}>
+                  {common.talkOnWhatsapp}
+                </a>
+              )}
+            </div>
+            {page.heroHighlights && (
+              <ul className="mt-7 flex flex-wrap gap-2">
+                {page.heroHighlights.map((h) => (
+                  <li key={h} className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-white/85">
+                    <CheckCircle2 className="h-4 w-4 text-[#FF8024]" aria-hidden="true" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {page.heroMockup && (
+            <img
+              src={page.heroMockup}
+              alt={page.heroImageAlt}
+              width={956}
+              height={602}
+              decoding="async"
+              className="mx-auto w-full max-w-xl drop-shadow-[0_30px_45px_rgba(2,8,23,0.6)] lg:max-h-[440px] lg:w-auto"
+            />
+          )}
+        </div>
+      </section>
+
+      {page.sections.map((section, i) => (
+        <Section key={section.id} section={section} index={i} whatsappText={page.whatsappText} />
+      ))}
+
+      {page.testimonials.length > 0 && (
+        <section aria-labelledby="testimonios-titulo" className="bg-white py-14 md:py-16">
+          <div className="container mx-auto max-w-6xl px-4">
+            <SectionHeader id="testimonios" eyebrow={landing.testimonials} title={landing.testimonialsTitle} />
+            <ul className="grid gap-5 md:grid-cols-2">
+              {page.testimonials.map((item) => (
+                <li key={item.name} className="rounded-2xl border border-gray-200 bg-[#f5f7fb] p-6">
+                  <Quote className="mb-3 h-6 w-6 text-[#FF8024]" aria-hidden="true" />
+                  <blockquote className="mb-4 text-base leading-relaxed text-[#0b2a5e]/85">{item.quote}</blockquote>
+                  <p className="text-sm font-bold text-navy-900">{item.name}</p>
+                  <p className="text-sm text-steel-500">
+                    {item.role}, {item.company} · {item.city}
+                  </p>
+                </li>
               ))}
             </ul>
           </div>
-        )}
-      </div>
-    </section>
+        </section>
+      )}
 
-    <ContactSection
-      subject={page.leadSubject}
-      needOptions={page.leadNeeds}
-      needLabel={page.leadNeedsLabel}
-      askPhone={page.leadAskPhone}
-      submitLabel={page.leadSubmitLabel}
-      asideTitle={page.leadTitle}
-      asideText={page.leadText}
-      extraFields={page.leadFields}
-    />
+      <section aria-labelledby="faq-titulo" className="bg-[#f5f7fb] py-14 md:py-16">
+        <div className="container mx-auto max-w-3xl px-4">
+          <SectionHeader id="faq" eyebrow={page.breadcrumb} title={common.faq} />
+          <div className="divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white">
+            {page.faq.map(({ q, a }) => (
+              <details key={q} className="group px-5 py-4 [&_summary::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#0b2a5e]">
+                  <h3 className="text-base">{q}</h3>
+                  <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 text-electric-600 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-[#0b2a5e]/80">{a}</p>
+              </details>
+            ))}
+          </div>
+          {page.related.length > 0 && (
+            <div className="mt-10">
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.15em] text-navy-900">{landing.related}</p>
+              <ul className="space-y-2">
+                {page.related.map((r) => (
+                  <li key={r.href}>
+                    <a href={r.href} className="inline-flex items-center gap-1 font-semibold text-electric-600 hover:text-electric-500">
+                      {r.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
 
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(landingJsonLd(page)) }} />
-  </SiteChrome>
-);
+      <ContactSection
+        subject={page.leadSubject}
+        needOptions={page.leadNeeds}
+        needLabel={page.leadNeedsLabel}
+        askPhone={page.leadAskPhone}
+        submitLabel={page.leadSubmitLabel}
+        asideTitle={page.leadTitle}
+        asideText={page.leadText}
+        extraFields={page.leadFields}
+      />
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(landingJsonLd(page, t, lang)) }} />
+    </SiteChrome>
+  );
+};
 
 export default LandingPage;

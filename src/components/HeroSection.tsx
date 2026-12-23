@@ -1,7 +1,6 @@
 import { AnimatePresence, m } from "framer-motion";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
 import tecnologia from "@/assets/banners/tecnologia-corporativo.webp";
 import inteligencia from "@/assets/banners/inteligencia-corporativo.webp";
 import gestion from "@/assets/banners/gestion-corporativo.webp";
@@ -10,65 +9,27 @@ import tecnologiaMovil from "@/assets/banners/tecnologia-corporativo-movil.webp"
 import inteligenciaMovil from "@/assets/banners/inteligencia-corporativo-movil.webp";
 import gestionMovil from "@/assets/banners/gestion-corporativo-movil.webp";
 import transformacionMovil from "@/assets/banners/transformacion-corporativo-movil.webp";
-import heroBg from "@/assets/hero-procesos-datasys.webp";
-import heroBgMovil from "@/assets/hero-procesos-datasys-movil.webp";
 import empresario from "@/assets/hero-empresario.webp";
+import { useI18n } from "@/i18n/context";
+import { highlight } from "@/i18n/highlight";
+import { fill } from "@/i18n/texts";
 import { PremiumBackground, PremiumContent } from "./HeroPremium";
 import { PymeBackground, PymeContent } from "./HeroPyme";
 import { heroBtnBlue, heroBtnOutline } from "./heroButtons";
+import { heroPhoto } from "./heroPhoto";
 import ResponsiveImage, { MOBILE_IMAGE_QUERY } from "./ResponsiveImage";
 
-// Diapositivas 3 a 6: misma composición (foto a todo lo ancho y texto a la izquierda).
+// Diapositivas 3 a 6: misma composición (foto a todo lo ancho y texto a la izquierda). Sus textos, en el mismo orden,
+// están en hero.banners (sitio.json).
 const banners = [
-  {
-    title: "**Tecnología**\nque __entiende__\ntu negocio",
-    eyebrow: "03 — Tecnología aplicada",
-    text: "En DatasysLatam Group Comprendemos primero el desafío para diseñar después la solución, integrando metodologías de innovación como Design Thinking.",
-    image: tecnologia,
-    imageMobile: tecnologiaMovil,
-  },
-  {
-    title: "**Gestión proactiva**\n__asistida__\ncon IA",
-    eyebrow: "04 — Gestión asistida",
-    text: "Transita de una administración reactiva a una gestión proactiva asistida con IA, vive la experiencia de formular y definir los requerimientos de la norma ISO con IA generativa.",
-    image: inteligencia,
-    imageMobile: inteligenciaMovil,
-  },
-  {
-    title: "**Gestión**\nque __construye__\nexcelencia",
-    eyebrow: "05 — Gestión de excelencia",
-    text: "Nuestra plataforma convierte la gestión diaria en evidencia de excelencia, garantizando el cumplimiento y la mejora continua de tu empresa.",
-    image: gestion,
-    imageMobile: gestionMovil,
-  },
-  {
-    title: "**Transformación**\n__digital__ con\npropósito",
-    eyebrow: "06 — Transformación digital",
-    text: "Convertimos procesos tradicionales en ecosistemas digitales inteligentes, preparados para evolucionar junto con las organizaciones.",
-    image: transformacion,
-    imageMobile: transformacionMovil,
-  },
+  { image: tecnologia, imageMobile: tecnologiaMovil },
+  { image: inteligencia, imageMobile: inteligenciaMovil },
+  { image: gestion, imageMobile: gestionMovil },
+  { image: transformacion, imageMobile: transformacionMovil },
 ];
 
 type Banner = (typeof banners)[number];
 
-const hl = (str: string): ReactNode[] => {
-  const out: ReactNode[] = [];
-  str.split("**").forEach((np, a) => {
-    if (a % 2 === 1) {
-      out.push(<span key={"n" + a} className="text-navy-200">{np}</span>);
-    } else {
-      np.split("__").forEach((op, b) => {
-        if (b % 2 === 1) {
-          out.push(<span key={"o" + a + "_" + b} className="text-[#FF8024]">{op}</span>);
-        } else if (op !== "") {
-          out.push(<span key={"t" + a + "_" + b}>{op}</span>);
-        }
-      });
-    }
-  });
-  return out;
-};
 const BannerBackground = ({ banner }: { banner: Banner }) => (
   <>
     <ResponsiveImage src={banner.image} mobileSrc={banner.imageMobile} alt="" decoding="async" className="h-full w-full object-cover object-center" />
@@ -77,24 +38,28 @@ const BannerBackground = ({ banner }: { banner: Banner }) => (
   </>
 );
 
-const BannerContent = ({ banner }: { banner: Banner }) => (
-  <div className="max-w-2xl">
-    <p className="label-corp text-electric-400 mb-4">{banner.eyebrow}</p>
-    <h2 className="font-heading font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white leading-none tracking-tight mb-6">
-      {banner.title.split("\n").map((line, i) => (<span key={i} className="block">{hl(line)}</span>))}
-    </h2>
-    <p className="text-base md:text-lg text-steel-200 leading-relaxed max-w-lg">{hl(banner.text)}</p>
-    <div className="flex flex-wrap gap-4 mt-10">
-      <a href="#servicios" className={heroBtnBlue}>
-        Ver servicios
-        <ChevronRight size={16} aria-hidden="true" />
-      </a>
-      <a href="#contacto" className={heroBtnOutline}>
-        Hablar con un experto
-      </a>
+const BannerContent = ({ index }: { index: number }) => {
+  const { hero } = useI18n().t;
+  const banner = hero.banners[index];
+  return (
+    <div className="max-w-2xl">
+      <p className="label-corp text-electric-400 mb-4">{banner.eyebrow}</p>
+      <h2 className="font-heading font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white leading-none tracking-tight mb-6">
+        {banner.title.split("\n").map((line, i) => (<span key={i} className="block">{highlight(line, "text-[#FF8024]", "text-navy-200")}</span>))}
+      </h2>
+      <p className="text-base md:text-lg text-steel-200 leading-relaxed max-w-lg">{banner.text}</p>
+      <div className="flex flex-wrap gap-4 mt-10">
+        <a href="#servicios" className={heroBtnBlue}>
+          {hero.seeServices}
+          <ChevronRight size={16} aria-hidden="true" />
+        </a>
+        <a href="#contacto" className={heroBtnOutline}>
+          {hero.talkToExpert}
+        </a>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 /*
  * Todas las diapositivas comparten un mismo marco: el fondo se funde de una foto a la otra y el contenido sale y
@@ -105,7 +70,7 @@ const BannerContent = ({ banner }: { banner: Banner }) => (
 const slides = [
   { background: <PymeBackground />, content: <PymeContent /> },
   { background: <PremiumBackground />, content: <PremiumContent /> },
-  ...banners.map((banner) => ({ background: <BannerBackground banner={banner} />, content: <BannerContent banner={banner} /> })),
+  ...banners.map((banner, i) => ({ background: <BannerBackground banner={banner} />, content: <BannerContent index={i} /> })),
 ];
 
 const TOTAL_SLIDES = slides.length;
@@ -120,6 +85,8 @@ const contentVariants = {
 };
 
 const HeroSection = () => {
+  const { lang, t } = useI18n();
+  const { hero } = t;
   const [active, setActive] = useState(0);
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(true);
@@ -142,12 +109,13 @@ const HeroSection = () => {
   // liviana en el celular) para que cada cambio de diapositiva se vea de inmediato.
   useEffect(() => {
     const mobile = window.matchMedia(MOBILE_IMAGE_QUERY).matches;
-    const urls = [mobile ? heroBgMovil : heroBg, empresario, ...banners.map((b) => (mobile ? b.imageMobile : b.image))];
+    const photo = heroPhoto(lang);
+    const urls = [mobile ? photo.mobile : photo.full, empresario, ...banners.map((b) => (mobile ? b.imageMobile : b.image))];
     const preload = () => urls.forEach((url) => (new Image().src = url));
     if (document.readyState === "complete") preload();
     else window.addEventListener("load", preload, { once: true });
     return () => window.removeEventListener("load", preload);
-  }, []);
+  }, [lang]);
 
   // Se reinicia en cada cambio de diapositiva para que la navegación manual tenga el intervalo completo.
   useEffect(() => {
@@ -166,8 +134,8 @@ const HeroSection = () => {
     <section
       ref={ref}
       id="inicio"
-      aria-roledescription="carrusel"
-      aria-label="Presentación de DataSys Latam Group"
+      aria-roledescription={hero.carousel}
+      aria-label={hero.label}
       onFocus={() => setPaused(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setPaused(false)}
       className="relative flex min-h-[calc(100svh-72px)] flex-col overflow-hidden bg-navy-900 text-white"
@@ -207,18 +175,18 @@ const HeroSection = () => {
         </div>
 
         <div className="mt-8 flex items-center gap-4 [@media(max-height:720px)]:mt-5">
-          <button type="button" onClick={() => go(-1)} aria-label="Diapositiva anterior" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition hover:bg-white/10">
+          <button type="button" onClick={() => go(-1)} aria-label={hero.previous} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition hover:bg-white/10">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </button>
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
             <div className="h-1.5 rounded-full bg-[#FF8024] transition-[width] duration-700 ease-out motion-reduce:transition-none" style={{ width: ((active + 1) / TOTAL_SLIDES) * 100 + "%" }} />
           </div>
-          <button type="button" onClick={() => go(1)} aria-label="Diapositiva siguiente" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition hover:bg-white/10">
+          <button type="button" onClick={() => go(1)} aria-label={hero.next} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition hover:bg-white/10">
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
           <span className="text-sm font-semibold text-white/80 tabular-nums">
             <span aria-hidden="true">{String(active + 1).padStart(2, "0")} / {String(TOTAL_SLIDES).padStart(2, "0")}</span>
-            <span className="sr-only">Diapositiva {active + 1} de {TOTAL_SLIDES}</span>
+            <span className="sr-only">{fill(hero.position, { n: active + 1, total: TOTAL_SLIDES })}</span>
           </span>
         </div>
       </div>

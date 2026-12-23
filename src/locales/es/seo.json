@@ -1,0 +1,53 @@
+{
+  "home": {
+    "title": "Consultoría ISO 9001 en Barranquilla | DataSys Latam Group",
+    "description": "Consultoría ISO 9001, 14001, 45001 y 27001 en Barranquilla para empresas de Colombia y LATAM. Implementación y auditoría. Haga el autodiagnóstico gratis.",
+    "imageAlt": "Consultoría ISO 9001:2026 de DataSys Latam Group para empresas de Barranquilla, Colombia y Latinoamérica",
+    "keywords": [
+      "consultoria iso barranquilla",
+      "certificacion iso 9001 barranquilla",
+      "asesoria sistemas de gestion barranquilla",
+      "auditoria iso barranquilla",
+      "consultores de calidad atlantico",
+      "consultoria iso colombia",
+      "implementacion iso 9001 colombia",
+      "transicion iso 9001 2026 colombia",
+      "certificacion de calidad empresas colombia",
+      "sistemas de gestion integrados colombia",
+      "consultoria iso para pymes colombia",
+      "consultoria iso latinoamerica",
+      "asesoria certificacion iso latam",
+      "sistemas de gestion de calidad latam",
+      "normas iso empresas latinoamerica",
+      "ISO 9001:2026",
+      "ISO 14001",
+      "ISO 45001",
+      "ISO 27001",
+      "ISO 22301",
+      "ISO 21001"
+    ]
+  },
+  "rssDescription": "Guías sobre sistemas de gestión ISO, transformación digital, software e inteligencia artificial para empresas.",
+  "knowledge": {
+    "title": "Sitio web de DataSys Latam Group ({url}) — generado el {date}",
+    "home": "Contenido de la página de inicio",
+    "pages": "Páginas de servicios y producto",
+    "page": "Página",
+    "articles": "Artículos del blog",
+    "noArticles": "Aún no hay artículos.",
+    "articleInfo": "URL: {path} · Autor: {author} · Publicado: {date}",
+    "summaryHeading": "En resumen",
+    "keyPoints": "Puntos clave:",
+    "faq": "Preguntas frecuentes:"
+  },
+  "llms": {
+    "summary": "Empresa de Barranquilla (Colombia) que ayuda a micro, pequeñas y medianas empresas de Colombia y Latinoamérica a ordenar sus procesos con criterio ISO, automatizarlos con software e inteligencia artificial y decidir con datos. Primero ordenamos, después automatizamos.",
+    "contact": "Contacto: contacto@datasyslatam.com · WhatsApp +57 324 624 9237 · Barranquilla, Colombia. Autodiagnóstico ISO 9001 gratuito de 10 minutos: {url}",
+    "services": "Servicios",
+    "product": "Producto",
+    "fullTitle": "Contenido completo del sitio",
+    "fullText": "texto de todas las páginas de servicios y resúmenes de los artículos en un solo archivo.",
+    "languageTitle": "Sitio en español",
+    "languageText": "este mismo índice para la versión en español del sitio."
+  }
+}

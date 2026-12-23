@@ -1,0 +1,159 @@
+{
+  "metaTitle": "IT Governance and Information Security | DataSys",
+  "metaDescription": "IT governance for companies in Colombia: we align technology with your goals and strengthen information security, risk management and compliance.",
+  "eyebrow": "IT Governance",
+  "h1": "IT governance for businesses",
+  "lead": "We align technology with your business goals: you will know what you are investing in, who is accountable for each system, how your information is protected and whether you meet what the law and your customers require.",
+  "heroImageAlt": "Glowing network of connections representing information systems that are protected and under control",
+  "primaryCta": "Request an assessment",
+  "whatsappText": "Hello, I'm interested in IT governance and information security for my company.",
+  "breadcrumb": "IT governance",
+  "schema": {
+    "name": "IT governance for businesses",
+    "serviceType": "Information technology governance and information security"
+  },
+  "sections": [
+    {
+      "eyebrow": "Does this sound familiar?",
+      "title": "Signs that your company needs IT governance",
+      "items": [
+        {
+          "title": "Nobody has the full inventory",
+          "text": "No one knows for certain which systems, licenses, devices and access rights the company has."
+        },
+        {
+          "title": "Uncontrolled access",
+          "text": "People who no longer work for you still have access to email accounts, folders or systems."
+        },
+        {
+          "title": "Unplanned investments",
+          "text": "Technology is bought out of urgency rather than under a plan aligned with business goals."
+        },
+        {
+          "title": "Untested backups",
+          "text": "Backups exist, but nobody has checked that they can actually be restored."
+        },
+        {
+          "title": "Customers asking about security",
+          "text": "A major customer asks for information security or data protection policies your company doesn't have."
+        },
+        {
+          "title": "Everything depends on one person",
+          "text": "If your vendor or your IT person leaves, nobody knows how the company's technology works."
+        }
+      ]
+    },
+    {
+      "eyebrow": "What we do",
+      "title": "Technology that is aligned, secure and under control",
+      "items": [
+        {
+          "title": "IT strategic plan",
+          "text": "We align technology investments with business goals, with clear priorities and a budget."
+        },
+        {
+          "title": "Inventory and ownership",
+          "text": "We identify systems, data, licenses and vendors, and define who is accountable for each one."
+        },
+        {
+          "title": "Information security",
+          "text": "Policies, access control, backups and threat protection, with ISO/IEC 27001 as the reference."
+        },
+        {
+          "title": "Personal data protection",
+          "text": "Policies and procedures for processing personal data in accordance with Colombia's Law 1581 of 2012."
+        },
+        {
+          "title": "Risk and continuity",
+          "text": "We identify technology risks and prepare the company to keep operating through a failure or a cyberattack."
+        },
+        {
+          "title": "Technology vendors",
+          "text": "Criteria for choosing, contracting and overseeing your software, support and cloud service providers."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Our approach",
+      "title": "IT governance built on management system principles",
+      "paragraphs": [
+        "IT governance is a management system applied to technology: goals, responsibilities, risks, controls and continual improvement. It is the same approach we use to help companies implement ISO standards, adapted to your size: no red tape, and policies your team can actually follow.",
+        "With Governex, our corporate governance platform, you can track processes, compliance and decisions in one place."
+      ],
+      "link": {
+        "label": "Discover Governex"
+      }
+    },
+    {
+      "eyebrow": "Reference frameworks",
+      "title": "Standards and frameworks for IT governance",
+      "intro": "We take from each reference what your company needs, without pushing you toward a certification you are not looking for:",
+      "chips": [
+        "ISO/IEC 38500 (IT governance)",
+        "ISO/IEC 27001 (information security)",
+        "ISO 31000 (risk management)",
+        "ISO 22301 (business continuity)",
+        "Law 1581 of 2012 (personal data protection, Colombia)"
+      ]
+    },
+    {
+      "eyebrow": "Methodology",
+      "title": "How we implement IT governance",
+      "items": [
+        {
+          "title": "Assessment",
+          "text": "We review systems, access rights, vendors, backups and risks, and compare them with your business goals."
+        },
+        {
+          "title": "Plan",
+          "text": "We prioritize the risks and define what to do, who does it and with what budget."
+        },
+        {
+          "title": "Policies and controls",
+          "text": "We write simple policies and put in place the controls that protect you most."
+        },
+        {
+          "title": "Training",
+          "text": "We train your team, because security also depends on people, for example when spotting a fraudulent email."
+        },
+        {
+          "title": "Follow-up",
+          "text": "Periodic reviews and indicators to confirm that the controls work and to improve them."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is IT governance?",
+      "a": "It is the set of decisions, responsibilities, policies and controls that ensure your company's technology supports its goals, is protected, and complies with the law and with your customers' requirements."
+    },
+    {
+      "q": "Is IT governance only for large companies?",
+      "a": "No. A small or medium-sized business also has valuable information, access rights to control and vendors it depends on. We adapt the scope to the size of your company, with simple policies that people can follow."
+    },
+    {
+      "q": "Do I need ISO 27001 certification?",
+      "a": "Not necessarily: certification is voluntary. We can apply the controls from the standard that your company needs and, if a customer requires the certificate, prepare you for the audit. The certificate is issued by an independent certification body."
+    },
+    {
+      "q": "How does it relate to personal data protection?",
+      "a": "In Colombia, Law 1581 of 2012 sets rules for processing personal data, including obtaining the data subject's authorization and protecting the information with security measures. IT governance includes the policies and controls needed to comply with them."
+    },
+    {
+      "q": "How much does an IT governance project cost?",
+      "a": "@precio"
+    }
+  ],
+  "related": [
+    {
+      "label": "ISO 9001 consulting in Colombia"
+    },
+    {
+      "label": "Governex: software for ISO management systems"
+    },
+    {
+      "label": "Basic cybersecurity for small businesses"
+    }
+  ]
+}

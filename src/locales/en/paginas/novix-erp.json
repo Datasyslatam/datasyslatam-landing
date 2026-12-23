@@ -1,0 +1,341 @@
+{
+  "metaTitle": "Novix ERP: ERP Software for SMEs in Colombia | DataSys",
+  "metaDescription": "Purchasing, batch inventory, quality, sales, shipping and accounting in a single system with full traceability. Request a Novix ERP demo.",
+  "eyebrow": "Novix ERP · Business management software",
+  "h1": "ERP software to control your operation end to end",
+  "lead": "Purchasing, inventory, quality, sales, shipping and accounting in a single system. What your team records once updates inventory, receivables and accounting, and every document links to the next, all the way to its accounting entry.",
+  "heroImageAlt": "Novix ERP executive dashboard with finance, purchasing, inventory and operations KPIs",
+  "heroHighlights": [
+    "53 KPIs with visible formulas",
+    "13 user roles plus custom roles",
+    "Colombia (DIAN) and Venezuela (SENIAT)"
+  ],
+  "primaryCta": "Request a demo",
+  "whatsappText": "Hello, I'd like to learn about Novix ERP for my company.",
+  "breadcrumb": "Novix ERP",
+  "schema": {
+    "name": "Novix ERP"
+  },
+  "sections": [
+    {
+      "eyebrow": "What is Novix ERP?",
+      "title": "Every transaction, traceable from start to finish",
+      "paragraphs": [
+        "Novix ERP is the business management system developed by DataSys Latam Group. It brings together purchasing, inventory, quality, sales, logistics, invoicing, accounting, treasury and KPIs in a single database, with browser access and role-based permissions.",
+        "It is designed for small and medium-sized trading, distribution and industrial companies that have outgrown Excel, and for educational institutions that need to organize their logistics, administrative and financial management. It operates in Colombia and Venezuela, with multiple companies, sites, warehouses and currencies."
+      ]
+    },
+    {
+      "eyebrow": "Does this sound familiar?",
+      "title": "When information lives in different places, the company loses control",
+      "intro": "Purchasing runs on email, inventory sits in a spreadsheet, invoicing is in another program and accounting is updated at month-end. It is not a lack of effort: it is a system problem.",
+      "items": [
+        {
+          "title": "Double data entry",
+          "text": "The same invoice is entered in sales, in receivables and in accounting. Each step is another chance for error."
+        },
+        {
+          "title": "Inventory that doesn't add up",
+          "text": "The system doesn't match the warehouse: you sell what you don't have, and products expire without anyone noticing."
+        },
+        {
+          "title": "Uncontrolled purchasing",
+          "text": "Invoices are paid without checking that the goods arrived in full and at the agreed price."
+        },
+        {
+          "title": "Unmeasured suppliers",
+          "text": "Nobody has the data to show who delivers on time and who ships defective goods."
+        },
+        {
+          "title": "Figures nobody can explain",
+          "text": "Management receives a number but can't see which documents it comes from."
+        },
+        {
+          "title": "Uncontrolled access",
+          "text": "Anyone can create and approve the same document, and it isn't clear who did what."
+        }
+      ]
+    },
+    {
+      "eyebrow": "The solution",
+      "title": "A single system where each transaction feeds the next",
+      "items": [
+        {
+          "title": "Record it once",
+          "text": "Receipts, shipments, invoices and payments generate their accounting entries automatically; manual vouchers are approved by a second user."
+        },
+        {
+          "title": "See the whole chain",
+          "text": "From any document number, you can see where it came from, what it generated, how it was paid and which entries it produced."
+        },
+        {
+          "title": "Protect your inventory",
+          "text": "Stock by warehouse, location and batch; it reserves what expires first and never ships expired, blocked or quarantined batches."
+        },
+        {
+          "title": "Pay only for what you received",
+          "text": "The supplier's invoice is matched against the purchase order and the receipt, with a configurable price tolerance."
+        },
+        {
+          "title": "Decide with auditable KPIs",
+          "text": "53 KPIs with a formula, source, target and owner. If data is missing, the KPI says so: it never fills in figures."
+        },
+        {
+          "title": "Control who does what",
+          "text": "Roles by company and site, segregation of duties, approval limits by amount and an audit log."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Modules",
+      "title": "Novix ERP modules",
+      "intro": "They all share the same database. Operational modules are activated per company: a trading company can work without production, and a manufacturer can turn it on.",
+      "items": [
+        {
+          "title": "Management and KPIs",
+          "text": "Executive dashboard by area, period, site and cost center, with alerts, targets, budgets and a six-month trend."
+        },
+        {
+          "title": "Document traceability",
+          "text": "The full chain of any purchase order, receipt, sales order, shipment, invoice or payment, one click away."
+        },
+        {
+          "title": "Purchasing and procurement",
+          "text": "Requisitions, quote comparison, orders with approval and budget control, receipts and supplier evaluation."
+        },
+        {
+          "title": "Inventory and warehouse",
+          "text": "Valued stock ledger, batches and expiry dates, suggested replenishment, adjustments with approval and blind physical counts."
+        },
+        {
+          "title": "Quality",
+          "text": "Inspection plans by stage, batch quarantine and blocking, and nonconformities with root cause and corrective actions."
+        },
+        {
+          "title": "Sales, pricing and promotions",
+          "text": "Quotes, orders with credit limits and inventory reservation, customer price lists and promotions."
+        },
+        {
+          "title": "Logistics and shipping",
+          "text": "Picking, packing, shipping and delivery, daily routes, tracking, incidents and returns."
+        },
+        {
+          "title": "Electronic invoicing",
+          "text": "Invoices and credit or debit notes generated from the shipment, with authorized numbering. Ready to connect with the DIAN-authorized provider or SENIAT-authorized digital printer your company hires."
+        },
+        {
+          "title": "Production and operations (optional)",
+          "text": "Production, service and maintenance orders with bills of materials, scrap, hours and actual cost."
+        },
+        {
+          "title": "Accounting and treasury",
+          "text": "Aged receivables, advances, collections and payments with withholdings, bank reconciliation from statements, and financial statements."
+        },
+        {
+          "title": "Tax books and reports",
+          "text": "Venezuela: VAT books, VAT withholdings and the TXT file for SENIAT. Colombia: VAT subledger and withholding certificates."
+        },
+        {
+          "title": "Data import and administration",
+          "text": "CSV or Excel templates with prior validation, documents in PDF and by email, users, roles and audit."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Management",
+      "title": "KPIs you can audit",
+      "intro": "The executive dashboard calculates 53 finance, purchasing, inventory, quality, logistics and operations KPIs directly from recorded transactions.",
+      "points": [
+        "Status against target: on target, warning, critical or no target.",
+        "Formula, source, frequency and owner for each KPI.",
+        "Six-month trend and access to the source transactions.",
+        "If there is no data yet, it shows \"Awaiting data\": it never makes up figures."
+      ],
+      "imageAlt": "Novix ERP executive dashboard with filters by period and site and KPIs by status"
+    },
+    {
+      "eyebrow": "Accounting",
+      "title": "Accounting feeds itself from the operation",
+      "intro": "Every receipt, shipment, invoice and payment generates its own entry. The accounting team reviews and reconciles instead of typing.",
+      "points": [
+        "Reference chart of accounts for Colombia and Venezuela, which your accountant can adjust.",
+        "Aged receivables and payables, advances and account statements in PDF or by email.",
+        "Bank reconciliation with statements in CSV, Excel or OFX.",
+        "Financial statements, general ledger, journal and closed periods that can no longer be modified."
+      ],
+      "imageAlt": "Chart of accounts in the Novix ERP accounting module"
+    },
+    {
+      "eyebrow": "Access control",
+      "title": "Everyone sees and does only what their job requires",
+      "intro": "Novix comes with 13 ready-to-use roles, from buyer to accountant, and each company can create its own with a custom permission matrix.",
+      "points": [
+        "Roles by company and site, with an expiry date for stand-ins or external auditors.",
+        "Whoever creates a document doesn't approve it: configurable segregation of duties.",
+        "Approval limits by amount for purchases, adjustments and payments.",
+        "Audit log and exportable periodic access review."
+      ],
+      "imageAlt": "Novix ERP roles and permissions: administrator, warehouse clerk, buyer, accountant, salesperson and others"
+    },
+    {
+      "eyebrow": "Why Novix",
+      "title": "Why choose Novix ERP",
+      "items": [
+        {
+          "title": "Traceability you can see",
+          "text": "The chain of each document appears on the same screen, from its origin to the accounting entry."
+        },
+        {
+          "title": "Quality inside the ERP",
+          "text": "Incoming inspection, batch quarantine and nonconformities with root cause, without a separate system."
+        },
+        {
+          "title": "Honest KPIs",
+          "text": "Each KPI shows its formula and source; if there is no data, it says so instead of displaying a number."
+        },
+        {
+          "title": "Integrity at the database level",
+          "text": "It prevents negative inventory, unbalanced entries and changes in closed periods, even if someone tries to bypass a screen."
+        },
+        {
+          "title": "Colombia and Venezuela in one system",
+          "text": "Taxes, withholdings, numbering and reports for each country, by company and with multiple currencies."
+        },
+        {
+          "title": "Methodical implementation",
+          "text": "First we organize your processes using ISO principles; then we configure the system, migrate your data and train your team. In the cloud or on your own server."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Industries",
+      "title": "Industries that can benefit from Novix ERP",
+      "items": [
+        {
+          "title": "Distribution and trading",
+          "text": "Customer price lists, credit limits, reservations, route-based shipping and aged receivables."
+        },
+        {
+          "title": "Light industry and made-to-order manufacturing",
+          "text": "Bills of materials with scrap, production orders with actual cost, and in-process and final product inspection."
+        },
+        {
+          "title": "Food, beverages, agricultural inputs and chemicals",
+          "text": "Batch and expiry control, first-expired-first-out picking, and batch quarantine and blocking."
+        },
+        {
+          "title": "Technical services and maintenance",
+          "text": "Service and maintenance orders with recorded materials and hours."
+        },
+        {
+          "title": "Educational institutions",
+          "text": "Logistics, administrative and financial management for the institution, and hands-on student training in business processes."
+        },
+        {
+          "title": "Groups in Colombia and Venezuela",
+          "text": "Several companies in one system, each with its own jurisdiction, taxes and currency."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Educational institutions",
+      "title": "Novix ERP for schools, institutes and universities",
+      "paragraphs": [
+        "Logistics, administrative and financial management: purchase requisitions with approval and budget control; a storeroom for supplies, stationery and teaching materials with deliveries by cost center (site, program or department); accounting, treasury, bank reconciliation and budgeting, with control over who approves each expense.",
+        "Teaching tool: accounting, logistics, administration and industrial engineering programs can practice with a real ERP, purchasing, receiving, inspecting, selling, shipping, invoicing in a test environment and posting entries, to see how each transaction affects the others. Roles let each student take on a position, and the audit log shows who carried out each transaction.",
+        "Novix ERP does not manage academic processes such as enrollment, grades or tuition."
+      ]
+    },
+    {
+      "eyebrow": "User experience",
+      "title": "Designed for daily work",
+      "items": [
+        {
+          "title": "From the browser",
+          "text": "Nothing to install on each computer; the interface adapts to desktop, tablet and phone."
+        },
+        {
+          "title": "Menu by area and role",
+          "text": "Management, Purchasing, Warehouse, Quality, Sales and logistics, Accounting, Master data and Administration: each user sees only what their role allows."
+        },
+        {
+          "title": "Status-guided workflows",
+          "text": "Each document shows only the actions that are valid for its status: submit, approve, receive, invoice or void with a reason."
+        },
+        {
+          "title": "Multiple companies and sites",
+          "text": "A single login for every company in the group, with the active company always visible in the top bar."
+        },
+        {
+          "title": "Documents ready to send",
+          "text": "PDF and email from the document itself, with a sending history."
+        },
+        {
+          "title": "Start with your own data",
+          "text": "Templates for business partners, items, chart of accounts and opening balances, validated before import."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Novix ERP?",
+      "a": "It is DataSys Latam Group's business management system. It brings together purchasing, inventory, quality, sales, logistics, invoicing, accounting, treasury and KPIs in a single database, with browser access."
+    },
+    {
+      "q": "What kind of company is it designed for?",
+      "a": "For small and medium-sized trading, distribution and industrial companies, and for educational institutions that want to organize their logistics, administrative and financial management. It is especially useful when there are several warehouses or sites, products with batches or expiry dates, or a need for internal control."
+    },
+    {
+      "q": "Does Novix ERP issue electronic invoices valid with DIAN or SENIAT?",
+      "a": "Novix ERP generates, numbers and posts invoices and notes, and is ready to connect with the DIAN-authorized technology provider or the SENIAT-authorized digital printer your company hires. Tax validity depends on that connection, which is configured during implementation."
+    },
+    {
+      "q": "Does it work in Colombia and Venezuela?",
+      "a": "Yes. Each company is set up with its country: taxes, withholdings, numbering and reports. For Venezuela it includes VAT books, withholding vouchers and the TXT file for SENIAT; for Colombia, the VAT subledger and the income tax, VAT and ICA withholding certificates. Your accountant should validate the settings and reports before filing them."
+    },
+    {
+      "q": "Is it installed in the cloud or on our servers?",
+      "a": "It can run in the cloud or on your own server. Either way, you use it from the browser."
+    },
+    {
+      "q": "Can I activate only the modules I need?",
+      "a": "Yes. Operational modules are activated per company; for example, a trading company can work without the production module."
+    },
+    {
+      "q": "How do we move our current data to Novix ERP?",
+      "a": "With CSV or Excel templates for business partners, items, chart of accounts and opening balances. The system validates each row before importing it, flags errors so you can correct them, and requires another user to approve opening balances before they are posted."
+    },
+    {
+      "q": "How is the information protected?",
+      "a": "Encrypted passwords, lockout after five failed attempts, sessions that expire, permissions by role, company and site, segregation of duties, approval limits and an audit log. It also supports your organization's corporate sign-in."
+    },
+    {
+      "q": "Is it suitable for schools, institutes or universities?",
+      "a": "Yes, for their logistics, administrative and financial management (purchasing, storeroom, accounting, treasury and budgeting) and as a teaching tool so students can practice real business processes. It does not manage academic processes such as enrollment, grades or tuition."
+    },
+    {
+      "q": "Does it include payroll or CRM?",
+      "a": "No. Novix ERP focuses on operations, logistics and finance. Integrations with other systems are evaluated during the assessment for each project."
+    },
+    {
+      "q": "Is there a mobile app?",
+      "a": "You use it from the browser on your phone or tablet, with an interface that adapts to the screen. It requires an internet connection."
+    },
+    {
+      "q": "How much does Novix ERP cost?",
+      "a": "We don't work with standardized quotes. The price depends on the modules, the number of users, the data migration and the support you need. After a no-obligation assessment, we give you a tailored proposal."
+    }
+  ],
+  "related": [
+    {
+      "label": "Process digitization and automation"
+    },
+    {
+      "label": "ISO 9001 consulting in Colombia"
+    },
+    {
+      "label": "Data analytics for businesses"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "metaTitle": "Digital Transformation for SMEs in Colombia | DataSys",
+  "metaDescription": "Digital transformation for SMEs in Colombia: assessment, phased roadmap and technology to modernize your operation without wasting money.",
+  "eyebrow": "Digital transformation",
+  "h1": "Digital transformation for small and medium-sized businesses",
+  "lead": "Together we design a clear, phased roadmap to modernize your operation with technology: what delivers the greatest return comes first, without buying tools your company doesn't need yet.",
+  "heroImageAlt": "Illuminated city with trails of light representing a company's digital evolution",
+  "primaryCta": "Request an assessment",
+  "whatsappText": "Hello, I'd like a digital transformation roadmap for my company.",
+  "breadcrumb": "Digital transformation",
+  "schema": {
+    "name": "Digital transformation for small and medium-sized businesses",
+    "serviceType": "Digital transformation consulting"
+  },
+  "sections": [
+    {
+      "eyebrow": "What it is",
+      "title": "Digital transformation is not about buying software",
+      "paragraphs": [
+        "It means changing the way your company operates so that it runs on clear processes, reliable information and tools your team actually uses. Technology is the means; the goal is a company that doesn't rely on the memory of two or three people and that makes decisions based on data.",
+        "That is why we don't start with the tool but with your operation: how you sell, produce, invoice and make decisions today. Buying software before organizing the process only makes the disorder faster."
+      ]
+    },
+    {
+      "eyebrow": "Methodology",
+      "title": "How we build your digital transformation roadmap",
+      "items": [
+        {
+          "title": "Maturity assessment",
+          "text": "We evaluate processes, systems, data, infrastructure and team to find out what stage your company is at."
+        },
+        {
+          "title": "Priorities",
+          "text": "We identify the problems that cost you the most time, money or customers and rank them by impact and effort."
+        },
+        {
+          "title": "Phased roadmap",
+          "text": "A plan with stages, responsibilities, estimated investment and expected results for each phase."
+        },
+        {
+          "title": "Implementation",
+          "text": "We carry out each phase with your team: processes, software, integration, data or infrastructure."
+        },
+        {
+          "title": "Change management",
+          "text": "We train and support your people, because they are the ones who drive the transformation, not the tool."
+        },
+        {
+          "title": "Measurement and adjustment",
+          "text": "We measure the results of each phase and adjust the plan before investing in the next one."
+        }
+      ]
+    },
+    {
+      "eyebrow": "What we modernize",
+      "title": "The key areas of your company's digital transformation",
+      "items": [
+        {
+          "title": "Processes",
+          "text": "We organize and standardize processes using ISO principles before digitizing them."
+        },
+        {
+          "title": "Systems and software",
+          "text": "ERP, custom platforms and integration of the systems you already use."
+        },
+        {
+          "title": "Data and decisions",
+          "text": "KPI dashboards so management can decide with timely information."
+        },
+        {
+          "title": "Cloud infrastructure",
+          "text": "Hosting, virtual servers and data backup, with security as a requirement."
+        },
+        {
+          "title": "Digital presence",
+          "text": "Websites that generate customers and that Google and AI assistants can read."
+        },
+        {
+          "title": "People and culture",
+          "text": "Tailored training so your team adopts the new ways of working."
+        }
+      ]
+    },
+    {
+      "eyebrow": "First step",
+      "title": "Not sure where to start your digital transformation?",
+      "paragraphs": [
+        "The first step is to organize your processes. In about 10 minutes, the free ISO 9001 self-assessment shows you the maturity level of your management system, your compliance with each clause of the standard and a prioritized action plan to get started."
+      ],
+      "link": {
+        "label": "Take the free self-assessment"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is digital transformation for a small or medium-sized business?",
+      "a": "It means modernizing the way the company operates, with clear processes, reliable information and tools the team uses, so it can grow without depending on a few people and make data-driven decisions. Technology is the means, not the end."
+    },
+    {
+      "q": "Where does a company's digital transformation begin?",
+      "a": "With an assessment of how it operates today and which problems cost it the most. That leads to a phased roadmap that starts with what delivers the greatest return. Buying software before organizing the process only makes the disorder faster."
+    },
+    {
+      "q": "How much does digital transformation cost?",
+      "a": "@precio"
+    },
+    {
+      "q": "How long does digital transformation take?",
+      "a": "It depends on your starting point and the scope. That is why the roadmap is divided into short phases, each with measurable results, so you see value from the first stage and decide whether to continue."
+    },
+    {
+      "q": "Do I have to replace all my systems?",
+      "a": "No. We build on what works and integrate what you already have; we only recommend replacing a tool when the change offers a clear return."
+    }
+  ],
+  "related": [
+    {
+      "label": "Process digitization and automation"
+    },
+    {
+      "label": "Novix ERP: business management software"
+    },
+    {
+      "label": "IT governance for businesses"
+    }
+  ]
+}

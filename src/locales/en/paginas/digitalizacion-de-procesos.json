@@ -1,0 +1,420 @@
+{
+  "metaTitle": "Process Digitization for SMEs | DataSys Latam",
+  "metaDescription": "Process digitization and automation for SMEs in Colombia and Latin America: organize your information and control your operation. Request an assessment.",
+  "metaKeywords": [
+    "process digitization for small businesses",
+    "business process digitization",
+    "business digitization services",
+    "process automation for small companies",
+    "digital transformation for SMEs",
+    "business process optimization",
+    "administrative process digitization",
+    "business task automation",
+    "digital solutions for small businesses",
+    "digital transformation consulting"
+  ],
+  "shareImage": {
+    "alt": "DataSys Latam Group: process digitization for small and medium-sized businesses, from spreadsheet to tracking platform"
+  },
+  "eyebrow": "Process digitization for small and medium-sized businesses",
+  "h1": "We improve how growing businesses do and control their work",
+  "lead": "We help you cut repetitive tasks, organize information and know what is happening in your operation. We start with an assessment of your processes and, based on it, propose the right solution for your company.",
+  "heroImageAlt": "Company team reviewing operations on a screen, with a process map and automated tasks",
+  "heroHighlights": [
+    "We identify what takes up your time",
+    "We digitize with the right tool",
+    "We improve control of your operation"
+  ],
+  "primaryCta": "Request an assessment",
+  "secondaryCta": {
+    "label": "See how it works"
+  },
+  "whatsappText": "Hello, I'd like to digitize and automate processes in my company.",
+  "leadNeedsLabel": "Which process would you like to digitize?",
+  "leadNeeds": [
+    "Administrative",
+    "Commercial",
+    "Operational",
+    "Inventory and purchasing",
+    "Document management and quality",
+    "Other"
+  ],
+  "leadSubmitLabel": "Request an assessment",
+  "leadTitle": "Request your process assessment",
+  "leadText": "Tell us which process takes up most of your team's time. We will contact you to learn how your company operates and then present a proposal with the solution, scope, stages and timelines, with no obligation.",
+  "breadcrumb": "Process digitization",
+  "schema": {
+    "name": "Process digitization and automation",
+    "serviceType": "Business process digitization and automation",
+    "offers": [
+      {
+        "name": "Process assessment",
+        "description": "Analysis of how the company operates to identify manual activities, difficulties and opportunities for digitization."
+      },
+      {
+        "name": "Digital solution design",
+        "description": "Definition of the improved process and selection of the right technology tools."
+      },
+      {
+        "name": "Process digitization and automation",
+        "description": "Implementation of solutions to manage information, organize activities and automate tasks when technically feasible."
+      },
+      {
+        "name": "Support and continual improvement",
+        "description": "Support with adopting the solutions and identifying new opportunities for optimization."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "eyebrow": "Does this sound familiar?",
+      "title": "Does your company still work manually?",
+      "questions": [
+        "Do you control your inventory in Excel files?",
+        "Do you record purchases, sales or services by hand?",
+        "Do you rely on emails and messages to follow up on activities?",
+        "Do you waste time looking for documents and information?",
+        "Do your employees enter the same record several times?",
+        "Do you find it hard to know the status of pending tasks?",
+        "Do you have to consolidate several files to prepare a report?",
+        "If someone key is away, does nobody know the status of an order or request?"
+      ],
+      "closing": "These problems don't necessarily call for more staff or more work. Often what they need is better organized processes and the right digital tools."
+    },
+    {
+      "eyebrow": "The first step",
+      "title": "It all starts with an assessment of your processes",
+      "text": "Before talking about technology, we get to know your operation: how your team works, where time is lost and what keeps you from being in control. Based on that, we propose a solution with a defined scope.",
+      "points": [
+        "Conversation about how your company operates",
+        "Manual tasks and bottlenecks identified",
+        "Proposal with solution, scope, stages and timelines",
+        "No commercial commitment"
+      ],
+      "primary": "Request a process assessment",
+      "secondary": "Talk to an advisor"
+    },
+    {
+      "eyebrow": "What we digitize",
+      "title": "Which processes can we digitize in your company?",
+      "intro": "We organize solutions by area. These are examples of processes that any small or medium-sized business will recognize from its daily work:",
+      "items": [
+        {
+          "title": "Administrative processes",
+          "text": "Fewer emails and less paper to run the office day to day.",
+          "points": [
+            "Internal request management",
+            "Activity control and tracking",
+            "Document and record management",
+            "Report preparation and consolidation",
+            "Control of tasks and owners",
+            "Approval workflows"
+          ]
+        },
+        {
+          "title": "Commercial processes",
+          "text": "Customers, quotes and orders with proper follow-up, without relying on each salesperson's memory.",
+          "points": [
+            "Customer records and follow-up",
+            "Quote management",
+            "Sales opportunity tracking",
+            "Order control",
+            "Service request records",
+            "Tracking of commitments to customers"
+          ]
+        },
+        {
+          "title": "Operational processes",
+          "text": "Work orders, services and deliveries with clear ownership and traceability.",
+          "points": [
+            "Records of operational activities",
+            "Work order control",
+            "Service and delivery tracking",
+            "Incident management",
+            "Control of resources and activities",
+            "Traceability of operations"
+          ]
+        },
+        {
+          "title": "Inventory and purchasing",
+          "text": "Up-to-date stock and documented purchases, with no guesswork.",
+          "points": [
+            "Records of goods in and out",
+            "Stock control",
+            "Purchase requisitions",
+            "Order tracking",
+            "Supplier control",
+            "Records of inventory movements"
+          ],
+          "linkLabel": "Discover Novix ERP"
+        },
+        {
+          "title": "Document management and quality",
+          "text": "Documents, records and KPIs organized and ready for an audit.",
+          "points": [
+            "Document organization",
+            "Version control",
+            "Form and record management",
+            "Procedure tracking",
+            "Nonconformity records",
+            "Corrective action tracking",
+            "Control of management KPIs"
+          ],
+          "linkLabel": "Discover Governex"
+        }
+      ],
+      "note": "Every company is different: we select the processes and features according to your needs. Not every business needs to digitize the same processes or implement everything at once."
+    },
+    {
+      "eyebrow": "Before and after",
+      "title": "How do we transform your processes?",
+      "intro": "This is how daily work changes when a process goes digital:",
+      "items": [
+        {
+          "title": "Internal requests",
+          "before": "An employee receives the request by email, records it in Excel, asks colleagues how it is going and then consolidates everything in a report.",
+          "after": "The request is recorded on a platform, assigned to an owner and its status updated, and the information is ready for follow-up and reports."
+        },
+        {
+          "title": "Inventory",
+          "before": "Goods in and out are noted in a spreadsheet when there is time, and stock is confirmed by counting in the warehouse.",
+          "after": "Every movement is recorded as it happens, stock can be checked online and minimum stock alerts can be configured."
+        },
+        {
+          "title": "Purchasing",
+          "before": "The purchase request is made on WhatsApp and approved verbally, and later nobody knows who authorized it.",
+          "after": "The request goes through an approval workflow with defined owners and is recorded with its supporting documents."
+        },
+        {
+          "title": "Sales and quotes",
+          "before": "Quotes live in each salesperson's inbox and follow-up depends on their memory.",
+          "after": "Every quote is recorded with its status and follow-up date, visible to whoever needs it."
+        },
+        {
+          "title": "Document management",
+          "before": "There are several versions of the same procedure in folders and emails, and nobody knows which one is current.",
+          "after": "Documents are in one place, with their current version, their owner and role-based access."
+        },
+        {
+          "title": "Activity tracking",
+          "before": "Tasks are handed out in meetings and messages, and finding out what is pending means asking people one by one.",
+          "after": "Every task has an owner, a date and a status, and a dashboard shows what is pending at all times."
+        }
+      ],
+      "note": "Not every process can be fully automated. The level of automation depends on each process: during the assessment, we define what is worth digitizing, what to automate and what should stay in your team's hands."
+    },
+    {
+      "eyebrow": "Our service proposal",
+      "title": "Step-by-step support in four stages",
+      "intro": "We identify what takes up your time, digitize it with the right tool and help you improve control of your operation.",
+      "items": [
+        {
+          "title": "Process assessment",
+          "text": "We analyze how your company works today and identify manual activities, operational difficulties and opportunities for digitization."
+        },
+        {
+          "title": "Digital solution design",
+          "text": "We define how the improved process should work and select the right technology tools for your requirements."
+        },
+        {
+          "title": "Digitization and automation",
+          "text": "We implement solutions to manage information, organize activities, connect tasks and automate operations when technically feasible."
+        },
+        {
+          "title": "Support and continual improvement",
+          "text": "We help your team adopt the solutions and identify new opportunities for optimization."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Technology solutions",
+      "title": "Tools to digitize your company",
+      "intro": "The solution can be simple or more advanced, depending on the scope of your project. The priority is to solve a real need, not to deploy unnecessary technology: whenever possible we build on and integrate what you already use, and develop custom software only when it is needed.",
+      "items": [
+        {
+          "title": "Digital forms",
+          "text": "They replace paper forms and loose sheets to capture information from a computer or phone."
+        },
+        {
+          "title": "Web platforms",
+          "text": "To manage activities, requests and owners from anywhere.",
+          "linkLabel": "View software development"
+        },
+        {
+          "title": "Business information systems",
+          "text": "They centralize data from several areas in a single reliable source."
+        },
+        {
+          "title": "Digital document management",
+          "text": "Documents with their current version, owners and access permissions."
+        },
+        {
+          "title": "Workflows and approvals",
+          "text": "Requests that move from one owner to the next with clear rules and traceability."
+        },
+        {
+          "title": "Automation of repetitive tasks",
+          "text": "Reports, reminders, notifications and data transfers that run on their own."
+        },
+        {
+          "title": "Tool integration",
+          "text": "We connect your accounting system, ERP, website or other tools so nothing is typed twice."
+        },
+        {
+          "title": "Dashboards and KPIs",
+          "text": "Up-to-date information for making decisions without waiting for the monthly report.",
+          "linkLabel": "View data analytics"
+        },
+        {
+          "title": "Artificial intelligence assistants",
+          "text": "To look up information or support processes, when they add real value.",
+          "linkLabel": "View AI for businesses"
+        }
+      ]
+    },
+    {
+      "eyebrow": "Benefits",
+      "title": "Benefits of digitizing your company's processes",
+      "items": [
+        "Fewer manual and repetitive activities",
+        "Better organized information",
+        "Greater traceability of operations",
+        "Fewer errors from duplicate records",
+        "More timely follow-up on activities",
+        "Better coordination among employees",
+        "Information at hand for decision-making",
+        "Greater control over operations",
+        "Organized processes that enable growth"
+      ]
+    },
+    {
+      "eyebrow": "Digitization sized for smaller companies",
+      "title": "Start with the process that takes the most time and effort",
+      "intro": "There is no need to digitize the whole company at once. We help you prioritize and move forward in gradual projects, at the pace of your operation and your investment capacity.",
+      "items": [
+        {
+          "name": "Starter level",
+          "title": "Digital records and documents",
+          "text": "Forms, records and documents that leave paper and loose sheets behind and become organized and available."
+        },
+        {
+          "name": "Intermediate level",
+          "title": "Organized, trackable processes",
+          "text": "Defined processes, assigned owners and control over the status of each activity."
+        },
+        {
+          "name": "Advanced level",
+          "title": "Automation and integration",
+          "text": "Automated workflows, integrated systems, KPIs and intelligent solutions."
+        }
+      ],
+      "note": "These levels are indicative: the scope of each project is defined during your company's assessment."
+    },
+    {
+      "eyebrow": "Why DataSys",
+      "title": "Why choose DataSys Latam Group?",
+      "intro": "We are not here to sell you tools you don't need: we identify what your company needs to improve and how technology can help.",
+      "items": [
+        {
+          "title": "We understand your processes",
+          "text": "We analyze how your company works today before proposing any tool."
+        },
+        {
+          "title": "First we organize, then we automate",
+          "text": "We combine ISO-based process management with technology, so the tool solves the right problem."
+        },
+        {
+          "title": "Tailored to each business",
+          "text": "Solutions adapted to your size, your operation and your investment capacity."
+        },
+        {
+          "title": "A practical approach",
+          "text": "We start with what takes up most of your time and solve specific business problems."
+        },
+        {
+          "title": "Support during implementation",
+          "text": "We involve your team from the design stage and train them so they adopt the tools."
+        },
+        {
+          "title": "Solutions that grow with you",
+          "text": "Gradual digitization according to your priorities, with solutions that evolve as your organization grows."
+        }
+      ]
+    },
+    {
+      "title": "Your company doesn't have to keep working the way it always has",
+      "text": "Let's identify together which processes you can digitize to improve the organization, control and efficiency of your business. At DataSys, we help you take the next step toward more digital management.",
+      "primary": "Request a process assessment",
+      "secondary": "Talk to an advisor"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does it mean to digitize a company's processes?",
+      "a": "It means moving information and activities from paper, email or loose spreadsheets to digital tools where they are organized, with owners and follow-up. Automation is the next step: having those tools carry out repetitive tasks on their own."
+    },
+    {
+      "q": "Can a small company implement digitization solutions?",
+      "a": "Yes. Digitization is not just for large companies: you can start with simple solutions, such as digital forms or a tracking board, and move forward in stages according to your priorities and budget."
+    },
+    {
+      "q": "Which processes in my business can I digitize?",
+      "a": "Administrative, commercial, operational, inventory and purchasing, and document management and quality processes, among others. During the assessment, we identify which ones create the most manual work and where digitization contributes most."
+    },
+    {
+      "q": "Do I need to replace all my current systems?",
+      "a": "Not necessarily. Whenever possible, we integrate and build on the tools your company already has; we only recommend replacing them when the change brings a clear benefit."
+    },
+    {
+      "q": "Can I start by digitizing just one process?",
+      "a": "Yes, and it is usually the best approach: start with the process that takes the most time or causes the most errors, check the results and move on to the next one. If you don't know where to start, the free 10-minute ISO 9001 self-assessment shows you how organized your processes are and what to prioritize."
+    },
+    {
+      "q": "Is it possible to digitize processes I currently manage in Excel?",
+      "a": "Yes, it is one of the most common cases. We move those spreadsheets to a tool with centralized data, validations, user permissions and reports, and transfer the information you already have."
+    },
+    {
+      "q": "Does digitization make it possible to automate repetitive activities?",
+      "a": "In many cases, yes: reports, reminders, notifications, approvals or data transfers between systems. The level of automation depends on each process, and some tasks are best left to a person."
+    },
+    {
+      "q": "How long can it take to implement a solution?",
+      "a": "It depends on the scope, the complexity of the process and the integrations required. After the assessment, we present a proposal with stages and timelines defined for your case."
+    },
+    {
+      "q": "What investment does it take to digitize a small company's processes?",
+      "a": "@precio"
+    },
+    {
+      "q": "Can DataSys develop a solution adapted to my company's needs?",
+      "a": "Yes. When existing tools don't fit your operation, we develop custom software; and when they do, we help you configure and integrate them."
+    },
+    {
+      "q": "How do we get the team to use the new tools?",
+      "a": "We involve the people who carry out the process from the design stage and train them during implementation. A tool designed with the team is adopted more easily."
+    }
+  ],
+  "related": [
+    {
+      "label": "Take the free 10-minute self-assessment"
+    },
+    {
+      "label": "Digital transformation for small and medium-sized businesses"
+    },
+    {
+      "label": "Custom software development for businesses"
+    },
+    {
+      "label": "Novix ERP: business management software"
+    },
+    {
+      "label": "Governex: software for ISO management systems"
+    },
+    {
+      "label": "ISO 9001 consulting in Colombia"
+    },
+    {
+      "label": "Read: documenting processes without drowning in paperwork"
+    }
+  ]
+}

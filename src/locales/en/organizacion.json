@@ -1,0 +1,31 @@
+{
+  "description": "Consulting and implementation of ISO 9001, 14001, 45001, 27001, 22301 and 21001 management systems, custom software development, artificial intelligence, data analytics, process digitization, digital transformation, IT governance, websites and SEO for companies in Barranquilla, Colombia and Latin America.",
+  "contactPoint": { "contactType": "sales", "areaServed": ["CO", "Latin America"] },
+  "areaServed": [{ "name": "Barranquilla" }, { "name": "Colombia" }, { "name": "Latin America" }],
+  "founder": {
+    "jobTitle": "Founder",
+    "description": "Industrial engineer with a master's degree in Business Management and a graduate specialization in Human Talent Management, with 26 years of experience in engineering and management systems."
+  },
+  "knowsAbout": ["ISO 9001", "ISO 14001", "ISO 45001", "ISO 27001", "ISO 22301", "ISO 21001", "ISO 31000", "Management systems", "Software development", "Artificial intelligence", "Data analytics", "Process digitization", "Process automation", "Digital transformation", "IT governance", "Information security", "Personal data protection", "SEO"],
+  "hasOfferCatalog": {
+    "name": "Services",
+    "itemListElement": [
+      {
+        "itemOffered": {
+          "name": "ISO management system consulting",
+          "serviceType": "Consulting and implementation of ISO standards",
+          "description": "Implementation, maintenance and improvement of ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 22301 and ISO 21001 management systems, internal auditing and preparation for certification by an independent certification body.",
+          "areaServed": [{ "name": "Barranquilla" }, { "name": "Colombia" }, { "name": "Latin America" }]
+        }
+      },
+      { "itemOffered": { "name": "Custom software development for businesses" } },
+      { "itemOffered": { "name": "Artificial intelligence for businesses" } },
+      { "itemOffered": { "name": "Data analytics for businesses" } },
+      { "itemOffered": { "name": "Process digitization and automation" } },
+      { "itemOffered": { "name": "Digital transformation for small and medium-sized businesses" } },
+      { "itemOffered": { "name": "IT governance for businesses" } },
+      { "itemOffered": { "name": "Websites and SEO" } },
+      { "itemOffered": { "name": "Training and workshops on management systems" } }
+    ]
+  }
+}

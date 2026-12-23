@@ -1,4 +1,6 @@
 import empresario from "@/assets/hero-empresario.webp";
+import { useI18n } from "@/i18n/context";
+import { highlight } from "@/i18n/highlight";
 import { heroBtnBlue, heroBtnOutline } from "./heroButtons";
 
 /** Fondo de la diapositiva 2. La imagen es pequeña (508×576): en escritorio ocupa solo el lado derecho para no ampliarla demasiado. */
@@ -13,18 +15,21 @@ export const PremiumBackground = () => (
 );
 
 /** Contenido de la diapositiva 2. */
-export const PremiumContent = () => (
-  <div className="max-w-2xl">
-    <p className="label-corp text-electric-400 mb-4">02 — Evolución digital</p>
-    <h2 className="font-heading font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white leading-none tracking-tight mb-6">
-      Impulsamos la evolución <span className="text-[#FF8024]">digital de tu empresa.</span>
-    </h2>
-    <p className="mb-8 text-base md:text-lg text-steel-200 leading-relaxed max-w-lg">
-      Creemos que la transformación digital no consiste simplemente en incorporar nuevas tecnologías. Comienza por comprender las necesidades reales de cada organización y convertirlas en soluciones que generen valor.
-    </p>
-    <div className="flex flex-wrap gap-4">
-      <a href="#soluciones" className={heroBtnBlue}>Conocer nuestras soluciones</a>
-      <a href="#contacto" className={heroBtnOutline}>Hablemos de su proyecto</a>
+export const PremiumContent = () => {
+  const { premium } = useI18n().t.hero;
+  return (
+    <div className="max-w-2xl">
+      <p className="label-corp text-electric-400 mb-4">{premium.eyebrow}</p>
+      <h2 className="font-heading font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white leading-none tracking-tight mb-6">
+        {highlight(premium.title, "text-[#FF8024]")}
+      </h2>
+      <p className="mb-8 text-base md:text-lg text-steel-200 leading-relaxed max-w-lg">
+        {premium.text}
+      </p>
+      <div className="flex flex-wrap gap-4">
+        <a href="#soluciones" className={heroBtnBlue}>{premium.solutions}</a>
+        <a href="#contacto" className={heroBtnOutline}>{premium.contact}</a>
+      </div>
     </div>
-  </div>
-);
+  );
+};

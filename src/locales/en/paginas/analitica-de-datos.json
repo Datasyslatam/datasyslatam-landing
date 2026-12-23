@@ -1,0 +1,422 @@
+{
+  "metaTitle": "Data Analytics and Dashboards for SMEs | DataSys",
+  "metaDescription": "Data analytics for small and medium-sized businesses in Colombia and Latin America: dashboards, KPIs and reports for informed decisions. Request an assessment.",
+  "metaKeywords": [
+    "data analytics for small businesses",
+    "business data analytics",
+    "data analysis for companies",
+    "business intelligence for SMEs",
+    "business intelligence for companies",
+    "business dashboards",
+    "management dashboards",
+    "key performance indicators",
+    "sales and commercial data analysis",
+    "data-driven decision making",
+    "data analytics consulting"
+  ],
+  "shareImage": {
+    "alt": "DataSys Latam Group: data analytics for small and medium-sized businesses, with a sample sales dashboard"
+  },
+  "eyebrow": "Data analytics for small and medium-sized businesses",
+  "h1": "Your data has answers. We help you find them",
+  "lead": "Turn your company's data into strategic information. We analyze your sales, purchasing, inventory and operations to create KPIs and dashboards that help you understand your business and make better decisions.",
+  "heroImageAlt": "Company manager reviewing a KPI dashboard with sales, targets and inventory on a computer",
+  "heroHighlights": [
+    "We organize your data",
+    "We analyze your information",
+    "We make decisions easier"
+  ],
+  "primaryCta": "Request a data assessment",
+  "secondaryCta": {
+    "label": "Explore our solutions"
+  },
+  "whatsappText": "Hello, I'm interested in data analytics and a KPI dashboard for my company.",
+  "leadNeedsLabel": "Area of interest",
+  "leadNeeds": [
+    "Sales and commercial management",
+    "Finance and administration",
+    "Inventory and purchasing",
+    "Operations and processes",
+    "Key performance indicators",
+    "Management dashboard",
+    "Other"
+  ],
+  "leadSubmitLabel": "Request a data assessment",
+  "leadTitle": "Request your data assessment",
+  "leadText": "Tell us which information you would like to understand better. We will contact you to review your data and then present a proposal with the KPIs, scope, stages and timelines, with no obligation.",
+  "breadcrumb": "Data analytics",
+  "schema": {
+    "name": "Data analytics for businesses",
+    "serviceType": "Data analytics and business intelligence",
+    "offers": [
+      {
+        "name": "Data organization and analysis",
+        "description": "Data consolidation, cleaning and organization, periodic reports and basic KPIs for companies that work with Excel and scattered files."
+      },
+      {
+        "name": "Business intelligence",
+        "description": "Interactive dashboards, KPIs, dynamic reports and integration of data sources."
+      },
+      {
+        "name": "Advanced analytics",
+        "description": "Trend analysis, segmentation, forecasting models and anomaly detection, when the data allows it."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "eyebrow": "Does this sound familiar?",
+      "title": "Are you making the most of your company's data?",
+      "questions": [
+        "Do you know which of your products or services sell best?",
+        "Can you see how your sales change from month to month?",
+        "Do you know which customers generate the most business?",
+        "Do you have a clear picture of how your inventory behaves?",
+        "Can you easily identify the expenses that affect your operation most?",
+        "Do you know whether you are meeting your sales targets?",
+        "Do you have to combine several Excel files to prepare a report?",
+        "Can you check your business KPIs without waiting for someone to prepare a report?"
+      ],
+      "closing": "Your company generates data every day. The real value lies in knowing how to interpret it and use it to make decisions."
+    },
+    {
+      "eyebrow": "The first step",
+      "title": "It all starts with an assessment of your data",
+      "text": "We review what information your company has, where it is and which questions management needs to answer. Based on that, we propose the right KPIs, reports or dashboards, with a defined scope.",
+      "points": [
+        "Review of your sources: Excel, systems and databases",
+        "Business questions and priority KPIs",
+        "Proposal with scope, stages and timelines",
+        "No commercial commitment"
+      ],
+      "primary": "Request a data assessment",
+      "secondary": "Talk to an advisor"
+    },
+    {
+      "eyebrow": "What we analyze",
+      "title": "What can we analyze in your company?",
+      "intro": "We organize analytics by area, according to the decisions you need to make:",
+      "items": [
+        {
+          "title": "Sales and commercial analytics",
+          "text": "Understand your company's commercial performance.",
+          "points": [
+            "Sales trends by period",
+            "Sales by product and service",
+            "Sales by customer",
+            "Comparison of commercial results",
+            "Performance against targets",
+            "Analysis of sales opportunities",
+            "Demand patterns",
+            "Sales trends"
+          ]
+        },
+        {
+          "title": "Financial and administrative analytics",
+          "text": "Understand how your financial and administrative resources are performing.",
+          "points": [
+            "Revenue and expense analysis",
+            "Budget tracking and execution",
+            "Comparison of financial periods",
+            "Cost analysis",
+            "Accounts receivable and payable, when the data exists",
+            "Administrative KPIs"
+          ]
+        },
+        {
+          "title": "Inventory and purchasing analytics",
+          "text": "Analyze the movement of your stock and your purchases.",
+          "points": [
+            "Inventory turnover",
+            "Fastest-moving products",
+            "Stock and inventory levels",
+            "Consumption trends",
+            "Purchasing and supplier patterns",
+            "Slow-moving products",
+            "Acquisition costs"
+          ]
+        },
+        {
+          "title": "Operations and process analytics",
+          "text": "Track the performance of your company's activities.",
+          "points": [
+            "Completion of activities",
+            "Response and execution times",
+            "Work order tracking",
+            "Productivity KPIs",
+            "Pending activities",
+            "Incident analysis",
+            "Operational goals"
+          ],
+          "linkLabel": "View process digitization"
+        },
+        {
+          "title": "Customer analytics",
+          "text": "Get to know your customers and how they buy.",
+          "points": [
+            "Purchase frequency",
+            "Customer behavior",
+            "Segmentation by commercial criteria",
+            "Repeat customers",
+            "Consumption trends",
+            "Tracking of business relationships"
+          ]
+        }
+      ],
+      "note": "The analyses that are possible depend on the information available: its quality, structure and level of detail. Financial analytics is supporting information and does not replace specialized accounting, financial or tax advice."
+    },
+    {
+      "eyebrow": "How we work",
+      "title": "From data to decisions",
+      "intro": "We organize your data, analyze your information and make decisions easier, in four stages:",
+      "flow": [
+        "Data",
+        "Analysis",
+        "Information",
+        "Decisions"
+      ],
+      "items": [
+        {
+          "title": "We collect and organize the data",
+          "text": "We identify your company's information sources: Excel files, administrative systems, databases and other available sources."
+        },
+        {
+          "title": "We process and analyze the information",
+          "text": "We organize the data, check its consistency and analyze it to identify relevant patterns, trends and relationships."
+        },
+        {
+          "title": "We visualize the results",
+          "text": "We build reports, KPIs and dashboards that make the information easier to interpret."
+        },
+        {
+          "title": "We support decision-making",
+          "text": "We help you interpret the results so you can spot opportunities for improvement and back up your decisions."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Dashboards and KPIs",
+      "title": "See what is happening in your company and understand where it is heading",
+      "intro": "A dashboard brings the KPIs management needs together on a single screen, up to date and easy to read. With it you can:",
+      "points": [
+        "Check KPIs from different areas",
+        "Compare results between periods",
+        "Identify trends",
+        "Detect deviations from targets",
+        "Analyze information with filters",
+        "Consolidate information from different sources",
+        "Present results to management with ease"
+      ],
+      "imageAlt": "Illustrative example with fictitious data of an executive dashboard showing sales, expenses against budget, inventory turnover and detected deviations"
+    },
+    {
+      "eyebrow": "Dashboard examples",
+      "title": "Dashboards for every area of your company",
+      "items": [
+        {
+          "title": "Executive dashboard",
+          "text": "The key indicators from every area in a single view, for management."
+        },
+        {
+          "title": "Sales dashboard",
+          "text": "Sales, targets, customers and products, with filters by period, site or salesperson."
+        },
+        {
+          "title": "Financial dashboard",
+          "text": "Revenue, expenses, budget and costs compared across periods."
+        },
+        {
+          "title": "Inventory dashboard",
+          "text": "Stock, turnover, slow-moving products and purchases."
+        },
+        {
+          "title": "Operations dashboard",
+          "text": "Completion of activities, response times and work orders."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Data analytics solutions for small and medium-sized businesses",
+      "title": "A solution to match your company's maturity",
+      "intro": "You don't need complex technology infrastructure to get started: each level builds on what your company already has.",
+      "items": [
+        {
+          "name": "Level 1",
+          "title": "Data organization and analysis",
+          "text": "For companies that work mainly with Excel and scattered files.",
+          "points": [
+            "Information consolidation",
+            "Data cleaning and organization",
+            "Periodic reports",
+            "Basic KPIs",
+            "Comparative analysis"
+          ]
+        },
+        {
+          "name": "Level 2",
+          "title": "Business intelligence (BI)",
+          "text": "For companies that need to visualize and monitor their results.",
+          "points": [
+            "Interactive dashboards",
+            "Management KPIs",
+            "Dynamic reports",
+            "Integration of data sources",
+            "Target tracking",
+            "Multidimensional analysis"
+          ]
+        },
+        {
+          "name": "Level 3",
+          "title": "Advanced analytics",
+          "text": "For organizations that need deeper analysis and have enough information.",
+          "points": [
+            "Identification of patterns and trends",
+            "Information segmentation",
+            "Forecasting models",
+            "Anomaly detection",
+            "Artificial intelligence and machine learning"
+          ]
+        }
+      ],
+      "note": "Advanced analytics first requires an evaluation of the availability, quality and volume of your data. We only propose it when it is technically feasible and adds value to your company."
+    },
+    {
+      "eyebrow": "Technology",
+      "title": "Technology at the service of your decisions",
+      "intro": "We choose the technology to fit your need, not the other way around, and whenever possible we build on the tools your company already has. These are the ones we use in our projects:",
+      "chips": [
+        "Excel",
+        "Power BI",
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "Python",
+        "Machine learning",
+        "OpenAI"
+      ]
+    },
+    {
+      "eyebrow": "Benefits",
+      "title": "Benefits of data analytics for your business",
+      "items": [
+        "Greater visibility into how the business is performing",
+        "Organized, centralized information",
+        "Less reliance on manual reports",
+        "Timely tracking of KPIs",
+        "Better understanding of sales, costs and operations",
+        "Identification of commercial opportunities",
+        "Detection of deviations and relevant patterns",
+        "Greater ability to assess progress toward goals",
+        "Decisions backed by information"
+      ],
+      "note": "Data analytics does not guarantee financial results on its own: its value depends on the quality of the information, how it is interpreted and the decisions made with it."
+    },
+    {
+      "eyebrow": "Why DataSys",
+      "title": "Why choose DataSys Latam Group?",
+      "intro": "We don't just hand you charts or reports: we help you understand your business through information.",
+      "items": [
+        {
+          "title": "We understand your business",
+          "text": "We start from the decisions management makes and the questions it needs to answer."
+        },
+        {
+          "title": "The right KPIs first",
+          "text": "We define what to measure with the rigor that ISO management systems call for, and then we build the dashboard."
+        },
+        {
+          "title": "A practical approach for smaller companies",
+          "text": "Useful day-to-day information, without jargon or reports nobody reads."
+        },
+        {
+          "title": "Technology and business management",
+          "text": "We combine process knowledge with technology so that every figure makes sense for the business."
+        },
+        {
+          "title": "Support with interpretation",
+          "text": "We help you read the results and turn them into action."
+        },
+        {
+          "title": "Solutions that evolve",
+          "text": "Start with the basics and add sources, KPIs and analysis as your company grows."
+        }
+      ]
+    },
+    {
+      "title": "Stop accumulating data. Start using it to grow your business",
+      "text": "At DataSys, we help you discover the value of the information your company generates. Let's identify which data you need to analyze and how to turn it into useful KPIs for better decisions.",
+      "primary": "Request a data assessment",
+      "secondary": "Talk to an advisor"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is data analytics and how can it help my company?",
+      "a": "It means organizing and analyzing the data your business generates (sales, purchasing, inventory and operations) to turn it into useful information. It helps you know what is happening, why, and where there are opportunities for improvement, so you can decide based on information and not just intuition."
+    },
+    {
+      "q": "Can a small or medium-sized business implement data analytics solutions?",
+      "a": "Yes. You don't need complex technology infrastructure: you can start with the data you already have in Excel or in your accounting system, with a few key indicators, and move forward in stages."
+    },
+    {
+      "q": "Do I need an ERP system to analyze my business data?",
+      "a": "No. An ERP makes analysis easier because it centralizes information, but we also work with Excel files, accounting systems and other sources. If the assessment shows that the way data is recorded limits the analysis, we will tell you."
+    },
+    {
+      "q": "Can I use the Excel files my company currently has?",
+      "a": "Yes, that is the most common starting point. We integrate those files and, if necessary, first organize how the data is recorded so that the KPIs are reliable."
+    },
+    {
+      "q": "What information do I need to start an analytics project?",
+      "a": "The data you already record is enough: sales, purchases, inventory, expenses or activities, in Excel or in your systems. During the assessment, we review what information you have, its quality and which questions it can answer."
+    },
+    {
+      "q": "What is a business dashboard?",
+      "a": "It is a screen that brings together your key business indicators, such as sales, margins, receivables, inventory or productivity, up to date and easy to read. It lets you see in time what you now find out weeks later, when the books are closed."
+    },
+    {
+      "q": "What is the difference between a report and a dashboard?",
+      "a": "A report shows information at one point in time, usually in a document someone prepares. A dashboard updates with the data, lets you filter and compare periods, and shows the KPIs on a single screen, without waiting for someone to put the report together."
+    },
+    {
+      "q": "Can I check my company's KPIs from a phone?",
+      "a": "Yes. Dashboards can be viewed on a computer or a phone, depending on the tool chosen and the permissions defined for each user."
+    },
+    {
+      "q": "Is it possible to integrate information from different systems?",
+      "a": "Yes, when the systems allow the information to be exported or connected to. We combine data from Excel, the accounting system, the ERP and other sources so you can see it on one dashboard."
+    },
+    {
+      "q": "How much does it cost to implement a data analytics solution?",
+      "a": "@precio"
+    },
+    {
+      "q": "Do I need to buy Power BI licenses?",
+      "a": "It depends on the number of users and how the dashboards are shared. During the assessment, we recommend the most cost-effective option for your case, including any tools you already have."
+    },
+    {
+      "q": "Who can see the information on the dashboards?",
+      "a": "We configure access by role: each person sees only the information they need. Information security is part of our values, and we apply it with ISO/IEC 27001 as the reference."
+    }
+  ],
+  "related": [
+    {
+      "label": "Take the free 10-minute self-assessment"
+    },
+    {
+      "label": "Process digitization for small and medium-sized businesses"
+    },
+    {
+      "label": "Artificial intelligence for businesses"
+    },
+    {
+      "label": "Custom software development for businesses"
+    },
+    {
+      "label": "Novix ERP: business management software"
+    },
+    {
+      "label": "ISO 9001 consulting in Colombia"
+    }
+  ]
+}
