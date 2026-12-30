@@ -33,7 +33,7 @@ npm run check:i18n   # avisa si falta un texto, sobra uno o quedó sin traducir
 npm run build        # hace la misma comprobación y falla si los idiomas no coinciden
 ```
 
-La foto de la primera diapositiva lleva rótulos dentro de la imagen, así que hay una por idioma (`src/components/heroPhoto.ts`).
+Las fotos del inicio no llevan textos dentro de la imagen, así que son las mismas en todos los idiomas (`src/components/heroPhoto.ts`).
 
 ## Artículos del blog
 
@@ -57,11 +57,10 @@ Si es un **producto**, en lugar del paso 3 agréguelo a `PRODUCT_IDS` (`src/i18n
 1. `src/i18n/config.ts`: una entrada en `LANGUAGES` (`label`, `name`, `locale`, `ogLocale` y `prefix: "/pt"`). TypeScript señalará lo que falte.
 2. `src/i18n/paths.ts`: la ruta `pt` de cada página.
 3. `src/locales/pt/`: copie la carpeta `en` completa y traduzca sus archivos.
-4. `src/components/heroPhoto.ts`: la foto del inicio (puede reutilizar una existente).
-5. `server/chat.mjs`: una entrada en `LANGUAGES` con las instrucciones del asistente.
-6. `index.html`: agregue el idioma en `inLanguage`.
-7. Artículos traducidos, si los hay, en `content/blog/pt/`.
-8. `npm run build`. El selector, el sitemap, `hreflang` y los RSS lo incluyen sin más cambios.
+4. `server/chat.mjs`: una entrada en `LANGUAGES` con las instrucciones del asistente.
+5. `index.html`: agregue el idioma en `inLanguage`.
+6. Artículos traducidos, si los hay, en `content/blog/pt/`.
+7. `npm run build`. El selector, el sitemap, `hreflang` y los RSS lo incluyen sin más cambios.
 
 ## Textos legales
 
@@ -74,7 +73,7 @@ La autorización de datos en inglés es una **traducción de cortesía**: el for
 - `src/i18n/`: `config.ts` (idiomas), `paths.ts` (rutas), `texts.ts` (carga de textos), `context.tsx`, `preference.ts` (preferencia y posición), `merge.ts` y `highlight.tsx`.
 - `src/locales/es/` y `src/locales/en/`: todos los textos.
 - `content/blog/en/`: los 14 artículos en inglés.
-- `src/components/LanguageSwitcher.tsx`, `src/components/heroPhoto.ts` y las fotos `src/assets/hero-procesos-datasys-en.webp` y `-movil-en.webp`.
+- `src/components/LanguageSwitcher.tsx`.
 - `public/idioma.js`, `scripts/check-i18n.mjs` y este documento.
 
 **Modificados**

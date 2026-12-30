@@ -81,18 +81,7 @@
       "title": "Su empresa ya creció. Ahora hagamos que __funcione sin depender de usted.__",
       "text": "Primero ordenamos sus procesos con criterio ISO. Después los automatizamos con software, ERP y web a la medida. Así usted deja de apagar incendios y decide con datos.",
       "cta": "Descubra en 10 minutos su nivel en ISO 9001",
-      "whatsappText": "Hola, quisiera ordenar y automatizar los procesos de mi empresa.",
-      "sample": {
-        "label": "Ejemplo de resultado del autodiagnóstico",
-        "eyebrow": "Ejemplo de resultado",
-        "badge": "Autodiagnóstico",
-        "level": "Nivel de madurez: __En desarrollo__",
-        "compliance": "33% de cumplimiento ISO 9001:2015",
-        "weakTitle": "Capítulos que requieren atención",
-        "chapters": ["10. Mejora", "7. Apoyo", "8. Operación"],
-        "nextStep": "Siguiente paso recomendado:",
-        "nextStepText": "plan de implementación por fases, empezando por los requisitos de prioridad alta."
-      }
+      "whatsappText": "Hola, quisiera ordenar y automatizar los procesos de mi empresa."
     },
     "premium": {
       "eyebrow": "02 — Evolución digital",
@@ -123,6 +112,28 @@
         "text": "Convertimos procesos tradicionales en ecosistemas digitales inteligentes, preparados para evolucionar junto con las organizaciones."
       }
     ]
+  },
+  "diagnosis": {
+    "eyebrow": "Autodiagnóstico ISO 9001 gratuito",
+    "title": "Antes de invertir en certificarse, __sepa en qué nivel está su empresa.__",
+    "text": "Evalúe en unos 10 minutos los 41 requisitos clave de la norma ISO 9001:2015 y reciba un informe como este, con los datos de su empresa.",
+    "benefits": [
+      { "title": "Su nivel de madurez", "text": "Ubique su sistema de gestión en una escala de cinco niveles, de Inicial a Optimizado." },
+      { "title": "Cumplimiento por capítulo", "text": "Vea sus fortalezas y brechas en los capítulos 4 a 10 de la norma." },
+      { "title": "Plan de acción priorizado", "text": "Sepa qué atender primero y descargue el informe en PDF." }
+    ],
+    "note": "Sin costo. Es una herramienta orientativa y no reemplaza una auditoría.",
+    "sample": {
+      "label": "Ejemplo de resultado del autodiagnóstico",
+      "eyebrow": "Ejemplo de resultado",
+      "badge": "Autodiagnóstico",
+      "level": "Nivel de madurez: __En desarrollo__",
+      "compliance": "33% de cumplimiento ISO 9001:2015",
+      "weakTitle": "Capítulos que requieren atención",
+      "chapters": ["10. Mejora", "7. Apoyo", "8. Operación"],
+      "nextStep": "Siguiente paso recomendado:",
+      "nextStepText": "plan de implementación por fases, empezando por los requisitos de prioridad alta."
+    }
   },
   "familiar": {
     "title": "¿Le suena familiar?",
