@@ -5,7 +5,7 @@ import logoImg from "@/assets/logo-datasyslatam.webp";
 import { navLinks, NAV_SECTIONS, type NavKey } from "./navLinks";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useI18n } from "@/i18n/context";
-import { homePath } from "@/i18n/paths";
+import { PRODUCT_IDS, homePath } from "@/i18n/paths";
 import { resolveRoute, type Route } from "@/routes";
 import { useActiveSection } from "@/lib/activeSection";
 
@@ -32,7 +32,7 @@ const SECTION_IDS = Object.keys(NAV_SECTIONS);
 /** Fuera del inicio, el enlace del menú que corresponde a la página actual (blog, servicios, productos). */
 const linkForRoute = (route: Route): NavKey | null => {
   if (route.type === "blog-index" || route.type === "blog-post") return "blog";
-  if (route.type === "landing") return route.id === "governex" || route.id === "novix-erp" ? "products" : "services";
+  if (route.type === "landing") return PRODUCT_IDS.includes(route.id) ? "products" : "services";
   return null;
 };
 

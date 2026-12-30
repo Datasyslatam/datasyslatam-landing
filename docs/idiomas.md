@@ -50,6 +50,8 @@ La foto de la primera diapositiva lleva rótulos dentro de la imagen, así que h
 2. Su ruta en cada idioma, en `LANDING_ROUTES` (`src/i18n/paths.ts`).
 3. Su entrada en el `hasOfferCatalog` de `index.html` y su traducción en `src/locales/en/organizacion.json`.
 
+Si es un **producto**, en lugar del paso 3 agréguelo a `PRODUCT_IDS` (`src/i18n/paths.ts`), a la sección de productos del inicio (`src/components/ProductosSection.tsx`) y a `footer.links` y `products` de `sitio.json`, en los dos idiomas.
+
 ## Agregar un idioma (ejemplo: portugués, `pt`)
 
 1. `src/i18n/config.ts`: una entrada en `LANGUAGES` (`label`, `name`, `locale`, `ogLocale` y `prefix: "/pt"`). TypeScript señalará lo que falte.

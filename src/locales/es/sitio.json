@@ -46,7 +46,8 @@
       "transformacion-digital": "Transformación digital",
       "gobernanza-ti": "Gobernanza de TI",
       "novix-erp": "Novix ERP",
-      "governex": "Governex: software ISO"
+      "governex": "Governex: software ISO",
+      "edunexo": "EduNexo: gestión escolar"
     }
   },
   "errors": {
@@ -246,6 +247,14 @@
       "title": "Gestión empresarial integrada",
       "text": "ERP que conecta compras, inventario, calidad, ventas, despachos y contabilidad en un solo sistema, con cada documento rastreable hasta su asiento contable e indicadores para decidir con datos.",
       "more": "Conocer Novix ERP"
+    },
+    "edunexo": {
+      "badge": "Nuevo",
+      "imageAlt": "EduNexo en el computador y en el celular: asistencia del día para la rectoría y app para las familias",
+      "title": "Gestión escolar para instituciones públicas y privadas",
+      "text": "Plataforma que reúne la operación diaria del colegio y mantiene informada a cada familia, desde el ingreso en la mañana hasta el regreso a casa. Empiece por los módulos que más necesita y sume los demás a su ritmo.",
+      "points": ["Asistencia con carné QR", "Notas y boletines", "Convivencia escolar", "App para las familias", "Transporte y cafetería", "Matrículas y pensiones"],
+      "more": "Conocer EduNexo"
     }
   },
   "tech": {

@@ -87,6 +87,8 @@ const ICONS: Record<LandingIcon, LucideIcon> = {
   education: GraduationCap,
 };
 
+const CARD_COLUMNS = { 2: "", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" };
+
 const Note = ({ text, className = "" }: { text: string; className?: string }) => (
   <p className={`flex gap-2 rounded-xl border border-electric-600/20 bg-electric-600/5 p-4 text-sm leading-relaxed text-[#0b2a5e]/85 ${className}`}>
     <Info className="mt-0.5 h-4 w-4 shrink-0 text-electric-600" aria-hidden="true" />
@@ -163,7 +165,7 @@ const Section = ({ section, index, whatsappText }: { section: LandingSection; in
       return wrap(
         <>
           <SectionHeader {...section} />
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className={`grid gap-5 sm:grid-cols-2 ${CARD_COLUMNS[section.columns ?? 3]}`}>
             {section.items.map((item) => (
               <Card key={item.title} item={item} />
             ))}

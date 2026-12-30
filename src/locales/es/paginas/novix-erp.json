@@ -244,7 +244,10 @@
         "Gestión logística, administrativa y financiera: solicitudes de compra con aprobación y presupuesto; almacén de insumos, papelería y material didáctico con entregas por centro de costo (sede, programa o dependencia); contabilidad, tesorería, conciliación bancaria y presupuesto, con control de quién aprueba cada gasto.",
         "Herramienta educativa: los programas de contabilidad, logística, administración e ingeniería industrial pueden practicar con un ERP real, comprando, recibiendo, inspeccionando, vendiendo, despachando, facturando en ambiente de pruebas y contabilizando, para ver cómo cada operación afecta a las demás. Los roles permiten que cada estudiante asuma un cargo y la bitácora de auditoría muestra quién hizo cada operación.",
         "Novix ERP no gestiona procesos académicos como matrículas, notas o pensiones."
-      ]
+      ],
+      "link": {
+        "label": "Conocer EduNexo, nuestro software de gestión escolar"
+      }
     },
     {
       "eyebrow": "Experiencia de uso",
