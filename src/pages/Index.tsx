@@ -1,5 +1,6 @@
 import SiteChrome from "@/components/SiteChrome";
 import HeroSection from "@/components/HeroSection";
+import DiagnosticoSection from "@/components/DiagnosticoSection";
 import FamiliarSection from "@/components/FamiliarSection";
 import ConsultoriaSection from "@/components/ConsultoriaSection";
 import ServicesSection from "@/components/ServicesSection";
@@ -16,6 +17,7 @@ import ContactSection from "@/components/ContactSection";
 const Index = () => (
   <SiteChrome>
     <HeroSection />
+    <DiagnosticoSection />
     <FamiliarSection />
     <ConsultoriaSection />
     <ServicesSection />

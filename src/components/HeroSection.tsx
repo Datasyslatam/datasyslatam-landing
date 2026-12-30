@@ -12,10 +12,11 @@ import transformacionMovil from "@/assets/banners/transformacion-corporativo-mov
 import { useI18n } from "@/i18n/context";
 import { highlight } from "@/i18n/highlight";
 import { fill } from "@/i18n/texts";
-import { PremiumBackground, PremiumContent, premiumPhoto } from "./HeroPremium";
-import { PymeBackground, PymeContent } from "./HeroPyme";
+import HeroPhotoBackground from "./HeroPhotoBackground";
+import { PremiumContent } from "./HeroPremium";
+import { PymeContent } from "./HeroPyme";
 import { heroBtnBlue, heroBtnOutline } from "./heroButtons";
-import { heroPhoto } from "./heroPhoto";
+import { HERO_PHOTO_SIZES, premiumPhoto, pymePhoto } from "./heroPhoto";
 import ResponsiveImage, { MOBILE_IMAGE_QUERY } from "./ResponsiveImage";
 
 // Diapositivas 3 a 6: misma composición (foto a todo lo ancho y texto a la izquierda). Sus textos, en el mismo orden,
@@ -67,8 +68,8 @@ const BannerContent = ({ index }: { index: number }) => {
  * que sigue en la página no sube ni baja al cambiar de diapositiva.
  */
 const slides = [
-  { background: <PymeBackground />, content: <PymeContent /> },
-  { background: <PremiumBackground />, content: <PremiumContent /> },
+  { background: <HeroPhotoBackground photo={pymePhoto} />, content: <PymeContent /> },
+  { background: <HeroPhotoBackground photo={premiumPhoto} />, content: <PremiumContent /> },
   ...banners.map((banner, i) => ({ background: <BannerBackground banner={banner} />, content: <BannerContent index={i} /> })),
 ];
 
@@ -86,7 +87,7 @@ const contentVariants = {
 };
 
 const HeroSection = () => {
-  const { lang, t } = useI18n();
+  const { t } = useI18n();
   const { hero } = t;
   const [active, setActive] = useState(0);
   const ref = useRef<HTMLElement>(null);
@@ -110,17 +111,15 @@ const HeroSection = () => {
   // liviana en el celular) para que cada cambio de diapositiva se vea de inmediato.
   useEffect(() => {
     const mobile = window.matchMedia(MOBILE_IMAGE_QUERY).matches;
-    const photo = heroPhoto(lang);
-    const urls = [mobile ? photo.mobile : photo.full, ...(mobile ? [premiumPhoto.mobile] : []), ...banners.map((b) => (mobile ? b.imageMobile : b.image))];
     const preload = () => {
-      urls.forEach((url) => (new Image().src = url));
-      // La diapositiva 2 tiene dos tamaños: se descarga solo el que esta pantalla va a usar.
-      if (!mobile) Object.assign(new Image(), { sizes: premiumPhoto.sizes, srcset: premiumPhoto.srcSet });
+      banners.forEach((b) => (new Image().src = mobile ? b.imageMobile : b.image));
+      // Las fotos 1 y 2 tienen dos tamaños: se descarga solo el que esta pantalla va a usar.
+      [pymePhoto, premiumPhoto].forEach((p) => Object.assign(new Image(), mobile ? { src: p.mobile } : { sizes: HERO_PHOTO_SIZES, srcset: p.srcSet }));
     };
     if (document.readyState === "complete") preload();
     else window.addEventListener("load", preload, { once: true });
     return () => window.removeEventListener("load", preload);
-  }, [lang]);
+  }, []);
 
   // Se reinicia en cada cambio de diapositiva para que la navegación manual tenga el intervalo completo.
   useEffect(() => {
