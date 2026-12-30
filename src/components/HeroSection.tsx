@@ -111,8 +111,12 @@ const HeroSection = () => {
   useEffect(() => {
     const mobile = window.matchMedia(MOBILE_IMAGE_QUERY).matches;
     const photo = heroPhoto(lang);
-    const urls = [mobile ? photo.mobile : photo.full, mobile ? premiumPhoto.mobile : premiumPhoto.full, ...banners.map((b) => (mobile ? b.imageMobile : b.image))];
-    const preload = () => urls.forEach((url) => (new Image().src = url));
+    const urls = [mobile ? photo.mobile : photo.full, ...(mobile ? [premiumPhoto.mobile] : []), ...banners.map((b) => (mobile ? b.imageMobile : b.image))];
+    const preload = () => {
+      urls.forEach((url) => (new Image().src = url));
+      // La diapositiva 2 tiene dos tamaños: se descarga solo el que esta pantalla va a usar.
+      if (!mobile) Object.assign(new Image(), { sizes: premiumPhoto.sizes, srcset: premiumPhoto.srcSet });
+    };
     if (document.readyState === "complete") preload();
     else window.addEventListener("load", preload, { once: true });
     return () => window.removeEventListener("load", preload);
