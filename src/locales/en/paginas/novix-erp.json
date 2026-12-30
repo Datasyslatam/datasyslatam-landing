@@ -244,7 +244,10 @@
         "Logistics, administrative and financial management: purchase requisitions with approval and budget control; a storeroom for supplies, stationery and teaching materials with deliveries by cost center (site, program or department); accounting, treasury, bank reconciliation and budgeting, with control over who approves each expense.",
         "Teaching tool: accounting, logistics, administration and industrial engineering programs can practice with a real ERP, purchasing, receiving, inspecting, selling, shipping, invoicing in a test environment and posting entries, to see how each transaction affects the others. Roles let each student take on a position, and the audit log shows who carried out each transaction.",
         "Novix ERP does not manage academic processes such as enrollment, grades or tuition."
-      ]
+      ],
+      "link": {
+        "label": "Discover EduNexo, our school management software"
+      }
     },
     {
       "eyebrow": "User experience",

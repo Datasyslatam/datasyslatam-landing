@@ -11,10 +11,13 @@ export const LANDING_ROUTES = {
   "gobernanza-ti": { es: "/servicios/gobernanza-ti", en: "/en/services/it-governance" },
   "novix-erp": { es: "/producto/novix-erp", en: "/en/products/novix-erp" },
   governex: { es: "/producto/governex", en: "/en/products/governex" },
+  edunexo: { es: "/producto/edunexo", en: "/en/products/edunexo" },
 } satisfies Record<string, Record<Lang, string>>;
 
 export type LandingId = keyof typeof LANDING_ROUTES;
 export const LANDING_IDS = Object.keys(LANDING_ROUTES) as LandingId[];
+/** Páginas de producto; las demás son de servicios. */
+export const PRODUCT_IDS: readonly LandingId[] = ["novix-erp", "governex", "edunexo"];
 
 /** Slug de cada artículo por idioma, según el slug en español. Lo genera vite-plugin-blog.ts. */
 export type PostTranslations = Record<string, Partial<Record<Lang, string>>>;

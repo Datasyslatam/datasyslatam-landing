@@ -1,0 +1,508 @@
+{
+  "metaTitle": "EduNexo: software de gestión escolar para colegios | DataSys",
+  "metaDescription": "Asistencia con QR, notas, convivencia, familias, transporte y pagos en una sola plataforma para colegios públicos y privados. Solicite una demostración.",
+  "metaKeywords": [
+    "software de gestión escolar",
+    "software para colegios | DataSys",
+    "software para colegios en Colombia",
+    "plataforma educativa para colegios | DataSys",
+    "software para instituciones educativas públicas y privadas",
+    "sistema de notas y boletines",
+    "control de asistencia escolar con QR",
+    "app para padres de familia y colegios",
+    "software de convivencia escolar",
+    "software de matrículas y pensiones"
+  ],
+  "shareImage": {
+    "alt": "EduNexo, software de gestión escolar: conectamos familias, transformamos colegios"
+  },
+  "eyebrow": "EduNexo · Conectamos familias, transformamos colegios",
+  "h1": "Software de gestión escolar para colegios públicos y privados",
+  "lead": "Asistencia, notas, convivencia, comunicación, transporte y pagos de su institución en una sola plataforma. Cada dato se registra una vez y llega a quien lo necesita: el docente, la rectoría y la familia.",
+  "heroImageAlt": "EduNexo en el computador y en el celular: tablero de rectoría con la asistencia del día y app de la familia con el ingreso del estudiante",
+  "heroHighlights": [
+    "Diez módulos en una plataforma",
+    "Web y app para las familias",
+    "Datos sensibles cifrados"
+  ],
+  "primaryCta": "Solicitar una demostración",
+  "whatsappText": "Hola, quisiera conocer EduNexo para mi institución educativa.",
+  "leadNeedsLabel": "¿Cuál es su prioridad?",
+  "leadNeeds": [
+    "Asistencia e ingreso",
+    "Convivencia",
+    "Notas y boletines",
+    "Comunicación con las familias",
+    "Transporte, cafetería o bienestar",
+    "Matrículas, pensiones y pagos",
+    "Conocer toda la plataforma"
+  ],
+  "leadFields": [
+    {
+      "label": "Tipo de institución",
+      "options": ["Pública", "Privada", "Otra"]
+    }
+  ],
+  "leadSubmitLabel": "Solicitar una demostración",
+  "leadTitle": "Conectemos su colegio",
+  "leadText": "Recorra EduNexo con los perfiles que le interesan: rectoría, coordinación, docentes o familias. Cuéntenos su prioridad y definimos juntos con qué módulos conviene empezar, sin compromiso.",
+  "breadcrumb": "EduNexo",
+  "schema": {
+    "name": "EduNexo"
+  },
+  "sections": [
+    {
+      "eyebrow": "Qué es EduNexo",
+      "title": "Todo su colegio, en un solo lugar",
+      "paragraphs": [
+        "EduNexo es la plataforma de administración educativa de DataSys Latam Group. Reúne la operación diaria del colegio y mantiene informada a cada familia, desde el ingreso en la mañana hasta el regreso a casa.",
+        "La plataforma web es para rectoría, docentes, finanzas, cafetería y enfermería: registrar, consultar y decidir desde el computador. La app móvil es para las familias y el personal: se instala en Android y iPhone desde el navegador, sin pasar por tiendas de aplicaciones."
+      ]
+    },
+    {
+      "eyebrow": "Para quién es",
+      "title": "Para instituciones educativas públicas y privadas",
+      "intro": "Los módulos se activan según la necesidad de cada institución: empiece por los que más necesita y sume los demás a su ritmo.",
+      "items": [
+        {
+          "title": "Instituciones públicas",
+          "text": "Pueden arrancar con asistencia, convivencia, notas y comunicación con las familias: menos planillas y circulares en papel, y cada caso con su historial."
+        },
+        {
+          "title": "Instituciones privadas",
+          "text": "Además de lo académico y la convivencia, pueden sumar matrículas, pensiones, cartera, transporte y monedero de cafetería en la misma plataforma."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Del desafío a la solución",
+      "title": "Menos papeleo, más tiempo para educar",
+      "intro": "Cada módulo de EduNexo responde a una situación que los colegios viven a diario.",
+      "items": [
+        {
+          "title": "Asistencia",
+          "before": "Se lleva en planillas y la familia se entera tarde de una ausencia.",
+          "after": "Ingreso y salida con QR: cada registro genera un aviso para la familia."
+        },
+        {
+          "title": "Llamados y actas",
+          "before": "Quedan en carpetas y es difícil probar qué se hizo y a quién se informó.",
+          "after": "Cada llamado y cada acta, con seguimiento y recibido."
+        },
+        {
+          "title": "Circulares",
+          "before": "Se pierden, y nadie sabe quién leyó ni quién autorizó.",
+          "after": "Lectura confirmada y autorización desde el celular."
+        },
+        {
+          "title": "Cafetería",
+          "before": "Los niños cargan efectivo y no hay control del gasto.",
+          "after": "Monedero escolar con saldo, límite diario y productos restringidos."
+        },
+        {
+          "title": "Notas",
+          "before": "El bajo rendimiento se ve cuando llega el boletín.",
+          "after": "Notas, tareas y alertas durante el periodo."
+        },
+        {
+          "title": "Ruta escolar",
+          "before": "La familia llama para saber dónde va el bus.",
+          "after": "Abordaje, paraderos y ubicación en el mapa."
+        },
+        {
+          "title": "Pagos y cartera",
+          "before": "La información está dispersa y la cartera se arma a mano cada mes.",
+          "after": "Matrículas, pensiones, saldos y recordatorios en un solo lugar."
+        },
+        {
+          "title": "Información para decidir",
+          "before": "La rectoría tiene que pedir informes para saber cómo va el colegio.",
+          "after": "Indicadores y alertas con cifras al día, a la vista de cada perfil."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Módulos",
+      "title": "Diez módulos que trabajan como uno solo",
+      "intro": "Empiece por los que su colegio más necesita y sume los demás a su ritmo.",
+      "items": [
+        {
+          "title": "Convivencia",
+          "text": "Llamados y actas: casos disciplinarios y académicos con seguimiento y recibido."
+        },
+        {
+          "title": "Access",
+          "text": "Ingreso y asistencia: QR, tarjeta o código, tardanzas, ausencias y personas autorizadas."
+        },
+        {
+          "title": "Academic",
+          "text": "Notas y boletines: notas, tareas, observaciones, alertas y boletín imprimible."
+        },
+        {
+          "title": "Connect",
+          "text": "Familias y colegio: circulares, autorizaciones, mensajes, reuniones y calendario."
+        },
+        {
+          "title": "Wallet",
+          "text": "Monedero estudiantil: recargas en tesorería, ventas, límite diario y restricciones."
+        },
+        {
+          "title": "Route",
+          "text": "Transporte escolar: abordaje, paraderos, novedades y ubicación en vivo."
+        },
+        {
+          "title": "Care",
+          "text": "Bienestar estudiantil: ficha de salud cifrada, atenciones y aviso a la familia."
+        },
+        {
+          "title": "Finance",
+          "text": "Pagos y cartera: matrículas, pensiones, pagos y actividades extracurriculares."
+        },
+        {
+          "title": "AI",
+          "text": "Análisis inteligente: alertas tempranas y resúmenes que apoyan al equipo."
+        },
+        {
+          "title": "Indicadores",
+          "text": "Cifras y gráficos: tableros propios para cada perfil, a 7, 30 y 90 días."
+        }
+      ],
+      "note": "Las capturas de esta página son reales y usan nombres y datos ficticios. Las funciones disponibles pueden cambiar; confirme el alcance en su propuesta."
+    },
+    {
+      "eyebrow": "EduNexo en acción",
+      "title": "Un día de colegio, conectado",
+      "items": [
+        {
+          "title": "Ruta",
+          "text": "El monitor marca quién aborda en cada paradero."
+        },
+        {
+          "title": "Ingreso",
+          "text": "El carné QR registra la llegada y la familia recibe el aviso."
+        },
+        {
+          "title": "Clase",
+          "text": "El docente ve la asistencia de su curso y registra notas."
+        },
+        {
+          "title": "Cafetería",
+          "text": "La venta respeta el límite y las restricciones de la familia."
+        },
+        {
+          "title": "Salida",
+          "text": "La portería verifica con quién sale el estudiante."
+        },
+        {
+          "title": "En casa",
+          "text": "La familia ve el resumen del día y lo que requiere atención."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Módulo destacado: Convivencia",
+      "title": "Convivencia escolar: cada caso, con respaldo",
+      "intro": "Llamados de atención disciplinarios y académicos, actas y compromisos en un solo historial. El colegio decide según su manual de convivencia; EduNexo organiza, avisa y deja constancia.",
+      "points": [
+        "Lo grave llega a la dirección: una falta grave o gravísima genera un aviso inmediato y solo la dirección la cierra.",
+        "Pendientes a la vista: filtre por curso, tipo, familia o estado y vea qué compromisos vencieron.",
+        "Constancia de la familia: el acudiente lee el registro en la app y confirma el recibido.",
+        "Un historial que no se altera: consecutivo anual por colegio; lo registrado no se edita ni se borra."
+      ],
+      "imageAlt": "Módulo Convivencia de EduNexo con la lista de llamados de atención, su tipo, el recibido de la familia y el estado de cada caso"
+    },
+    {
+      "eyebrow": "Convivencia, paso a paso",
+      "title": "Del hecho al cierre, sin perder el hilo",
+      "items": [
+        {
+          "title": "Registrar",
+          "text": "El docente describe los hechos, en la web o el celular."
+        },
+        {
+          "title": "Escuchar",
+          "text": "Queda escrita la versión del estudiante."
+        },
+        {
+          "title": "Acordar",
+          "text": "Compromisos, acciones y fecha de seguimiento."
+        },
+        {
+          "title": "Informar",
+          "text": "La familia recibe el aviso y confirma que lo leyó."
+        },
+        {
+          "title": "Acompañar",
+          "text": "Las novedades se suman sin cambiar lo anterior."
+        },
+        {
+          "title": "Cerrar",
+          "text": "Resultado final y documento listo para imprimir."
+        }
+      ],
+      "note": "Cada quien ve lo que le corresponde: rectoría y coordinación, todos los registros; el director de curso, los de su curso y los que registró; el docente, solo los que registró; la familia, solo los de sus hijos y nunca las actas internas."
+    },
+    {
+      "eyebrow": "App para las familias",
+      "title": "La tranquilidad de saber cómo va el día",
+      "intro": "Una sola app para todos los hijos: avisos, notas, saldo, ruta y mensajes con el colegio.",
+      "points": [
+        "Avisos del día: ingreso, salida y novedades.",
+        "Carné digital con QR firmado, que se puede anular.",
+        "Notas y tareas: promedio, entregas y observaciones.",
+        "Control de gastos: límite diario y productos restringidos.",
+        "Autorizaciones: circulares con respuesta registrada.",
+        "Ruta escolar: paradero y recorrido en el mapa, con la ubicación visible cuando el monitor la comparte."
+      ],
+      "imageAlt": "App de EduNexo para las familias en tres celulares: ingreso del estudiante, resumen académico de la semana y saldo del monedero escolar"
+    },
+    {
+      "eyebrow": "Notas y boletines",
+      "title": "Acompañar a tiempo, no al final del periodo",
+      "points": [
+        "Planilla en línea: notas de 1,0 a 5,0 por actividad, con aviso a la familia al guardar.",
+        "Boletín listo para imprimir: promedios por periodo, asistencia y observaciones en un documento.",
+        "Alertas académicas: señala las asignaturas en riesgo mientras aún se puede actuar.",
+        "Observaciones docentes: fortalezas y aspectos por mejorar que la familia lee en la app."
+      ],
+      "imageAlt": "Planilla de calificaciones de EduNexo y boletín de un estudiante con promedios por periodo"
+    },
+    {
+      "eyebrow": "Cafetería, transporte, bienestar y finanzas",
+      "title": "Los servicios del colegio, bajo control",
+      "items": [
+        {
+          "title": "Monedero escolar",
+          "text": "El estudiante compra con su carné y la familia define hasta dónde.",
+          "points": ["Compra con carné, sin efectivo", "Límite diario y restricciones", "Alerta de saldo bajo"]
+        },
+        {
+          "title": "Transporte escolar",
+          "text": "La familia sigue el recorrido sin tener que llamar.",
+          "points": ["Abordaje y descenso registrados", "Paraderos y mapa para las familias", "Rutas creadas desde Excel"]
+        },
+        {
+          "title": "Bienestar estudiantil",
+          "text": "La información médica, protegida y a la mano de enfermería.",
+          "points": ["Ficha de salud cifrada", "Atenciones y aviso a la familia", "La rectoría no ve el detalle clínico"]
+        },
+        {
+          "title": "Finanzas",
+          "text": "Cobros, pagos y saldos claros para el colegio y para la familia.",
+          "points": ["Matrículas, pensiones y pagos", "Recordatorios de cobro", "Exportación para contabilidad"]
+        }
+      ],
+      "note": "Las recargas y los pagos se registran en el colegio; la pasarela de pago en línea está prevista para una etapa posterior."
+    },
+    {
+      "eyebrow": "Indicadores y EduNexo AI",
+      "title": "Decisiones con datos, criterio humano",
+      "intro": "Cada perfil tiene su propio tablero, en tarjetas o en gráficos, con la comparación frente al periodo anterior. La IA apoya; las personas deciden: no califica, no sanciona y no diagnostica.",
+      "points": [
+        "Alertas tempranas: patrones de asistencia y rendimiento por revisar.",
+        "Resumen semanal: lo esencial de la semana para la familia.",
+        "Asistente familiar: resuelve dudas con los datos del colegio.",
+        "Borradores: comunicados que una persona revisa y envía.",
+        "Trabaja con reglas transparentes sobre los datos del colegio y no envía información de menores a terceros."
+      ],
+      "imageAlt": "Tablero de indicadores de EduNexo con asistencia por día y por curso, alertas académicas por asignatura y recaudo por mes"
+    },
+    {
+      "eyebrow": "Para cada persona del colegio",
+      "title": "Cada perfil ve solo lo que necesita",
+      "items": [
+        {
+          "title": "Rectoría",
+          "text": "Consulta el día, los indicadores y las alertas. Decide con cifras al día, sin pedir informes."
+        },
+        {
+          "title": "Coordinación",
+          "text": "Sigue llamados, actas y compromisos de cada curso: casos con historia, responsable y fecha."
+        },
+        {
+          "title": "Docentes",
+          "text": "Registran notas, tareas, observaciones y llamados. Menos planillas y contacto directo con las familias."
+        },
+        {
+          "title": "Portería",
+          "text": "Registra ingresos y verifica quién recoge a cada estudiante: salidas con personas autorizadas."
+        },
+        {
+          "title": "Cafetería",
+          "text": "Vende con el carné del estudiante, sin efectivo y con las restricciones a la vista."
+        },
+        {
+          "title": "Enfermería",
+          "text": "Consulta la ficha de salud y registra atenciones, con la información médica protegida."
+        },
+        {
+          "title": "Finanzas",
+          "text": "Controla cobros, pagos, cartera y recargas, con exportación para contabilidad."
+        },
+        {
+          "title": "Monitor de ruta",
+          "text": "Marca quién aborda y quién desciende; la familia sigue el recorrido sin llamar."
+        },
+        {
+          "title": "Familias",
+          "text": "Reciben avisos, autorizan, consultan y escriben. Saben cómo va el día de sus hijos."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Seguridad y privacidad",
+      "title": "Los datos de sus estudiantes, protegidos desde el diseño",
+      "items": [
+        {
+          "title": "Cada colegio, aislado",
+          "text": "La información de una institución no se mezcla con la de otra."
+        },
+        {
+          "title": "Permisos por perfil",
+          "text": "Cada persona accede solo a lo que exige su trabajo."
+        },
+        {
+          "title": "Autorización previa",
+          "text": "La familia autoriza el uso de datos antes de ver información."
+        },
+        {
+          "title": "Datos sensibles cifrados",
+          "text": "Documentos de identidad y fichas de salud."
+        },
+        {
+          "title": "Auditoría permanente",
+          "text": "El registro de operaciones no se modifica ni se borra."
+        },
+        {
+          "title": "Monedero trazable",
+          "text": "Una venta se corrige con una anulación, nunca borrándola."
+        },
+        {
+          "title": "Copia diaria",
+          "text": "Se conservan las 14 copias de seguridad más recientes."
+        },
+        {
+          "title": "Sin biometría",
+          "text": "QR o tarjeta: no se usa reconocimiento facial."
+        }
+      ],
+      "note": "Diseñada con los principios de protección de datos de la Ley 1581 de 2012 como referencia. Cada colegio debe validar sus textos y políticas con su asesor jurídico."
+    },
+    {
+      "eyebrow": "Puesta en marcha",
+      "title": "De Excel a un colegio conectado",
+      "intro": "Le acompañamos paso a paso. Usted trae la información que ya tiene, hasta 1.000 estudiantes por archivo; EduNexo revisa cada fila antes de guardarla y nada se crea sin su confirmación.",
+      "items": [
+        {
+          "title": "Descubrimos",
+          "text": "Conocemos su colegio, sus procesos y sus prioridades."
+        },
+        {
+          "title": "Configuramos",
+          "text": "Creamos su espacio, los periodos y los perfiles."
+        },
+        {
+          "title": "Cargamos",
+          "text": "Docentes, cursos, estudiantes, productos y rutas desde Excel."
+        },
+        {
+          "title": "Formamos",
+          "text": "Preparamos a su equipo y a las familias."
+        },
+        {
+          "title": "Iniciamos",
+          "text": "Arrancamos con los módulos y cursos que usted elija."
+        },
+        {
+          "title": "Evolucionamos",
+          "text": "Medimos el uso y sumamos nuevas funciones."
+        }
+      ]
+    },
+    {
+      "eyebrow": "DataSys Latam Group",
+      "title": "Un aliado que entiende de gestión y tecnología",
+      "intro": "Somos una empresa tecnológica de Barranquilla que integra consultoría en sistemas de gestión, desarrollo de software, inteligencia artificial y analítica de datos.",
+      "items": [
+        {
+          "title": "Primero ordenamos",
+          "text": "Partimos de sus procesos; después los automatizamos."
+        },
+        {
+          "title": "Gestión educativa",
+          "text": "Consultoría en ISO 21001 para organizaciones educativas.",
+          "linkLabel": "Ver consultoría ISO"
+        },
+        {
+          "title": "Acompañamiento cercano",
+          "text": "Formación, soporte y mejoras de la mano de su equipo."
+        },
+        {
+          "title": "Una base para crecer",
+          "text": "Módulos que se activan según su necesidad."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "¿Qué es EduNexo?",
+      "a": "Es la plataforma de administración educativa de DataSys Latam Group. Reúne asistencia, notas, convivencia, comunicación con las familias, transporte, cafetería, bienestar y pagos en un solo lugar, con una plataforma web para el colegio y una app móvil para las familias y el personal."
+    },
+    {
+      "q": "¿Sirve para instituciones educativas públicas y privadas?",
+      "a": "Sí. Los módulos se activan según la necesidad de cada institución. Por ejemplo, una institución pública puede empezar por asistencia, convivencia y comunicación con las familias, y una privada puede sumar matrículas, pensiones y cartera."
+    },
+    {
+      "q": "¿Hay que implementar los diez módulos a la vez?",
+      "a": "No. Se arranca con los módulos y cursos que usted elija y se suman los demás a su ritmo."
+    },
+    {
+      "q": "¿Las familias deben descargar la app de una tienda?",
+      "a": "No. La app se instala en Android y iPhone desde el navegador, sin pasar por tiendas de aplicaciones. Una sola app sirve para todos los hijos."
+    },
+    {
+      "q": "¿Cómo pasamos la información que tenemos en Excel?",
+      "a": "Docentes, cursos, estudiantes, productos y rutas se cargan desde Excel con las plantillas incluidas, hasta 1.000 estudiantes por archivo. EduNexo revisa cada fila antes de guardarla y nada se crea sin su confirmación."
+    },
+    {
+      "q": "¿Se puede pagar o recargar en línea?",
+      "a": "Todavía no. Hoy las recargas y los pagos se registran en el colegio; la pasarela de pago en línea está prevista para una etapa posterior."
+    },
+    {
+      "q": "¿La inteligencia artificial toma decisiones sobre los estudiantes?",
+      "a": "No. EduNexo AI señala patrones de asistencia y rendimiento, prepara resúmenes y sugiere borradores que una persona revisa. No califica, no sanciona y no diagnostica, y no envía información de menores a terceros."
+    },
+    {
+      "q": "¿Cómo se protegen los datos de los estudiantes?",
+      "a": "La información de cada colegio está aislada, cada perfil accede solo a lo que necesita, los documentos de identidad y las fichas de salud se cifran, y la familia autoriza el uso de datos antes de ver información. La plataforma toma como referencia los principios de la Ley 1581 de 2012; cada colegio debe validar sus textos y políticas con su asesor jurídico."
+    },
+    {
+      "q": "¿Usa reconocimiento facial o huella?",
+      "a": "No. EduNexo no usa biometría: el ingreso y la salida se registran con carné QR, tarjeta o código."
+    },
+    {
+      "q": "Si la familia confirma el recibido de un llamado, ¿significa que está de acuerdo?",
+      "a": "No. Confirmar el recibido deja constancia de que la familia lo leyó; no significa que esté de acuerdo."
+    },
+    {
+      "q": "¿En qué se diferencia EduNexo de Novix ERP?",
+      "a": "EduNexo gestiona la vida escolar: asistencia, notas, convivencia, familias, matrículas y pensiones. Novix ERP gestiona la operación administrativa: compras, inventario, contabilidad y tesorería."
+    },
+    {
+      "q": "¿Cuánto cuesta EduNexo?",
+      "a": "@precio"
+    }
+  ],
+  "related": [
+    {
+      "label": "Novix ERP: gestión administrativa y financiera"
+    },
+    {
+      "label": "Consultoría ISO para instituciones educativas (ISO 21001)"
+    },
+    {
+      "label": "Transformación digital"
+    }
+  ]
+}

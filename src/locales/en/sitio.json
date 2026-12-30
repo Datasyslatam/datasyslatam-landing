@@ -46,7 +46,8 @@
       "transformacion-digital": "Digital transformation",
       "gobernanza-ti": "IT governance",
       "novix-erp": "Novix ERP",
-      "governex": "Governex: ISO software"
+      "governex": "Governex: ISO software",
+      "edunexo": "EduNexo: school management"
     }
   },
   "errors": {
@@ -246,6 +247,14 @@
       "title": "Integrated business management",
       "text": "An ERP that connects purchasing, inventory, quality, sales, shipping and accounting in a single system, with every document traceable to its accounting entry and KPIs for data-driven decisions.",
       "more": "Discover Novix ERP"
+    },
+    "edunexo": {
+      "badge": "New",
+      "imageAlt": "EduNexo on a computer and a phone: the day's attendance for the principal and the family app",
+      "title": "School management for public and private institutions",
+      "text": "A platform that brings together the school's daily operations and keeps every family informed, from morning arrival to the trip back home. Start with the modules you need most and add the rest at your own pace.",
+      "points": ["QR ID card attendance", "Grades and report cards", "Student conduct", "Family app", "Transportation and cafeteria", "Enrollment and tuition"],
+      "more": "Discover EduNexo"
     }
   },
   "tech": {

@@ -1,0 +1,508 @@
+{
+  "metaTitle": "EduNexo: School Management Software | DataSys Latam",
+  "metaDescription": "QR attendance, grades, student conduct, family communication, transportation and payments on one platform for public and private schools. Request a demo.",
+  "metaKeywords": [
+    "school management software",
+    "school management system",
+    "school management software Colombia",
+    "school administration platform",
+    "software for public and private schools",
+    "gradebook and report card software",
+    "QR code school attendance",
+    "parent communication app for schools",
+    "student conduct software",
+    "school tuition and enrollment software"
+  ],
+  "shareImage": {
+    "alt": "EduNexo, school management software: connecting families, transforming schools"
+  },
+  "eyebrow": "EduNexo · Connecting families, transforming schools",
+  "h1": "School management software for public and private schools",
+  "lead": "Attendance, grades, student conduct, communication, transportation and payments on a single platform. Each piece of data is recorded once and reaches whoever needs it: teachers, school leaders and families.",
+  "heroImageAlt": "EduNexo on a computer and a phone: the principal's dashboard with the day's attendance and the family app showing a student's arrival",
+  "heroHighlights": [
+    "Ten modules, one platform",
+    "Web platform and family app",
+    "Sensitive data encrypted"
+  ],
+  "primaryCta": "Request a demo",
+  "whatsappText": "Hello, I'd like to learn about EduNexo for my school.",
+  "leadNeedsLabel": "What is your priority?",
+  "leadNeeds": [
+    "Attendance and check-in",
+    "Student conduct",
+    "Grades and report cards",
+    "Family communication",
+    "Transportation, cafeteria or wellbeing",
+    "Enrollment, tuition and payments",
+    "Seeing the whole platform"
+  ],
+  "leadFields": [
+    {
+      "label": "Type of institution",
+      "options": ["Public", "Private", "Other"]
+    }
+  ],
+  "leadSubmitLabel": "Request a demo",
+  "leadTitle": "Let's connect your school",
+  "leadText": "Explore EduNexo through the roles that matter to you: principal, coordinators, teachers or families. Tell us your priority and together we'll define which modules to start with, with no obligation.",
+  "breadcrumb": "EduNexo",
+  "schema": {
+    "name": "EduNexo"
+  },
+  "sections": [
+    {
+      "eyebrow": "What is EduNexo?",
+      "title": "Your whole school, in one place",
+      "paragraphs": [
+        "EduNexo is DataSys Latam Group's school administration platform. It brings together the school's daily operations and keeps every family informed, from morning arrival to the trip back home.",
+        "The web platform is for school leaders, teachers, finance, the cafeteria and the nurse's office: record, look up and decide from the computer. The mobile app is for families and staff: it installs on Android and iPhone from the browser, with no app store involved."
+      ]
+    },
+    {
+      "eyebrow": "Who it is for",
+      "title": "For public and private educational institutions",
+      "intro": "Modules are activated according to each institution's needs: start with the ones you need most and add the rest at your own pace.",
+      "items": [
+        {
+          "title": "Public schools",
+          "text": "They can start with attendance, student conduct, grades and family communication: fewer paper forms and notices, and a full history for every case."
+        },
+        {
+          "title": "Private schools",
+          "text": "On top of academics and student conduct, they can add enrollment, tuition, outstanding balances, transportation and a cafeteria wallet on the same platform."
+        }
+      ]
+    },
+    {
+      "eyebrow": "From challenge to solution",
+      "title": "Less paperwork, more time to teach",
+      "intro": "Each EduNexo module responds to a situation schools face every day.",
+      "items": [
+        {
+          "title": "Attendance",
+          "before": "It is kept on paper sheets, and families find out late about an absence.",
+          "after": "QR check-in and check-out: every record sends the family a notification."
+        },
+        {
+          "title": "Conduct reports and meeting records",
+          "before": "They sit in folders, and it is hard to prove what was done and who was informed.",
+          "after": "Every report and meeting record, with follow-up and acknowledgment of receipt."
+        },
+        {
+          "title": "School notices",
+          "before": "They get lost, and nobody knows who read them or who gave permission.",
+          "after": "Confirmed reading and permission granted from the phone."
+        },
+        {
+          "title": "Cafeteria",
+          "before": "Children carry cash and there is no control over spending.",
+          "after": "A school wallet with a balance, a daily limit and restricted products."
+        },
+        {
+          "title": "Grades",
+          "before": "Low performance only shows up when the report card arrives.",
+          "after": "Grades, assignments and alerts throughout the term."
+        },
+        {
+          "title": "School bus",
+          "before": "Families call to find out where the bus is.",
+          "after": "Boarding, stops and location on the map."
+        },
+        {
+          "title": "Payments and balances",
+          "before": "Information is scattered, and outstanding balances are compiled by hand every month.",
+          "after": "Enrollment, tuition, balances and reminders in one place."
+        },
+        {
+          "title": "Information for decisions",
+          "before": "The principal has to ask for reports to know how the school is doing.",
+          "after": "KPIs and alerts with up-to-date figures, visible to each role."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Modules",
+      "title": "Ten modules that work as one",
+      "intro": "Start with the ones your school needs most and add the rest at your own pace.",
+      "items": [
+        {
+          "title": "Conduct",
+          "text": "Convivencia module: disciplinary and academic cases with follow-up and acknowledgment."
+        },
+        {
+          "title": "Access",
+          "text": "Check-in and attendance: QR, card or code, late arrivals, absences and authorized people."
+        },
+        {
+          "title": "Academic",
+          "text": "Grades and report cards: grades, assignments, comments, alerts and printable report cards."
+        },
+        {
+          "title": "Connect",
+          "text": "Families and school: notices, permissions, messages, meetings and calendar."
+        },
+        {
+          "title": "Wallet",
+          "text": "Student wallet: top-ups at the school office, sales, daily limit and restrictions."
+        },
+        {
+          "title": "Route",
+          "text": "School transportation: boarding, stops, incidents and live location."
+        },
+        {
+          "title": "Care",
+          "text": "Student wellbeing: encrypted health record, nurse visits and family notifications."
+        },
+        {
+          "title": "Finance",
+          "text": "Payments and balances: enrollment, tuition, payments and extracurricular activities."
+        },
+        {
+          "title": "AI",
+          "text": "Smart analysis: early alerts and summaries that support the team."
+        },
+        {
+          "title": "KPIs",
+          "text": "Figures and charts: a dashboard for each role, over 7, 30 and 90 days."
+        }
+      ],
+      "note": "The screenshots on this page are real, show the platform's Spanish-language interface and use fictional names and data. Available features may change; please confirm the scope in your proposal."
+    },
+    {
+      "eyebrow": "EduNexo in action",
+      "title": "A connected school day",
+      "items": [
+        {
+          "title": "Bus ride",
+          "text": "The bus monitor marks who boards at each stop."
+        },
+        {
+          "title": "Arrival",
+          "text": "The QR ID card records the arrival and the family is notified."
+        },
+        {
+          "title": "Class",
+          "text": "The teacher sees the class attendance and records grades."
+        },
+        {
+          "title": "Cafeteria",
+          "text": "Each sale respects the family's limit and restrictions."
+        },
+        {
+          "title": "Departure",
+          "text": "The front gate checks who the student is leaving with."
+        },
+        {
+          "title": "At home",
+          "text": "The family sees the day's summary and what needs attention."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Featured module: Student conduct",
+      "title": "Student conduct: every case, on the record",
+      "intro": "Disciplinary and academic reports, meeting records and commitments in a single history. The school decides according to its code of conduct; EduNexo organizes, notifies and keeps the record.",
+      "points": [
+        "Serious cases reach school leaders: a serious or very serious offense triggers an immediate alert, and only school leaders can close it.",
+        "Pending items in view: filter by class, type, family or status and see which commitments are overdue.",
+        "Acknowledged by the family: the parent or guardian reads the record in the app and confirms receipt.",
+        "A history that can't be altered: numbered per school and year; what is recorded is never edited or deleted."
+      ],
+      "imageAlt": "EduNexo student conduct module listing reports with their type, the family's acknowledgment and the status of each case"
+    },
+    {
+      "eyebrow": "Student conduct, step by step",
+      "title": "From incident to closure, without losing track",
+      "items": [
+        {
+          "title": "Record",
+          "text": "The teacher describes the facts, on the web or by phone."
+        },
+        {
+          "title": "Listen",
+          "text": "The student's own account is written down."
+        },
+        {
+          "title": "Agree",
+          "text": "Commitments, actions and a follow-up date."
+        },
+        {
+          "title": "Inform",
+          "text": "The family is notified and confirms having read it."
+        },
+        {
+          "title": "Follow up",
+          "text": "Updates are added without changing what came before."
+        },
+        {
+          "title": "Close",
+          "text": "Final outcome and a document ready to print."
+        }
+      ],
+      "note": "Everyone sees only what concerns them: principals and coordinators, every record; homeroom teachers, those of their class and the ones they created; teachers, only the ones they created; families, only their own children's and never internal meeting records."
+    },
+    {
+      "eyebrow": "Family app",
+      "title": "The peace of mind of knowing how the day is going",
+      "intro": "A single app for all your children: notifications, grades, balance, bus route and messages with the school.",
+      "points": [
+        "Daily notifications: arrival, departure and updates.",
+        "Digital ID card with a signed QR code that can be revoked.",
+        "Grades and assignments: averages, due dates and comments.",
+        "Spending control: daily limit and restricted products.",
+        "Permissions: notices with a recorded response.",
+        "School bus: stop and route on the map, with the location visible when the bus monitor shares it."
+      ],
+      "imageAlt": "EduNexo family app on three phones: student arrival, weekly academic summary and school wallet balance"
+    },
+    {
+      "eyebrow": "Grades and report cards",
+      "title": "Support in time, not at the end of the term",
+      "points": [
+        "Online gradebook: grades from 1.0 to 5.0 per activity, with a notification to the family when saved.",
+        "Print-ready report card: averages by term, attendance and comments in one document.",
+        "Academic alerts: flags at-risk subjects while there is still time to act.",
+        "Teacher comments: strengths and areas for improvement that families read in the app."
+      ],
+      "imageAlt": "EduNexo gradebook and a student's report card with averages by term"
+    },
+    {
+      "eyebrow": "Cafeteria, transportation, wellbeing and finance",
+      "title": "School services, under control",
+      "items": [
+        {
+          "title": "School wallet",
+          "text": "Students buy with their ID card and families set the limits.",
+          "points": ["Purchases by ID card, no cash", "Daily limit and restrictions", "Low balance alert"]
+        },
+        {
+          "title": "School transportation",
+          "text": "Families follow the route without having to call.",
+          "points": ["Boarding and drop-off on record", "Stops and map for families", "Routes created from Excel"]
+        },
+        {
+          "title": "Student wellbeing",
+          "text": "Medical information, protected and at hand for the school nurse.",
+          "points": ["Encrypted health record", "Nurse visits and family notifications", "School leaders don't see clinical details"]
+        },
+        {
+          "title": "Finance",
+          "text": "Clear charges, payments and balances for the school and for families.",
+          "points": ["Enrollment, tuition and payments", "Payment reminders", "Export for accounting"]
+        }
+      ],
+      "note": "Top-ups and payments are recorded at the school; an online payment gateway is planned for a later stage."
+    },
+    {
+      "eyebrow": "KPIs and EduNexo AI",
+      "title": "Data-driven decisions, human judgment",
+      "intro": "Each role has its own dashboard, in cards or charts, compared with the previous period. AI supports; people decide: it doesn't grade, discipline or diagnose.",
+      "points": [
+        "Early alerts: attendance and performance patterns to review.",
+        "Weekly summary: the essentials of the week for the family.",
+        "Family assistant: answers questions using the school's data.",
+        "Drafts: announcements that a person reviews and sends.",
+        "It works with transparent rules on the school's data and doesn't send minors' information to third parties."
+      ],
+      "imageAlt": "EduNexo KPI dashboard with attendance by day and by class, academic alerts by subject and monthly collections"
+    },
+    {
+      "eyebrow": "For everyone at the school",
+      "title": "Each role sees only what it needs",
+      "items": [
+        {
+          "title": "Principal",
+          "text": "Checks the day, the KPIs and the alerts. Decides with up-to-date figures, without asking for reports."
+        },
+        {
+          "title": "Coordinators",
+          "text": "Follow reports, meeting records and commitments for each class: cases with a history, an owner and a date."
+        },
+        {
+          "title": "Teachers",
+          "text": "Record grades, assignments, comments and conduct reports. Fewer spreadsheets and direct contact with families."
+        },
+        {
+          "title": "Front gate",
+          "text": "Records arrivals and checks who picks up each student: departures with authorized people."
+        },
+        {
+          "title": "Cafeteria",
+          "text": "Sells using the student's ID card, with no cash and with restrictions in view."
+        },
+        {
+          "title": "School nurse",
+          "text": "Consults the health record and logs visits, with medical information protected."
+        },
+        {
+          "title": "Finance",
+          "text": "Manages charges, payments, outstanding balances and top-ups, with export for accounting."
+        },
+        {
+          "title": "Bus monitor",
+          "text": "Marks who gets on and off; families follow the route without calling."
+        },
+        {
+          "title": "Families",
+          "text": "Receive notifications, give permission, check information and send messages. They know how their children's day is going."
+        }
+      ]
+    },
+    {
+      "eyebrow": "Security and privacy",
+      "title": "Your students' data, protected by design",
+      "items": [
+        {
+          "title": "Each school, isolated",
+          "text": "One institution's information never mixes with another's."
+        },
+        {
+          "title": "Role-based permissions",
+          "text": "Each person accesses only what their job requires."
+        },
+        {
+          "title": "Prior consent",
+          "text": "Families authorize the use of data before seeing any information."
+        },
+        {
+          "title": "Sensitive data encrypted",
+          "text": "Identity documents and health records."
+        },
+        {
+          "title": "Permanent audit log",
+          "text": "The log of operations can't be modified or deleted."
+        },
+        {
+          "title": "Traceable wallet",
+          "text": "A sale is corrected by voiding it, never by deleting it."
+        },
+        {
+          "title": "Daily backup",
+          "text": "The 14 most recent backups are kept."
+        },
+        {
+          "title": "No biometrics",
+          "text": "QR or card: facial recognition is not used."
+        }
+      ],
+      "note": "Designed with the data protection principles of Colombia's Law 1581 of 2012 as a reference. Each school should validate its texts and policies with its legal adviser."
+    },
+    {
+      "eyebrow": "Getting started",
+      "title": "From Excel to a connected school",
+      "intro": "We guide you step by step. You bring the information you already have, up to 1,000 students per file; EduNexo checks each row before saving it, and nothing is created without your confirmation.",
+      "items": [
+        {
+          "title": "Discover",
+          "text": "We get to know your school, its processes and its priorities."
+        },
+        {
+          "title": "Set up",
+          "text": "We create your space, the terms and the user roles."
+        },
+        {
+          "title": "Load",
+          "text": "Teachers, classes, students, products and routes from Excel."
+        },
+        {
+          "title": "Train",
+          "text": "We prepare your team and the families."
+        },
+        {
+          "title": "Launch",
+          "text": "We start with the modules and classes you choose."
+        },
+        {
+          "title": "Evolve",
+          "text": "We measure usage and add new features."
+        }
+      ]
+    },
+    {
+      "eyebrow": "DataSys Latam Group",
+      "title": "A partner that understands management and technology",
+      "intro": "We are a technology company based in Barranquilla, Colombia, that brings together management system consulting, software development, artificial intelligence and data analytics.",
+      "items": [
+        {
+          "title": "First we organize",
+          "text": "We start with your processes; then we automate them."
+        },
+        {
+          "title": "Educational management",
+          "text": "ISO 21001 consulting for educational organizations.",
+          "linkLabel": "See ISO consulting"
+        },
+        {
+          "title": "Close support",
+          "text": "Training, support and improvements alongside your team."
+        },
+        {
+          "title": "A base to grow on",
+          "text": "Modules that are activated as you need them."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is EduNexo?",
+      "a": "It is DataSys Latam Group's school administration platform. It brings together attendance, grades, student conduct, family communication, transportation, cafeteria, wellbeing and payments in one place, with a web platform for the school and a mobile app for families and staff."
+    },
+    {
+      "q": "Is it suitable for both public and private schools?",
+      "a": "Yes. Modules are activated according to each institution's needs. For example, a public school can start with attendance, student conduct and family communication, and a private school can add enrollment, tuition and outstanding balances."
+    },
+    {
+      "q": "Do we have to implement all ten modules at once?",
+      "a": "No. You start with the modules and classes you choose and add the rest at your own pace."
+    },
+    {
+      "q": "Do families have to download the app from a store?",
+      "a": "No. The app installs on Android and iPhone from the browser, with no app store involved. A single app works for all their children."
+    },
+    {
+      "q": "How do we move the information we have in Excel?",
+      "a": "Teachers, classes, students, products and routes are loaded from Excel using the included templates, up to 1,000 students per file. EduNexo checks each row before saving it, and nothing is created without your confirmation."
+    },
+    {
+      "q": "Can families pay or top up online?",
+      "a": "Not yet. Today, top-ups and payments are recorded at the school; an online payment gateway is planned for a later stage."
+    },
+    {
+      "q": "Does artificial intelligence make decisions about students?",
+      "a": "No. EduNexo AI flags attendance and performance patterns, prepares summaries and suggests drafts that a person reviews. It doesn't grade, discipline or diagnose, and it doesn't send minors' information to third parties."
+    },
+    {
+      "q": "How is student data protected?",
+      "a": "Each school's information is isolated, each role accesses only what it needs, identity documents and health records are encrypted, and families authorize the use of data before seeing any information. The platform takes the principles of Colombia's Law 1581 of 2012 as a reference; each school should validate its texts and policies with its legal adviser."
+    },
+    {
+      "q": "Does it use facial recognition or fingerprints?",
+      "a": "No. EduNexo doesn't use biometrics: arrivals and departures are recorded with a QR ID card, a card or a code."
+    },
+    {
+      "q": "If a family acknowledges a conduct report, does it mean they agree with it?",
+      "a": "No. Confirming receipt records that the family has read it; it doesn't mean they agree."
+    },
+    {
+      "q": "What is the difference between EduNexo and Novix ERP?",
+      "a": "EduNexo manages school life: attendance, grades, student conduct, families, enrollment and tuition. Novix ERP manages administrative operations: purchasing, inventory, accounting and treasury."
+    },
+    {
+      "q": "How much does EduNexo cost?",
+      "a": "@precio"
+    }
+  ],
+  "related": [
+    {
+      "label": "Novix ERP: administrative and financial management"
+    },
+    {
+      "label": "ISO consulting for educational institutions (ISO 21001)"
+    },
+    {
+      "label": "Digital transformation"
+    }
+  ]
+}

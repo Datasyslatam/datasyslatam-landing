@@ -21,7 +21,7 @@ const page: LandingStructure = {
     { kind: "showcase", id: "roles", image: novixRoles, width: 1242, height: 786 },
     { kind: "steps", id: "diferenciadores" },
     { kind: "cards", id: "sectores" },
-    { kind: "text", id: "educacion" },
+    { kind: "text", id: "educacion", link: { href: "/producto/edunexo" } },
     { kind: "cards", id: "experiencia" },
   ],
   testimonials: [],

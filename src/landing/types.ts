@@ -64,7 +64,8 @@ export interface Testimonial {
 }
 
 export type LandingSection =
-  | { kind: "cards"; id: string; eyebrow?: string; title: string; intro?: string; items: LandingCard[]; note?: string }
+  /** `columns` cambia las columnas en escritorio para que la última fila no quede con tarjetas sueltas. Por defecto, 3. */
+  | { kind: "cards"; id: string; eyebrow?: string; title: string; intro?: string; items: LandingCard[]; columns?: 2 | 4 | 5; note?: string }
   /** `layout: "line"` las muestra como una línea de proceso horizontal en escritorio; `flow` resume el recorrido en una franja (A → B → C). */
   | { kind: "steps"; id: string; eyebrow?: string; title: string; intro?: string; items: LandingCard[]; layout?: "line"; flow?: string[]; note?: string }
   | { kind: "chips"; id: string; eyebrow?: string; title: string; intro: string; chips: string[] }
