@@ -118,7 +118,7 @@
     "title": "Antes de invertir en certificarse, __sepa en qué nivel está su empresa.__",
     "text": "Evalúe en unos 10 minutos los 41 requisitos clave de la norma ISO 9001:2015 y reciba un informe como este, con los datos de su empresa.",
     "benefits": [
-      { "title": "Su nivel de madurez", "text": "Ubique su sistema de gestión en una escala de cinco niveles, de Inicial a Optimizado." },
+      { "title": "Su nivel de madurez", "text": "Ubique su empresa en una escala de cinco niveles." },
       { "title": "Cumplimiento por capítulo", "text": "Vea sus fortalezas y brechas en los capítulos 4 a 10 de la norma." },
       { "title": "Plan de acción priorizado", "text": "Sepa qué atender primero y descargue el informe en PDF." }
     ],
@@ -132,7 +132,7 @@
       "weakTitle": "Capítulos que requieren atención",
       "chapters": ["10. Mejora", "7. Apoyo", "8. Operación"],
       "nextStep": "Siguiente paso recomendado:",
-      "nextStepText": "plan de implementación por fases, empezando por los requisitos de prioridad alta."
+      "nextStepText": "plan de implementación por fases."
     }
   },
   "familiar": {
