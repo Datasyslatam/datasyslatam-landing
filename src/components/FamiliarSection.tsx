@@ -1,8 +1,8 @@
 import { m } from "framer-motion";
 import { ArrowRight, Calculator, FileSpreadsheet, Search, ShieldCheck, type LucideIcon } from "lucide-react";
 import { useI18n } from "@/i18n/context";
-import { heroBtnOrange } from "./heroButtons";
-import { AUTODIAGNOSTICO_HASH } from "./autodiagnostico/hash";
+import { whatsappUrl } from "@/lib/whatsapp";
+import { heroBtnBlue } from "./heroButtons";
 
 interface Pain {
   icon: LucideIcon;
@@ -112,8 +112,8 @@ const FamiliarSection = () => {
             <p className="text-lg font-bold text-[#0b2a5e]">{familiar.ctaTitle}</p>
             <p className="text-sm text-steel-500">{familiar.ctaText}</p>
           </div>
-          <a href={AUTODIAGNOSTICO_HASH} className={`${heroBtnOrange} shrink-0`}>
-            {common.selfAssessmentCta}
+          <a href={whatsappUrl(familiar.whatsappText)} target="_blank" rel="noopener noreferrer" className={`${heroBtnBlue} shrink-0`}>
+            {common.talkOnWhatsapp}
           </a>
         </m.div>
       </div>
