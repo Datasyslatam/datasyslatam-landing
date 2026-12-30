@@ -118,7 +118,7 @@
     "title": "Before you invest in certification, __find out where your company stands.__",
     "text": "In about 10 minutes, assess the 41 key requirements of ISO 9001:2015 and get a report like this one, with your own company's results.",
     "benefits": [
-      { "title": "Your maturity level", "text": "See where your management system stands on a five-level scale, from Initial to Optimized." },
+      { "title": "Your maturity level", "text": "See where your company stands on a five-level scale." },
       { "title": "Compliance by clause", "text": "See your strengths and gaps across clauses 4 to 10 of the standard." },
       { "title": "A prioritized action plan", "text": "Know what to tackle first and download the report as a PDF." }
     ],
@@ -132,7 +132,7 @@
       "weakTitle": "Clauses that need attention",
       "chapters": ["10. Improvement", "7. Support", "8. Operation"],
       "nextStep": "Recommended next step:",
-      "nextStepText": "a phased implementation plan, starting with the high-priority requirements."
+      "nextStepText": "a phased implementation plan."
     }
   },
   "familiar": {
