@@ -17,8 +17,8 @@ import ContactSection from "@/components/ContactSection";
 const Index = () => (
   <SiteChrome>
     <HeroSection />
-    <DiagnosticoSection />
     <FamiliarSection />
+    <DiagnosticoSection />
     <ConsultoriaSection />
     <ServicesSection />
     <ResultsSection />

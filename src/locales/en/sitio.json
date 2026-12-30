@@ -146,7 +146,8 @@
       { "quote": "My customers search for me on Google and find my competitors.", "solution": "Website and SEO" }
     ],
     "ctaTitle": "Do any of these apply to you?",
-    "ctaText": "In 10 minutes, find out the level of your ISO 9001 management system and get your action plan."
+    "ctaText": "Tell us what is going on in your company and we'll tell you where to start.",
+    "whatsappText": "Hello, I related to one of the situations described on your website. I'd like to tell you what is going on in my company and find out where to start."
   },
   "consulting": {
     "eyebrow": "Specialized consulting",

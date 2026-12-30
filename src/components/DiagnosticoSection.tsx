@@ -59,7 +59,7 @@ const SampleReport = () => {
   );
 };
 
-/** Invitación al autodiagnóstico ISO 9001, justo debajo del héroe. */
+/** Invitación al autodiagnóstico ISO 9001, debajo de «¿Le suena familiar?». */
 const DiagnosticoSection = () => {
   const { diagnosis, common } = useI18n().t;
   return (
